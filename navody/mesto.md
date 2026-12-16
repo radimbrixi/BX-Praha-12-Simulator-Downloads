@@ -67,7 +67,11 @@ U nákladního výtahu vlevo je černé tlačítko pod jednou červenou kontrolk
 
 ![Dvoukřídlé vnitřní dveře osobního výtahu](../snimky/dvirka.png)
 
-U dveří stiskni **E** a po otevření vejdi dovnitř. Šipkami nahoru a dolů zvol cíl a potvrď ho **E**. **Home** vybere suterén, **0** přízemí a **End** poslední patro. Při změnách na ukazateli uslyšíš přepnutí kontaktů. Kabiny se liší rychlostí i zvukem rozjezdu, jízdy a zastavení. Zvuky jsou vytvořené pro hru.
+U dveří stiskni **E** a po otevření vejdi dovnitř. V obou kabinách se při nástupu podívej **vlevo za otevřená dvířka**. Tam je panel pro volbu patra. Šipkami nahoru a dolů zvol cíl a potvrď ho **E**. **Home** vybere suterén, **0** přízemí a **End** poslední patro. Při změnách na ukazateli uslyšíš přepnutí kontaktů. Kabiny se liší rychlostí i zvukem rozjezdu, jízdy a zastavení. Zvuky jsou vytvořené pro hru.
+
+| A · nákladní | B · osobní |
+|---|---|
+| ![Volič vlevo za dvířky nákladního výtahu](../snimky/patra-a.png) | ![Volič vlevo za dvířky osobního výtahu](../snimky/patra-b.png) |
 
 Po výstupu v patře máš před sebou dvě okna a vlevo dveře ke schodišti. Chodba vede kolem kabin. Na severu najdeš byt 3+1, na jihu 4+1 a nad vstupní halou garsonku. Dvě komory jsou za šachtami, třetí má úzké dveře vedle garsonky. Při přiblížení se dveře bytů samy otevřou. Prozkoumej i šest místností v suterénu. Klávesou **R** se vrátíš k vozidlu.
 
