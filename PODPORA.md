@@ -23,7 +23,9 @@ Do hry ani na GitHub neposílej potvrzení, údaje z karty nebo přístup do ban
 
 ## Kde najdu kód ve hře
 
-Zvol **DONATE** na úvodní obrazovce, v **F1** nebo vedle Rozcestníku. Kdykoli můžeš použít **Ctrl + G**. Při jízdě uvolníš kurzor podržením **Alt**. Klávesou **C** zkopíruješ číslo účtu, **V** ovládá hlasový vzkaz a **Esc** tě vrátí zpátky. Připomínka se sama ukáže jednou při pauze po dvou hodinách hraní. XP ani splněné úkoly částku nemění.
+Stiskni **I** ve hře, v pauze nebo v rozcestníku **F1**. Dalším **I** nebo přes **Esc** se vrátíš do hry. Při psaní do vyhledávání zůstane písmeno součástí dotazu. Funguje i původní zkratka **Ctrl + G**.
+
+Myší vyber **DONATE** na úvodní obrazovce, ve **F1** nebo vedle Rozcestníku. Při jízdě uvolníš kurzor podržením **Alt**. Klávesou **C** zkopíruješ číslo účtu, **V** ovládá hlasový vzkaz. Připomínka se sama ukáže jednou při první pauze po dvou hodinách hraní. XP ani splněné úkoly částku nemění.
 
 ![Nabídka dobrovolné podpory ve hře](snimky/podpora.png)
 

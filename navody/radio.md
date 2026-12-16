@@ -11,6 +11,8 @@ Při každém nástupu hra náhodně naladí jednu ze čtyř stanic. Chceš posl
 | Rádio Brixí | 6,25 % | Fortep I–X a dvě části Mystické mše |
 | Rádio Kvintesence | 6,25 % | Něco mi schází, Sen poznání, Bonboniéra a Anička |
 
+Ve verzi 0.26.12.16.4 znějí skladby EX’STYLE, Brixí a Kvintesence hlasitěji. Hra upravuje hlasitost pro každou skladbu zvlášť a tlumí nejhlasitější špičky. Rádio Dvanáct si zachovalo původní hlasitost. V [sanitce](sluzby.md#sanitka-na-čas) místo hudby uslyšíš vysílačku a krátké lekce první pomoci.
+
 ## Ovládání
 
 | Klávesa | Co udělá |

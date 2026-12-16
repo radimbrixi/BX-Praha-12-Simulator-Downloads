@@ -1,46 +1,53 @@
 [← Domů](../README.md) · [Stažení](instalace.md)
 
-# Co je ve vývojové alfě 0.26.12.16.3
+# Co je ve vývojové alfě 0.26.12.16.4
 
 Herní svět soustředí podrobné ulice a provozovny do Prahy 12. Do okolí pokračují vybrané silnice a železniční tratě. Metro pokrývá linky A, B, C a herní podobu plánované linky D. U části stanic je hranice světa u výstupních dveří. Stavba a provoz D ve hře jsou fikce podle návrhů.
 
 ## Kontrolní jízdy
 
-Výsledky z vývoje a kontrol tohoto vydání. Průchodnost, zvuk a podobnost s předlohou se hodnotí samostatně.
+Při vývoji jsme zvlášť zkoušeli průchodnost, ovládání a zvuk. Uvedené počty a časy platí pro herní model. Míru podobnosti se skutečnou Prahou popisujeme [níže](#otevřené-připomínky).
 
 | Místo a vstup | Pozorováno |
 |---|---|
-| Nové rozbalení ZIP, start z přibaleného Godotu a .NET | Čisté rozbalení 909 souborů, kontrola obsahu a spuštění. V nové složce 12 snímků z přestupu v Libuši při 1920 × 1080. |
-| Tramvaj Libuš, otevřít dveře a přestoupit do D | 58,8 m pěšky k portálu, pak 73,9 m chodbou, nástup F a odjezd po E a W. |
-| A–C projet oběma směry a vystoupit | 122 zastavení, 120 cest v halách a 10 přestupů. Zkouška ověřuje průchodnost. |
-| B na dvou mostech a ve třech uzavřených úsecích | 4 boční průhledy z 10, zakrytých všech 10 stropů. |
-| Obchody a platba ve zlatnictví | 225 prahů, po čištění za 120 Kč zůstalo z 2 000 Kč celkem 1 880 Kč. |
+| [Auta v rozcestníku](mesto.md#auto-nebo-taxi) | Všech 15 vozů se rozjelo bez zakázky taxi. Zkouška přes klávesnici i myš ve třech rozlišeních. |
+| Brzdy a místo zastavení | 8 100 zastavení s 38 variantami vozidel. Viditelnost kruhu a hranice nejbližšího cíle jsme zkontrolovali při příjezdu i návratu. |
+| [Převozy sanitkou](sluzby.md#sanitka-na-čas) | Všech pět úrovní, deset úseků jízdy, nakládání i předání pacienta uvnitř polikliniky. Po opětovném spuštění zůstaly úrovně přístupné. |
+| [Po hostech](sluzby.md#po-hostech) | Čtyři směny. Dvakrát bílý GAZ 3302, jednou Opel a jednou Mercedes. Naložení devíti kusů, vrátnice a všechny tři vzdálenosti hodu. Při zkoušce se auto mezi adresami přesunulo bez řízení. |
+| [Poplatek a třídění](sluzby.md#jak-se-počítá-doplatek) | Kontrola sazby, daně a 512 kombinací druhu nákladu a čela kontejneru. V osmi zkouškách u chybného kontejneru zůstala věc v rukou. Polohu kontejnerů jsme odhadli ze snímků. |
+| [Železnice z Krče](koleje.md#mise-do-krče-a-z-krče) | Osm jízd včetně zpátečních a 22 zastavení s obsluhou. |
+| Vrbova pod mosty | Průjezd autem v obou směrech pod pěti mostními konstrukcemi. |
+| [Sapa](mesto.md#tržnice-sapa) | Všech 103 vstupů a návratů, zapůjčení auta a rozjezd na parkovišti. |
+| [Radnice](mesto.md#schody-na-radnici) | Všech 16 schodišťových ramen oběma směry, přístup do 221 místností. |
+| Metro A–D | Kontrola značení na 71 nástupištích v členění po linkách. Na A–C jsme ve 31 stanicích upravili rozložení schodů nebo eskalátorů. |
+| [Mycí drezína](koleje.md#služební-mycí-drezína) | Šest jízd přes spojky mezi linkami. Po opravě všech 12 napojení je průjezd volný. |
+| Dveře autobusů | Bzučák, pohyb dveří a dovření ve všech osmi kombinacích vozů a kamer. |
 | DONATE, pauza těsně před 2 hodinami a po nich | Po 7 199 s bez výzvy, po 7 200 s při pauze jedna pozvánka. Po načtení a dalších dvou hodinách se už sama neukázala. |
 | Autorádio, opakovaný nástup a ruční přepínání | Kontrola všech 16 výsledků losování, osm nástupů a změn vozu, 23 + 12 + 4 stopy, návrat na skladbu a speciál při svozu. |
-| Pepa a Venca | 16 656 kontrol kontaktu s madly, pohyb po rázu a při zatáčení. Snímky ze svozu papíru ve třech rozlišeních. |
-| SCORE, zavřít a znovu načíst | Obnoveno 10 činností a 525 XP. |
-| Oba výtahy, změna ukazatele a zvuku | 13 zastavení na kabinu. Po novém spuštění rozbalené kopie proběhlo při jízdě P → 4 i 3 → sklep všech 8 zvukových přepnutí ve stejném kroku 20 ms jako změna číslice. |
-| Rajská zahrada, obě úrovně a oba směry | Sedm vstupních bodů, cesta po obou schodištích a přestup mezi směry. |
+| Pepa a Venca | 16 800 kontrol úchopu madel v šesti režimech. Při 74 km/h ještě stojí na stupátkách, při 74,01 km/h už vlají. |
+| SCORE, zavřít a znovu načíst | Obnoveno 10 činností a 525 XP. Oslava se při načtení nezopakovala. |
+| Oba výtahy, změna ukazatele a zvuku | 13 zastavení na kabinu. Do obou výtahů lze dojít od každého vchodu. |
 | Výstraha na C, od stisku E při požadavku na jízdu | Kontrolka 1,74 s, křídla 5,82 s, doraz 7,06 s, odbrzdění 7,28 s, rozjezd 7,36 s. |
-| Marine Centrum | Devět mapových záběrů bez stálé značky, trasy i nápisu. Na budově zůstávají obě cedule. |
 
 ## Jak zopakovat kontrolu v domě
 
-Na kole otevři **O → Tab**, napiš **Plovdivská 3266** a potvrď výběr. Před zvonkem použij **E**. Před zvolenou kabinou dej **E**, počkej na otevření, přejdi přes práh a zvol cílové patro. Po jízdě vystup a otoč se ke dveřím.
+Na kole otevři **O → Tab**, napiš **Plovdivská 3266** a potvrď výběr. Za prvními dveřmi otevři přes **Z** zvonky a odemkni druhé dveře přes **E**. [Projdi k výtahům](mesto.md#plovdivská-3266). U vybrané kabiny stiskni **E**, počkej na otevření, přejdi přes práh a zvol cílové patro. Po jízdě vystup a otoč se ke dveřím.
 
-| Kabina | Cíl po nástupu | Co má být vidět a slyšet | Naměřeno v rozbalené hře |
-|---|---|---|---|
-| A, nákladní v přízemí | **4 → E** | Čtyři přepnutí, po výstupu zhasnutá červená | 0 až 11,2 m, 4/4, nejslabší přepnutí 0,109 RMS |
-| B, osobní ve třetím patře | **Home → E** | Čtyři přepnutí, po výstupu ve sklepě zhasnutá červená | 8,4 až −2,8 m, 4/4, nejslabší přepnutí 0,112 RMS |
+| Kabina | Cíl po nástupu | Co má být vidět a slyšet |
+|---|---|---|
+| A, nákladní v přízemí | **4 → E** | Čtyři přepnutí, po výstupu zhasnutá červená kontrolka |
+| B, osobní ve třetím patře | **Home → E** | Čtyři přepnutí, po výstupu ve sklepě zhasnutá červená kontrolka |
 
-RMS zde udává sílu signálu ve 20 ms zvukového výstupu hry. Práh testu je 0,068. Po vypnutí zvuku se obě kabiny dál pohybovaly s výstupem 0. Stav kontrolek ověřil zvlášť test průchodu domem na všech podlažích. Vykreslení domu prošlo kontrolou na 81 snímcích při 1280 × 720, 1920 × 1080 a 3840 × 2160.
+Při výstupu v patře bys měl vidět dvě okna a vlevo dveře ke schodům. Vrať se po schodech do přízemí a projdi proskleným přístavkem do dvora.
 
 ## Otevřené připomínky
 
-- **Rajská zahrada** má [dvě úrovně podle DPP](https://www.dpp.cz/cestovani/bezbarierove-cestovani/metro/trasa-b/Rajska-zahrada). Jejich rozdíl 4,2 m je odhad. U 61 nástupišť A–C se výšky odvozují z terénu a technických údajů. Mezi stanicemi se sklon dopočítává. Počty eskalátorů se podařilo částečně doložit ve 33 stanicích.
-- **Přestupy a vestibuly** jsou modelové. Můstek má dvě chodby a tři dvojice eskalátorů. Zbývá ověřit úhly, poloměry a podesty zejména u dalších přestupů a na D. V Motole má být vestibul pod nástupištěm. Ve hře se zatím jde nahoru.
+- **Rajská zahrada** má [dvě úrovně podle DPP](https://www.dpp.cz/cestovani/bezbarierove-cestovani/metro/trasa-b/Rajska-zahrada). Jejich rozdíl 4,2 m je odhad. U 61 stanic A–C se výšky odvozují z terénu a technických údajů. Mezi stanicemi se sklon dopočítává.
+- **Schody, vestibuly a přestupy** na A–C vycházejí ze 113 přímo přiřazených záznamů z celkem 386 v datech PID. Zbývajících 273 zahrnuje i varianty tras a výstupy na ulici. Na Smíchovském nádraží a Střížkově chybějí další ramena, na Pankráci a Ládví jsou nástupy posunuté ke koncům nástupiště. U přestupů a na D zatím chybějí přesné rozměry a úhly některých chodeb. Změny směrovek se týkají nástupišť.
 - **Zvuk** veřejné verze používá vlastní syntetické gongy a ruchy metra. Hlášení a zvuky výtahů jsou syntetické. Rozteče kolejových spojů a charakter jednotlivých vozů se dál upřesňují.
-- **Domy a ulice** mají různou úroveň detailu. U Plovdivské jde o typovou dispozici D12. Původní výkres konkrétní sekce, výrobce a rychlosti výtahů nejsou potvrzeny. Ceny a nabídky prodejen jsou herní. U dalších míst zbývá prověřit fasády, chodníky, pruhy a tvary návěstidel.
+- **Příjem polikliniky** je herní přístavba u služební komunikace. Polohu dveří a uspořádání příjmu jsme odhadli.
+- **Domy a ulice** mají různou úroveň detailu. Pro Plovdivskou chybí původní výkres konkrétního vchodu. Typ D12 a popis domu pomohly s rozmístěním bytů a výtahů. U radnice známe polohu schodišť podle půdorysů. Výšky, šířky a počty stupňů jsou odhady. Ceny a nabídky prodejen jsou herní.
+- **Tržnice Sapa** má 45 pojmenovaných provozoven. U dalších 58 stánků najdeš na štítu druh zboží nebo služby. Z 1 794 poloh aut odečtených z leteckých snímků se do modelu vešlo 1 645. Zbytek by zasahoval do průjezdů, dveří, zdí nebo jiných vozů. Přesná podoba jednotlivých průčelí zůstává neověřená.
 
 ## Podklady
 
@@ -50,4 +57,4 @@ RMS zde udává sílu signálu ve 20 ms zvukového výstupu hry. Práh testu je 
 
 Do [nové připomínky](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/issues/new) napiš číslo verze, místo, směr jízdy, typ vozu, poslední stisknutou klávesu a výsledek, který jsi čekal. Pomůže snímek s viditelným názvem zastávky. U zvuku přidej, při jakém pohybu měl zaznít.
 
-**Číslování vydání** používá formát `0.RR.MM.DD.pořadí`. Úvodní 0 označuje vývojovou alfu. Číslo 0.26.12.16.3 patří třetímu sestavení ze 16. prosince 2026.
+**Číslování vydání** používá formát `0.RR.MM.DD.pořadí`. Úvodní 0 označuje vývojovou alfu. Číslo 0.26.12.16.4 patří čtvrtému sestavení ze 16. prosince 2026.
