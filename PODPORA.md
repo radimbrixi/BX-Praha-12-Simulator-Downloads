@@ -1,0 +1,38 @@
+[← BX Praha 12 Simulator](README.md)
+
+# Podpoř autora našeho Matrixu
+
+Díky, že se mnou objevuješ Prahu 12. Třeba sis všiml, že v Modřanech má každá tramvaj trochu jiný hlas. Nebo jsi místo cesty domů vyzkoušel, jak daleko se dá dojet nákladním vlakem. Právě kvůli takovým odbočkám tuhle hru stavím.
+
+Pokud ti hra udělala radost, můžeš přispět na její vývoj. **Doporučuji 450 Kč.** Za příspěvek děkuju. Hra zůstává stejná a zdarma i pro toho, kdo nepřispěje.
+
+## Jednorázová QR Platba
+
+V mobilním bankovnictví vyber QR platbu, načti obrázek a před potvrzením zkontroluj účet a částku. Pokud chceš přispět jinou částkou, můžeš ji změnit v bankovnictví nebo zadat převod ručně.
+
+![QR Platba 450 Kč na podporu BX Praha 12 Simulator](qr-platba.png)
+
+| Údaj | Hodnota |
+|---|---|
+| Účet | `670100-2221830090/6210` |
+| IBAN | `CZ1362106701002221830090` |
+| Doporučená částka | **450 Kč** |
+| Zpráva pro příjemce | BX PRAHA 12 SIMULATOR |
+
+Do hry ani na GitHub neposílej potvrzení, údaje z karty nebo přístup do banky. Hra platby nezjišťuje.
+
+## Kde najdu kód ve hře
+
+Zvol **DONATE** na úvodní obrazovce, v **F1** nebo vedle Rozcestníku. Kdykoli můžeš použít **Ctrl + G**. Při jízdě uvolníš kurzor podržením **Alt**. Klávesou **C** zkopíruješ číslo účtu, **V** ovládá hlasový vzkaz a **Esc** tě vrátí zpátky. Připomínka se sama ukáže jednou při pauze po dvou hodinách hraní. XP ani splněné úkoly částku nemění.
+
+![Nabídka dobrovolné podpory ve hře](snimky/podpora.png)
+
+| Na zastávce | V metru |
+|---|---|
+| ![Panel na zastávce Poliklinika Modřany](snimky/pristresek.png) | ![Plakát ve stanici Dejvická](snimky/podpora-metro.png) |
+| **Na tramvaji** | **Na nákladním autě** |
+| ![Boční plakát na tramvaji](snimky/podpora-tram.png) | ![Polep nákladního auta](snimky/podpora-auto.png) |
+
+![Billboard vedle sběrného dvora](snimky/billboard.png)
+
+Pomůže i [konkrétní připomínka ke hře](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/issues/new) nebo sdílení [odkazu na stažení](README.md).
