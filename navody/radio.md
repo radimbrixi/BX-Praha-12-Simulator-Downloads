@@ -1,14 +1,15 @@
 [← Domů](../README.md) · [Jízda autem](mesto.md)
 
-# Tři stanice autorádia
+# Čtyři stanice autorádia
 
-Při každém nástupu hra náhodně naladí jednu ze tří stanic. Chceš poslouchat jinou? Stiskni **čárku** nebo **tečku**, případně podrž **Alt** a klikni na šipku nad názvem stanice.
+Při každém nástupu hra náhodně naladí jednu ze čtyř stanic. Chceš poslouchat jinou? Stiskni **čárku** nebo **tečku**, případně podrž **Alt** a klikni na šipku nad názvem stanice.
 
 | Stanice | Šance při nástupu | Co uslyšíš |
 |---|---:|---|
 | Rádio Dvanáct | 75 % | Čtyři skladby a 32 rozhovorů Báry a Ondry |
-| Rádio EX’STYLE | 1/6 | 17 titulů z CD Limited Edition a šest bonusů |
-| Rádio Brixí | 1/12 | Fortep I–X a dvě části Mystické mše |
+| Rádio EX’STYLE | 12,5 % | 17 titulů z CD Limited Edition a šest bonusů |
+| Rádio Brixí | 6,25 % | Fortep I–X a dvě části Mystické mše |
+| Rádio Kvintesence | 6,25 % | Něco mi schází, Sen poznání, Bonboniéra a Anička |
 
 ## Ovládání
 
@@ -22,7 +23,7 @@ Při každém nástupu hra náhodně naladí jednu ze tří stanic. Chceš poslo
 
 Přeladění i **PgDn** zapnou vypnuté rádio. Každá stanice si během hry pamatuje, kde jsi přestal poslouchat. Při chůzi, otevření mapy a nabídek, během výslechu, při zásahu, nakládce, nástupu cestujícího a zapnuté siréně rádio počká. Při návratu k řízení se přehrávání obnoví, pokud jsi rádio nevypnul.
 
-Na začátku [svozu objemného odpadu](sluzby.md#svoz-a-rozvoz) má před naladěnou stanicí přednost krátký speciál Rádia Dvanáct. Rádio funguje bez internetu. Připojení potřebuješ jen k otevření videa nebo zdrojů zpráv.
+Na začátku [svozu objemného odpadu](sluzby.md#svoz-a-rozvoz) má před naladěnou stanicí přednost krátký speciál Rádia Dvanáct. Všechny čtyři stanice fungují bez internetu. Nahrávky jsou součástí hry a při přehrávání se načítají přímo do paměti. Připojení potřebuješ jen k otevření videa nebo zdrojů zpráv.
 
 ## Rádio EX’STYLE
 
@@ -38,11 +39,26 @@ Celý program trvá přibližně **1 h 22 min 49 s**. Prvních 17 skladeb hraje 
 
 ## Rádio Brixí
 
-Za přibližně **30 min 15 s** uslyšíš postupně deset skladeb **Fortep I–X** a dvě části *Mystické mše*. Na pozici 11 je **Kyrie**, na pozici 12 **Benedictus**. Obě hudební stanice po poslední skladbě začnou znovu od první.
+Za přibližně **30 min 15 s** uslyšíš postupně deset skladeb **Fortep I–X** a dvě části *Mystické mše*. Na pozici 11 je **Kyrie**, na pozici 12 **Benedictus**. Po poslední skladbě se program vrátí na začátek, stejně jako u EX’STYLE a Kvintesence.
 
 | EX’STYLE | Rádio Brixí |
 |---|---|
 | ![Bonusová skladba](../snimky/radio-exstyle.png) | ![Benedictus](../snimky/radio-brixi.png) |
+
+## Rádio Kvintesence
+
+Z Rádia Dvanáct se sem dostaneš jedním stiskem **čárky**. Na displeji uvidíš název skladby a její pořadí. Čtyři písně dohromady zaberou přibližně **16 min 43 s**.
+
+| Číslo | Skladba |
+|---|---|
+| 01 | Něco mi schází |
+| 02 | Sen poznání |
+| 03 | Bonboniéra |
+| 04 | Anička |
+
+Kapelu najdeš na [profilu Kvintesence](https://bandzone.cz/kvintesence). Ve hře znějí verze z [profilu Dekameron](https://bandzone.cz/dekameron).
+
+![Rádio Kvintesence ve služebním voze](../snimky/radio-kvintesence.png)
 
 ## Rádio Dvanáct
 

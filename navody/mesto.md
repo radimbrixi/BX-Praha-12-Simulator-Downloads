@@ -16,7 +16,7 @@ Pěšky se přibliž ke stojícímu vozu. Sleduj nabídku **F**, požádej o pů
 
 Z úvodu otevři **F2**. V prázdném stojícím taxi vybereš **J** jeden z patnácti vozů. **K** přepíná službu a soukromou jízdu. Přijeď na označené místo, zastav, stiskni **E** a stejný postup opakuj u cíle.
 
-V autě **čárkou** a **tečkou** přepínej [tři stanice autorádia](radio.md). **PgDn** přeskočí skladbu, **PgUp** rádio vypne a zapne.
+V autě **čárkou** a **tečkou** přepínej [čtyři stanice autorádia](radio.md). **PgDn** přeskočí skladbu, **PgUp** rádio vypne a zapne.
 
 ## Autobus a tramvaj
 

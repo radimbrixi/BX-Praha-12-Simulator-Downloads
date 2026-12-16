@@ -10,13 +10,13 @@ Výsledky z vývoje a kontrol tohoto vydání. Průchodnost, zvuk a podobnost s 
 
 | Místo a vstup | Pozorováno |
 |---|---|
-| Nové rozbalení ZIP, start z přibaleného Godotu a .NET | Čisté rozbalení 980 souborů, kontrola obsahu a spuštění. V nové složce 12 snímků z přestupu v Libuši při 1920 × 1080. |
+| Nové rozbalení ZIP, start z přibaleného Godotu a .NET | Čisté rozbalení 909 souborů, kontrola obsahu a spuštění. V nové složce 12 snímků z přestupu v Libuši při 1920 × 1080. |
 | Tramvaj Libuš, otevřít dveře a přestoupit do D | 58,8 m pěšky k portálu, pak 73,9 m chodbou, nástup F a odjezd po E a W. |
 | A–C projet oběma směry a vystoupit | 122 zastavení, 120 cest v halách a 10 přestupů. Zkouška ověřuje průchodnost. |
 | B na dvou mostech a ve třech uzavřených úsecích | 4 boční průhledy z 10, zakrytých všech 10 stropů. |
 | Obchody a platba ve zlatnictví | 225 prahů, po čištění za 120 Kč zůstalo z 2 000 Kč celkem 1 880 Kč. |
 | DONATE, pauza těsně před 2 hodinami a po nich | Po 7 199 s bez výzvy, po 7 200 s při pauze jedna pozvánka. Po načtení a dalších dvou hodinách se už sama neukázala. |
-| Autorádio, opakovaný nástup a ruční přepínání | Kontrola všech 12 výsledků losování, osm nástupů a změn vozu, 23 + 12 stop, návrat na skladbu a speciál při svozu. |
+| Autorádio, opakovaný nástup a ruční přepínání | Kontrola všech 16 výsledků losování, osm nástupů a změn vozu, 23 + 12 + 4 stopy, návrat na skladbu a speciál při svozu. |
 | Pepa a Venca | 16 656 kontrol kontaktu s madly, pohyb po rázu a při zatáčení. Snímky ze svozu papíru ve třech rozlišeních. |
 | SCORE, zavřít a znovu načíst | Obnoveno 10 činností a 525 XP. |
 | Oba výtahy, změna ukazatele a zvuku | 13 zastavení na kabinu. Po novém spuštění rozbalené kopie proběhlo při jízdě P → 4 i 3 → sklep všech 8 zvukových přepnutí ve stejném kroku 20 ms jako změna číslice. |

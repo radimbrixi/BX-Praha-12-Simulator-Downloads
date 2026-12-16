@@ -21,7 +21,7 @@ Po ukončení hry si z původní složky zkopíruj celou složku **Saves** vedle
 | Co vidíš | Co zkontrolovat |
 |---|---|
 | Jen návod a obrázky | Vrať se k vydání a vyber soubor s koncovkou **Windows-x64.zip**. |
-| Hlášku o chybějících souborech | Rozbal celý archiv včetně **Runtime**, **.data**, **tools** a **Game**. Nepřenášej samotný spouštěč. |
+| Hlášku o chybějících souborech | Rozbal celý archiv včetně **Runtime**, **.data** a **Game**. Nepřenášej samotný spouštěč. |
 | Potíže se zápisem skóre | Přesuň rozbalenou hru do vlastní složky v Dokumentech. |
 | Prázdné okno nebo pád | Zkontroluj, že jde o 64bitová Windows. Při hlášení připoj model grafiky, verzi ovladače a přesný text chyby. |
 

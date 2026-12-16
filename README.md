@@ -4,7 +4,7 @@
 
 Vyjeď ze Sofijského náměstí na kole, převezmi tramvaj a v Libuši dojdi na nástupiště metra D. Na Pankráci můžeš přestoupit na C nebo v Krči pokračovat jako strojvedoucí. Hra spojuje průzkum Prahy 12 s řízením vozidel, přepravou cestujících, prací městských služeb a létáním z Točné.
 
-**[Stáhnout hru pro Windows · ZIP · 1,37 GB](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/download/0.26.12.16.3/BX-Praha-12-Simulator-0.26.12.16.3-Windows-x64.zip)** &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases) &nbsp; · &nbsp; [Návod pro notebook](navody/instalace.md)
+**[Stáhnout hru pro Windows · ZIP · 1,40 GB](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/download/0.26.12.16.3/BX-Praha-12-Simulator-0.26.12.16.3-Windows-x64.zip)** &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases) &nbsp; · &nbsp; [Návod pro notebook](navody/instalace.md)
 
 **[DONATE · Podpoř autora našeho Matrixu](PODPORA.md)** &nbsp; · &nbsp; [Podmínky hraní](LICENSE.md) &nbsp; · &nbsp; [Autoři a zdroje](CREDITS.md)
 
@@ -15,7 +15,7 @@ Hraješ zdarma bez registrace i po dvou hodinách. Doporučený příspěvek 450
 ## První spuštění
 
 1. Balíček si stáhni bez přihlášení. V [Assets u vydání 0.26.12.16.3](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/tag/0.26.12.16.3) vyber **BX-Praha-12-Simulator-0.26.12.16.3-Windows-x64.zip**. Automatický archiv „Source code“ obsahuje zdejší návody a obrázky.
-2. V Průzkumníku zvol **Extrahovat vše** do nové zapisovatelné složky. Nech pohromadě všechny rozbalené složky včetně `tools` s hudbou. Hra má vlastní Godot a .NET a po rozbalení funguje offline.
+2. V Průzkumníku zvol **Extrahovat vše** do nové zapisovatelné složky. Nech pohromadě všechny rozbalené složky včetně `Game`, `Runtime` a skryté složky `.data`. Hra má vlastní Godot a .NET a po rozbalení funguje offline.
 3. Dvojklikem spusť **BX Praha 12 Simulator.cmd**. Při prvním načtení dej hře čas na sestavení ulic. V titulku vývojové verze se může objevit „DEBUG“.
 4. **Enter** začne na Sofijském náměstí. **F1** otevře rozcestník. **← →** mění skupinu, **↑ ↓** vybírá činnost a **Enter** ji spustí. Aktuální ovládání zobrazíš přes **Esc**.
 
@@ -39,7 +39,7 @@ Hraješ zdarma bez registrace i po dvou hodinách. Doporučený příspěvek 450
 
 ## Co vyzkoušet v této alfě
 
-- [Autorádio](navody/radio.md) přepínej čárkou a tečkou. Rádio EX’STYLE má 23 skladeb. Rádio Brixí hraje cyklus Fortep a dvě části Mystické mše.
+- [Autorádio](navody/radio.md) přepínej čárkou a tečkou. Rádio EX’STYLE má 23 skladeb. Rádio Brixí hraje cyklus Fortep a dvě části Mystické mše. Na Rádiu Kvintesence uslyšíš čtyři české písně kapely.
 - Zkus **Delete → 1**. Při svozu objemného odpadu uslyšíš speciál o soutěži Česko Slovensko má talent. [Pepa a Venca](navody/sluzby.md#svoz-a-rozvoz) za jízdy komentují zatáčky a výmoly.
 
 - [Plovdivská 3266](navody/mesto.md#plovdivská-3266) má oba vchody. Přivolej si osobní výtah, poslechni si změny pater a z okna v desátém se podívej do dvora. Nákladním se svez do sklepa.
