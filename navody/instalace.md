@@ -2,10 +2,10 @@
 
 # Hraní na druhém počítači
 
-**Windows x64 · vývojová alfa 0.26.12.16.4**
+**Windows x64 · vývojová alfa 0.26.12.17.1**
 
-1. Otevři [veřejné vydání](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/tag/0.26.12.16.4). Hru i návody získáš bez účtu na GitHubu.
-2. V oddílu **Assets** stáhni [BX-Praha-12-Simulator-0.26.12.16.4-Windows-x64.zip](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/download/0.26.12.16.4/BX-Praha-12-Simulator-0.26.12.16.4-Windows-x64.zip). Vedle je malý soubor s koncovkou `.sha256` pro kontrolu stažení.
+1. Otevři [veřejné vydání](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/tag/0.26.12.17.1). Hru i návody získáš bez účtu na GitHubu.
+2. V oddílu **Assets** stáhni [BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/download/0.26.12.17.1/BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip). Vedle je malý soubor s koncovkou `.sha256` pro kontrolu stažení.
 3. Nech na disku místo pro ZIP i rozbalenou hru. V Průzkumníku klikni na ZIP pravým tlačítkem a vyber **Extrahovat vše**. Pro každou verzi použij novou složku, kam můžeš zapisovat.
 4. Uvnitř najdeš **BX Praha 12 Simulator.cmd**. Spusť ho dvojklikem. Při načítání se sestavuje terén, doprava i fasády. Další kopii hry mezitím nespouštěj.
 5. Až uvidíš nabídku, stiskni **Enter** nebo **F1**. Přes **Esc** zobrazíš nápovědu, v této pauze hru ukončíš klávesou **Q**.
@@ -32,7 +32,7 @@ Ve Windows může ochrana počítače odmítnout nepodepsanou vývojovou verzi. 
 Ve složce se staženým ZIP a jeho souborem SHA-256 otevři PowerShell. Příkaz má vrátit **True**.
 
 ```powershell
-$zip = 'BX-Praha-12-Simulator-0.26.12.16.4-Windows-x64.zip'
+$zip = 'BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip'
 (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -eq ((Get-Content -LiteralPath "$zip.sha256") -split '\s+')[0]
 ```
 

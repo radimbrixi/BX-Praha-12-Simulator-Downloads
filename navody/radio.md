@@ -2,7 +2,7 @@
 
 # Čtyři stanice autorádia
 
-Při každém nástupu hra náhodně naladí jednu ze čtyř stanic. Chceš poslouchat jinou? Stiskni **čárku** nebo **tečku**, případně podrž **Alt** a klikni na šipku nad názvem stanice.
+Při běžném nástupu hra vylosuje jednu ze čtyř stanic. Při svozu odpadu vždy hraje Rádio Dvanáct. Pauza a přeskakování pořadů fungují dál. Mimo svoz stiskni pro změnu stanice **čárku** nebo **tečku**, případně podrž **Alt** a klikni na šipku nad názvem stanice.
 
 | Stanice | Šance při nástupu | Co uslyšíš |
 |---|---:|---|
@@ -11,7 +11,7 @@ Při každém nástupu hra náhodně naladí jednu ze čtyř stanic. Chceš posl
 | Rádio Brixí | 6,25 % | Fortep I–X a dvě části Mystické mše |
 | Rádio Kvintesence | 6,25 % | Něco mi schází, Sen poznání, Bonboniéra a Anička |
 
-Ve verzi 0.26.12.16.4 znějí skladby EX’STYLE, Brixí a Kvintesence hlasitěji. Hra upravuje hlasitost pro každou skladbu zvlášť a tlumí nejhlasitější špičky. Rádio Dvanáct si zachovalo původní hlasitost. V [sanitce](sluzby.md#sanitka-na-čas) místo hudby uslyšíš vysílačku a krátké lekce první pomoci.
+Ve verzi 0.26.12.17.1 znějí skladby EX’STYLE, Brixí a Kvintesence hlasitěji. Hra upravuje hlasitost pro každou skladbu zvlášť a tlumí nejhlasitější špičky. Rádio Dvanáct si zachovalo původní hlasitost. V [sanitce](sluzby.md#sanitka-na-čas) místo hudby uslyšíš vysílačku a krátké lekce první pomoci.
 
 ## Ovládání
 
@@ -41,7 +41,7 @@ Celý program trvá přibližně **1 h 22 min 49 s**. Prvních 17 skladeb hraje 
 
 ## Rádio Brixí
 
-Za přibližně **30 min 15 s** uslyšíš postupně deset skladeb **Fortep I–X** a dvě části *Mystické mše*. Na pozici 11 je **Kyrie**, na pozici 12 **Benedictus**. Po poslední skladbě se program vrátí na začátek, stejně jako u EX’STYLE a Kvintesence.
+Za přibližně **30 min 15 s** uslyšíš postupně deset skladeb **Fortep I–X** a dvě části *Mystické mše*. Po Fortepu V hraje šesté **Benedictus**. Po Fortepu X uzavírá seznam dvanácté **Kyrie**. Mezi oběma částmi mše je vždy pět klavírních nahrávek. Po poslední skladbě se program vrátí na začátek, stejně jako u EX’STYLE a Kvintesence.
 
 | EX’STYLE | Rádio Brixí |
 |---|---|
@@ -63,6 +63,8 @@ Kapelu najdeš na [profilu Kvintesence](https://bandzone.cz/kvintesence). Ve hř
 ![Rádio Kvintesence ve služebním voze](../snimky/radio-kvintesence.png)
 
 ## Rádio Dvanáct
+
+![Rádio Dvanáct při svozu](../snimky/auto-radio-svoz.png)
 
 Po každé písničce uslyšíš Báru a Ondru. Po vyčerpání všech čtyř skladeb nebo všech 32 rozhovorů se příslušný seznam znovu zamíchá. Na přelomu dvou kol se stejná položka neopakuje.
 

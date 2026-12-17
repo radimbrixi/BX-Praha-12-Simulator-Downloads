@@ -35,6 +35,12 @@ Myší vyber **DONATE** na úvodní obrazovce, ve **F1** nebo vedle Rozcestníku
 | **Na tramvaji** | **Na nákladním autě** |
 | ![Boční plakát na tramvaji](snimky/podpora-tram.png) | ![Polep nákladního auta](snimky/podpora-auto.png) |
 
+Na nástupištích všech 71 herních stanic metra hledej plakát u obou kolejí. V ulicích přibylo 12 velkých billboardů a 7 oboustranných plakátů.
+
+| Na nástupišti v metru B | V ulicích Prahy 12 |
+|---|---|
+| ![Kód u kolejí na náměstí Republiky](snimky/qr-namesti-republiky.png) | ![Pohled z chodníku na další plochu ve městě](snimky/qr-ulice.png) |
+
 ![Billboard vedle sběrného dvora](snimky/billboard.png)
 
 Pomůže i [konkrétní připomínka ke hře](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/issues/new) nebo sdílení [odkazu na stažení](README.md).
