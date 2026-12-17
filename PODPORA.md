@@ -43,4 +43,4 @@ Na nástupištích všech 71 herních stanic metra hledej plakát u obou kolejí
 
 ![Billboard vedle sběrného dvora](snimky/billboard.png)
 
-Pomůže i [konkrétní připomínka ke hře](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/issues/new) nebo sdílení [odkazu na stažení](README.md).
+Pomůže i [konkrétní připomínka ke hře](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new) nebo sdílení [odkazu na stažení](README.md).

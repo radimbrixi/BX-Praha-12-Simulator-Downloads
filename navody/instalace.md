@@ -4,8 +4,8 @@
 
 **Windows x64 · vývojová alfa 0.26.12.17.1**
 
-1. Otevři [veřejné vydání](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/tag/0.26.12.17.1). Hru i návody získáš bez účtu na GitHubu.
-2. V oddílu **Assets** stáhni [BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/download/0.26.12.17.1/BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip). Vedle je malý soubor s koncovkou `.sha256` pro kontrolu stažení.
+1. Otevři [veřejné vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.17.1). Hru i návody získáš bez účtu na GitHubu.
+2. V oddílu **Assets** stáhni [BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.17.1/BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip). Vedle je malý soubor s koncovkou `.sha256` pro kontrolu stažení.
 3. Nech na disku místo pro ZIP i rozbalenou hru. V Průzkumníku klikni na ZIP pravým tlačítkem a vyber **Extrahovat vše**. Pro každou verzi použij novou složku, kam můžeš zapisovat.
 4. Uvnitř najdeš **BX Praha 12 Simulator.cmd**. Spusť ho dvojklikem. Při načítání se sestavuje terén, doprava i fasády. Další kopii hry mezitím nespouštěj.
 5. Až uvidíš nabídku, stiskni **Enter** nebo **F1**. Přes **Esc** zobrazíš nápovědu, v této pauze hru ukončíš klávesou **Q**.

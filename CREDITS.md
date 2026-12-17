@@ -1,4 +1,4 @@
-# BX Praha 12 Simulator • Podklady a poděkování
+# BX Praha 12 World Simulator • Podklady a poděkování
 
 Praha ve hře spojuje měření z různých let a vlastní modely. Podoby interiérů, provoz, trasy i některé průchody jsou přizpůsobené hře. Pro cestování si spojení ověřte u [PID](https://pid.cz/). Uvedení autorů a správců podkladů neznamená, že hru zaštiťují nebo potvrzují správnost herní mapy.
 

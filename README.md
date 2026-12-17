@@ -1,10 +1,10 @@
-# BX Praha 12 Simulator
+# BX Praha 12 World Simulator
 
 **Vývojová alfa · 0.26.12.17.1 · Windows x64 · Čeština**
 
 Vyjeď ze Sofijského náměstí na kole, převezmi tramvaj a v Libuši dojdi na nástupiště metra D. Na Pankráci můžeš přestoupit na C nebo v Krči pokračovat jako strojvedoucí. Hra spojuje průzkum Prahy 12 s řízením vozidel, přepravou cestujících, prací městských služeb a létáním z Točné.
 
-**[Stáhnout hru pro Windows · ZIP](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/download/0.26.12.17.1/BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip)** &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases) &nbsp; · &nbsp; [Návod pro notebook](navody/instalace.md)
+**[Stáhnout hru pro Windows · ZIP](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.17.1/BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip)** &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases) &nbsp; · &nbsp; [Návod pro notebook](navody/instalace.md)
 
 **[DONATE · Podpoř autora našeho Matrixu](PODPORA.md)** &nbsp; · &nbsp; [Podmínky hraní](LICENSE.md) &nbsp; · &nbsp; [Autoři a zdroje](CREDITS.md)
 
@@ -30,7 +30,7 @@ Pro první bod stačí zkusit jednu činnost. Například v Plovdivské se zapo�
 
 ## První spuštění
 
-1. Balíček si stáhni bez přihlášení. V [Assets u vydání 0.26.12.17.1](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/releases/tag/0.26.12.17.1) vyber **BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip**. Automatický archiv „Source code“ obsahuje zdejší návody a obrázky.
+1. Balíček si stáhni bez přihlášení. V [Assets u vydání 0.26.12.17.1](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.17.1) vyber **BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip**. Automatický archiv „Source code“ obsahuje zdejší návody a obrázky.
 2. V Průzkumníku zvol **Extrahovat vše** do nové zapisovatelné složky. Nech pohromadě všechny rozbalené složky včetně `Game`, `Runtime` a skryté složky `.data`. Hra má vlastní Godot a .NET a po rozbalení funguje offline.
 3. Dvojklikem spusť **BX Praha 12 Simulator.cmd**. Při prvním načtení dej hře čas na sestavení ulic. V titulku vývojové verze se může objevit „DEBUG“.
 4. **Enter** začne na Sofijském náměstí. **F1** otevře rozcestník. **← →** mění skupinu, **↑ ↓** vybírá činnost a **Enter** ji spustí. Aktuální ovládání zobrazíš přes **Esc**.
@@ -97,6 +97,6 @@ Po [radnici](navody/mesto.md#schody-na-radnici) teď můžeš chodit po schodech
 
 V této verzi je **95 činností, 192 úkolů, 7 časových trofejí a 12 výzev navíc**. Otevři **F1 → S** a vyber si další úkol. Postup se ukládá do složky `Saves`. Při přenosu na druhý počítač ji přenes zvlášť.
 
-[Co už bylo otestováno a kde model ještě nesedí](navody/stav.md) · [Zdroje a přesnost](navody/stav.md#podklady) · [Hlášení chyb](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/issues/new)
+[Co už bylo otestováno a kde model ještě nesedí](navody/stav.md) · [Zdroje a přesnost](navody/stav.md#podklady) · [Hlášení chyb](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new)
 
 Snímky pocházejí z herních testů v různých fázích vývoje. Na starších záběrech může být jiný počet aktivit nebo starší popis kláves.

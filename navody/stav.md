@@ -69,6 +69,6 @@ Při výstupu v patře bys měl vidět dvě okna a vlevo dveře ke schodům. Vra
 
 ## Jak ohlásit chybu
 
-Do [nové připomínky](https://github.com/radimbrixi/BX-Praha-12-Simulator-Downloads/issues/new) napiš číslo verze, místo, směr jízdy, typ vozu, poslední stisknutou klávesu a výsledek, který jsi čekal. Pomůže snímek s viditelným názvem zastávky. U zvuku přidej, při jakém pohybu měl zaznít.
+Do [nové připomínky](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new) napiš číslo verze, místo, směr jízdy, typ vozu, poslední stisknutou klávesu a výsledek, který jsi čekal. Pomůže snímek s viditelným názvem zastávky. U zvuku přidej, při jakém pohybu měl zaznít.
 
 **Číslování vydání** používá formát `0.RR.MM.DD.pořadí`. Úvodní 0 označuje vývojovou alfu. Číslo 0.26.12.17.1 patří prvnímu sestavení ze 17. prosince 2026.
