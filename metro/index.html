@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BX Praha 12 · Metro</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#0b1520; color:#f6fafc; overflow:hidden; font:16px 'Segoe UI',sans-serif }
+canvas { display:block; outline:none }
+#boot { position:fixed; inset:0; display:grid; place-items:center; background:#0b1520 }
+section { width:min(580px,86vw) }
+header { display:flex; align-items:center; gap:12px; letter-spacing:.13em; font-weight:650; font-size:14px }
+header strong { background:#e33242; font-size:27px; padding:2px 10px 4px; letter-spacing:0 }
+h1 { display:flex; align-items:center; margin:28px 0 16px; font-size:clamp(34px,6.5vw,68px); font-weight:650; letter-spacing:-.04em }
+h1 span { flex:1; height:5px; background:#e33242; margin:10px 26px 0; position:relative }
+h1 span:before, h1 span:after { content:''; position:absolute; border:4px solid #e33242; width:10px; height:10px; border-radius:50%; top:-7px; background:#fff }
+h1 span:before { left:-6px } h1 span:after { right:-6px }
+progress { display:block; width:100%; height:5px; accent-color:#ed4b54 }
+p { color:#b6c8d6; line-height:1.75; margin-top:14px }
+kbd { color:white; border:1px solid #66798d; border-radius:4px; font:bold 15px monospace; padding:2px 7px }
+footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5e0e9 }
+</style>
+<canvas id="canvas" tabindex="0" aria-label="Simulátor metra Praha"></canvas>
+<main id="boot">
+  <section>
+    <header><strong>C</strong> BX PRAHA 12 &nbsp; / &nbsp; METRO</header>
+    <h1>Opatov <span aria-hidden="true"></span> Háje</h1>
+    <progress aria-label="Načítání"></progress>
+    <p role="status">Načítám soupravu M1 a trať…</p>
+    <footer><span><kbd>E</kbd> Dveře</span><span><kbd>W</kbd> Rozjezd</span><span><kbd>S</kbd> Brzda</span><span><kbd>M</kbd> Plán jízdy</span><a href="./credits/" target="_blank" rel="noopener" style="color:inherit">Podklady a licence</a></footer>
+    <noscript>Ke spuštění hry je potřeba JavaScript.</noscript>
+  </section>
+</main>
+<script src="godot.js"></script>
+<script>
+const boot = document.querySelector('#boot'), bar = boot.querySelector('progress'), statusText = boot.querySelector('p');
+// A key released in another tab will never send keyup to the game canvas.
+const canvas = document.querySelector('#canvas'), held = new Map();
+canvas.addEventListener('keydown', e => held.set(e.code, e), true);
+canvas.addEventListener('keyup', e => held.delete(e.code), true);
+function releaseKeys() {
+    for (const e of held.values()) canvas.dispatchEvent(new KeyboardEvent('keyup', {
+        key:e.key, code:e.code, location:e.location, bubbles:true, cancelable:true
+    }));
+    held.clear();
+}
+window.addEventListener('blur', releaseKeys);
+canvas.addEventListener('blur', releaseKeys);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseKeys(); });
+async function play() {
+    // On a static host, let the worker isolate this directory before loading
+    // WebAssembly. A server providing COOP and COEP needs no service worker.
+    if (!window.crossOriginIsolated) {
+        if (!window.isSecureContext || !('serviceWorker' in navigator))
+            throw Error('Pro zvuková vlákna je potřeba HTTPS a podpora Service Worker.');
+        const workers = navigator.serviceWorker;
+        if (workers.controller?.scriptURL === new URL('./isolation.js', location.href).href)
+            throw Error('Prohlížeč nepovolil sdílenou paměť. Otevři odkaz v samostatné kartě.');
+        statusText.textContent = 'Připravuji vlákna pro zvuk a hru…';
+        const registration = await workers.register('./isolation.js', {scope:'./'});
+        await new Promise((resolve,reject) => {
+            const timeout = setTimeout(()=>reject(Error('Spuštění zvukových vláken vypršelo. Obnov stránku.')),30000);
+            function ready() {
+                if (!workers.controller || workers.controller.scriptURL !== new URL('isolation.js',registration.scope).href) return;
+                workers.removeEventListener('controllerchange',ready);
+                clearTimeout(timeout);
+                resolve();
+            }
+            workers.addEventListener('controllerchange',ready);
+            ready();
+        });
+        location.reload();
+        return;
+    }
+    const args = ['--audio-output-latency','60'];
+    const options = new URLSearchParams(location.search);
+    if (options.has('telemetry')) {
+        args.push('--','--metro-telemetry');
+        if (options.has('audio-stall')) args.push('--metro-audio-stall');
+    }
+    if (!window.Engine) throw Error('Nelze načíst herní modul. Otevři stránku přes HTTP.');
+    const missing = Engine.getMissingFeatures({threads:true});
+    if (missing.length) throw Error(missing.join(', '));
+    const fileSizes = await fetch('twodog.sizes.json').then(r=>r.ok ? r.json() : {});
+    const engine = new Engine({executable:'godot',canvasResizePolicy:2,focusCanvas:true,args,fileSizes,
+        onProgress(done,total) {
+            if (total>0) { bar.max=total; bar.value=done; }
+            if (done===total && total>0) statusText.textContent='Připravuji kabinu na Opatově…';
+        }});
+    const show = () => { boot.remove(); canvas.focus(); };
+    if (Engine.reportsFrames) {
+        window.addEventListener('2dog:frame',function frame(event) {
+            if (event.detail<3) return;
+            window.removeEventListener('2dog:frame', frame);
+            show();
+        });
+    }
+    await engine.startGame({});
+    if (!Engine.reportsFrames) show();
+}
+play().catch(error=>{
+    console.error(error);
+    bar.remove();
+    statusText.textContent='Metro se nepodařilo spustit. '+error.message;
+});
+</script>
+</html>
