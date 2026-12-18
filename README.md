@@ -2,6 +2,10 @@
 
 **Vývojová alfa · 0.26.12.18.1 · Windows x64 · Čeština**
 
+**[▶ Hrát metro v prohlížeči](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/)** &nbsp; · &nbsp; **[DONATE](PODPORA.md)**
+
+Na počítači otevři odkaz a počkej na načtení hry. Při prvním spuštění se stránka jednou sama obnoví. V kabině na Opatově klikni do hry pro zvuk, klávesou **E** zavři dveře a podrž **W** pro rozjezd na Háje. Přes **F1 → L** vybereš linku, stanici a soupravu. Klávesou **I** otevřeš podporu vývoje.
+
 **Upozornění pro Windows 11.** Smart App Control může při startu zablokovat knihovnu hry. Pokud k tomu dojde, nech ochranu zapnutou. [Testovací MSI a známá omezení](navody/instalace.md#testovací-instalátor-msi) najdeš v návodu.
 
 Vyjeď ze Sofijského náměstí na kole, převezmi tramvaj a v Libuši dojdi na nástupiště metra D. Na Pankráci můžeš přestoupit na C nebo v Krči pokračovat jako strojvedoucí. Hra spojuje průzkum Prahy 12 s řízením vozidel, přepravou cestujících, prací městských služeb a létáním z Točné.
