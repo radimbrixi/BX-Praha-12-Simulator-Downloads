@@ -2,6 +2,8 @@
 
 # Z tramvaje do metra a k vlakům
 
+[Jak najít dozorčí, koupit jízdenku a vrátit se k Brejlovci v Krči](pruvodce.md#za-dozorčí-a-vlakem-na-můstek)
+
 ## Přestup v Libuši
 
 Zastav s tramvají v zastávce **Libuš**, otevři dveře přes **E** a po úplném otevření stiskni **F**. Dojdi k portálu označenému D. Projdi dveřmi, sestup po pravém eskalátoru a pokračuj na nástupiště. U otevřených dveří vlaku funguje zase **F**. Podle výchozí polohy tramvaje se vzdálenost liší.

@@ -2,7 +2,7 @@
 
 # Zásahy, náklad a volný čas
 
-Vývojová alfa **0.26.12.17.1**. Zkratky pro výběr činnosti platí na úvodní obrazovce. Za jízdy otevři **F1** a vyber skupinu.
+Vývojová alfa **0.26.12.18.1**. Zkratky pro výběr činnosti platí na úvodní obrazovce. Za jízdy otevři **F1** a vyber skupinu.
 
 ## Sanitka na čas
 
@@ -16,7 +16,7 @@ Modré majáky začnou blikat automaticky. Sirénu zapínáš podle potřeby. P�
 
 1. Přes **M** si prohlédni trasu. Otevřená mapa zastaví odpočet. **B** zapne sirénu, **T** změní její tón a **L** ovládá majáky.
 2. Zastav uvnitř žlutého kruhu pod šipkou a natoč zadní dveře k pacientovi. Nech za sanitkou místo na nosítka. Přes **E** zahaj naložení. V tu chvíli se odpočet zastaví. Když přijedeš pozdě, stiskni **R** pro nový pokus.
-3. Počkej, až posádka uloží pacienta a zavře zadní dveře. Zpět už tě čas netlačí. Zastav v kruhu u příjmu polikliniky a stiskni **E**. Další výjezd se odemkne, až posádka dopraví pacienta dovnitř. **J** nabídne další úroveň, **R** zopakuje tu dokončenou.
+3. Počkej, až posádka uloží pacienta a zavře zadní dveře. Zpět už tě čas netlačí. Vjeď ze Soukalovy na [parkoviště polikliniky](pruvodce.md#sanitkou-na-polikliniku). Za stromem zastav na žlutém stání s křížem a přes **E** předej pacienta. Nosítka míří ke dveřím napravo od lékárny. Další výjezd se odemkne, až posádka dopraví pacienta dovnitř. **J** nabídne další úroveň, **R** zopakuje tu dokončenou.
 
 V kabině se střídá osm zpráv dispečinku s osmi krátkými lekcemi první pomoci. Oranžové titulky patří služebnímu hovoru a posádce, zelené lekci. Vysílačka přehrává rekonstrukce podle veřejných zpráv pražských záchranářů. Hlasy jsou syntetické. Ohlášené výjezdy nesouvisejí s cílem tvé mise.
 
@@ -113,9 +113,11 @@ Po osmi kusech zbývá roura. V herní scénce měníš přes **Tab** délku hod
 |---|---|
 | ![Let z Točné](../snimky/letiste.png) | ![Kolo a pěší cesta v lese](../snimky/kolo.png) |
 
-**F3** otevře hangár se 13 letadly. Vyber šipkami nebo stiskni **H** pro vrtulník a potvrď přes **Enter**. Přidej výkon přes **W**. Ve vrtulníku pusť **W** pro visení, šipkou nahoru se rozletíš vpřed. **C** přepne do kabiny, **L** zahájí návrat a přistání.
+**F3** otevře hangár se 13 letadly. Vyber šipkami nebo stiskni **H** pro vrtulník a potvrď přes **Enter**. Přidej výkon přes **W**. Ve vrtulníku pusť **W** pro visení, šipkou nahoru se rozletíš vpřed. Pro [ruční přistání](pruvodce.md#přistání-s-vrtulníkem) nad volnou plochou pusť šipky, drž **mezerník** a přes **S** klesej až k zemi. **C** přepne do kabiny, **L** zahájí návrat a přistání.
 
 **F5** otevře bikepark. Rozjeď se pomocí **W** a u hrany zkus **Shift** pro salto. Další tratě vybereš přes **F6** a prohlédneš na mapě **M**. **Y** tě přenese do meditačního lesa. U plechníku otevři vrata přes **E**. U špalku zahájíš přes **E** meditaci. Z jiného místa tě k ní přenese **F1 → E**. Přes **C** změníš pohled, přes **Esc** vstaneš.
+
+[Jízda na koni a trysk](pruvodce.md#vyjížďka-alejí) · [Setkání s guruem](pruvodce.md#jak-se-setkat-s-guruem) · [Kostely a vyhlídka](pruvodce.md#lavička-a-modlitba-za-všechny)
 
 ## Knihovna v hájovně
 
@@ -125,7 +127,7 @@ Veřejný ZIP obsahuje sedm krátkých textů ze série *Zápisky z hájovny*, o
 
 ## Pokrok
 
-**F1 → S** otevře SCORE. Ve sbírce je [95 činností](skore.md), [192 úkolů, 7 časových trofejí a 12 výzev navíc](ukoly.md). Záložky měníš přes **Tab** nebo **1–4**. Šipkami vyber řádek a přes **Enter** zobraz detail. Za první vyzkoušení činnosti a dokončení úkolů dostáváš XP.
+**F1 → S** otevře SCORE. Ve sbírce je [106 činností](skore.md), [192 úkolů, 7 časových trofejí a 12 výzev navíc](ukoly.md). Záložky měníš přes **Tab** nebo **1–4**. Šipkami vyber řádek a přes **Enter** zobraz detail. Za první vyzkoušení činnosti a dokončení úkolů dostáváš XP.
 
 Když poprvé vyzkoušíš novou činnost, zlaté číslo se zvětší a vrátí se do horní lišty. Samotné přičtení XP ani návrat do uložené hry oslavu nespustí. [Přenos uloženého postupu](instalace.md#uložený-postup)
 

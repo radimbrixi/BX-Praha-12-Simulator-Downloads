@@ -1,6 +1,6 @@
-[← Domů](../README.md) · [Město](mesto.md) · [Služby a výlety](sluzby.md) · [Metro a železnice](koleje.md) · [192 úkolů a další trofeje](ukoly.md) · [Uložení postupu](instalace.md#uložený-postup)
+[← Domů](../README.md) · [Průvodce](pruvodce.md) · [Město](mesto.md) · [Služby a výlety](sluzby.md) · [Metro a železnice](koleje.md) · [192 úkolů a další trofeje](ukoly.md) · [Uložení postupu](pruvodce.md#postup)
 
-# Jak získat všech 95 bodů SCORE
+# Jak získat všech 106 bodů SCORE
 
 **Chybí ti jedno číslo?** Otevři **F1 → S → 1**. V záložce **Činnosti** najdeš vlevo stejná čísla jako v tomto návodu. Klávesou **Home** se vrať na začátek, přes **PgDn** listuj po osmi a šipkami **↑ ↓** vyber řádek. První **Enter** ukáže detail, druhý činnost spustí. Tím opustíš rozehranou aktivitu.
 
@@ -10,22 +10,18 @@ Třeba **63** je návštěva v Plovdivské. Ze začátku seznamu stiskni sedmkr�
 |---|---|---|---|
 | 1–6 | [Městská policie](#straznici) | 45–47 | [Létání](#letani) |
 | 7–10 | [Policie ČR](#policie) | 48–54 | [Kolo a motorka](#kola) |
-| 11–19 | [Hasiči](#hasici) | 55–63 | [Pěšky a po okolí](#pesky) |
-| 20–26 | [Svoz a vyklízení](#svoz) | 64–65 | [Úřady](#urady) |
-| 27–35 | [Ulice a rozvoz](#ulice) | 66–70 | [Metro a drezína](#metro) |
-| 36–44 | [Vlaky](#vlaky) | 71–95 | [Sanitka](#sanitka) |
-
-![Položka 63 v seznamu činností vedle ostatních pěších výletů](../snimky/skore-cinnosti.png)
+| 11–19 | [Hasiči](#hasici) | 55–74 | [Pěšky a po okolí](#pesky) |
+| 20–26 | [Svoz a vyklízení](#svoz) | 75–76 | [Úřady](#urady) |
+| 27–35 | [Ulice a rozvoz](#ulice) | 77–81 | [Metro a drezína](#metro) |
+| 36–44 | [Vlaky](#vlaky) | 82–106 | [Sanitka](#sanitka) |
 
 ## Jak poznáš, že se činnost započítala
 
 Při prvním vyzkoušení přibude v horní liště **1 bod SCORE a 25 XP**. Na obrazovce se zvětší zlaté číslo. Ukazuje celkový počet vyzkoušených činností. Můžeš je dělat v libovolném pořadí s výjimkou zamčených úrovní sanitky.
 
-V **F1 → S → 1** zůstane u činnosti první hvězda. V detailu se počítají pokusy. Při dalším hraní stejné činnosti už znovu nedostaneš bod do 95. Výsledek mise, třeba odvoz pacienta, najdeš zvlášť pod **F1 → S → 2** v záložce **Úkoly**. Jedna cesta ti může přinést více různých bodů. Když například potvrdíš v jízdním řádu autobus, vyzkoušíš zároveň jízdní řád i autobus.
+V **F1 → S → 1** zůstane u činnosti první hvězda. V detailu se počítají pokusy. Při dalším hraní stejné činnosti už znovu nedostaneš bod do 106. Výsledek mise, třeba odvoz pacienta, najdeš zvlášť pod **F1 → S → 2** v záložce **Úkoly**. Jedna cesta ti může přinést více různých bodů. Když například potvrdíš v jízdním řádu autobus, vyzkoušíš zároveň jízdní řád i autobus.
 
 **Jak číst zkratky níže.** Po **F1** klikni vlevo na uvedenou skupinu nebo na ni přejdi přes **← →**. Teprve potom stiskni číslo vpravo. Funguje i kliknutí na řádek. U některých voleb se ještě otevře nabídka vozu, spoje či zakázky. Nech hru po výběru chvíli běžet se zavřenou mapou.
-
-![Zlaté číslo po prvním vyzkoušení činnosti](../snimky/skore.png)
 
 <a name="straznici"></a>
 
@@ -34,8 +30,6 @@ V **F1 → S → 1** zůstane u činnosti první hvězda. V detailu se počítaj
 Z úvodní obrazovky funguje i **D → 1–6**. Každý z těchto šesti bodů získáš při převzetí konkrétního případu. Poznáš ho podle názvu případu a cíle, který se zobrazí ve služebním voze na Násirově náměstí. Volná hlídka sama žádný z těchto bodů nepřidá.
 
 Pro dokončení sleduj trasu přes **M**, zastav u označených osob a stiskni **E**. Přečti si obě výpovědi a přes **E** prohlédni důkaz. Odpověz přes **1–3**. Volba **4** výslech ukončí bez řešení. Po neúspěchu zkus **R**.
-
-![Případy v rozcestníku](../snimky/policie.png)
 
 ### 1. Zelená na splátky
 
@@ -129,8 +123,6 @@ Po dostižení si přečti záznam objednávky. Porovnej počet objednaných jí
 
 Z úvodu otevře výjezdy také **Insert**. Každá položka je jiná směna na stanici HS 11 Modřany. Do SCORE se započítá už převzetí výjezdu, jakmile vidíš úkol ve voze. Pro dokončení vyjeď přes **W**, podívej se na **M** a u cíle zastav. Tlačítko **E – Zahájit zásah** se rozsvítí ve správné vzdálenosti. Následující ovládání patří herním scénám.
 
-![Koš u okna při záchraně rodiny](../snimky/hasici.png)
-
 ### 11. Hořící nádoba / CAS 20
 
 **F1 → Hasiči → 1**
@@ -209,8 +201,6 @@ Přes **E** převezmi ovládání proudu. Zkontroluj postupně všechny tři obl
 
 U prvních šesti druhů se po volbě v rozcestníku otevře ještě výběr okruhu. Změň jej šipkami **← →** a potvrď přes **Enter**. U těchto šesti položek dostaneš bod při zahájení svozu příslušného materiálu. Vůz ukáže jeho název a první stanoviště. **Delete → ← →** vybírá jeden ze šesti okruhů, číslice **1–6** spustí konkrétní svoz. Při cestě zpět do sběrného dvora v ulici Generála Šišky sleduj změnu cíle na **Vyložení**. Zastav a stiskni **E**. Každá kombinace materiálu a okruhu má vlastní úkol.
 
-![Obsluha popelnice a druhý člen posádky](../snimky/ridime-svoz.png)
-
 ### 20. Objemný odpad
 
 **F1 → Svoz odpadu → 1 → Enter**
@@ -234,8 +224,6 @@ Zastav dost blízko nádoby a přes **E** ji vysyp. Až posádka dokončí pohyb
 Vyber tři stanoviště na sklo. Po spuštění máš vůz s hydraulickou rukou. Jeřáb se ovládá až u zvonu.
 
 Zastav a stiskni **E**. Pomocí **WASD** srovnej hák se závěsem nádoby a sleduj další pokyny jeřábu. Postup opakuj u druhého a třetího zvonu.
-
-![Hydraulická ruka při práci se sklem](../snimky/sklo.png)
 
 ### 23. Kovy
 
@@ -269,15 +257,11 @@ Převezmi bílý GAZ se sklopným čelem u penzionu v Nečově 14. Tato činnost
 
 Vystup přes **F**, u předmětu stiskni **E** a dalším **E** ho nalož u plošiny nebo z boku. Devátý kus leží vzadu mezi řadami. S plným vozem zajeď ke STOP, dojdi k okénku a pokračuj podle [návodu na prohlídku nákladu a celý dvůr](sluzby.md#po-hostech).
 
-![Všech devět kusů nákladu v GAZu](../snimky/gaz-naklad.png)
-
 <a name="ulice"></a>
 
 ## 27–35 · Ulice a rozvoz
 
 Klikni vlevo na skupinu **Ulice a rozvoz**. Samostatná písmena **B** a **T** v rozcestníku jsou zkratky k výběru linky. Podrobnější ovládání vozidel a [mapu najdeš v návodu k městu](mesto.md).
-
-![Volba modelu autobusu po výběru linky a zastávky](../snimky/linka-model.png)
 
 ### 27. Tramvaj
 
@@ -315,11 +299,9 @@ Při druhém pokusu najdi spoj názvem zastávky. Porovnej směr a nástupiště
 
 **F1 → Ulice a rozvoz → 5**
 
-Začneš pěšky. Dojdi těsně ke stojícímu vozu v provozu. Při nabídce půjčení stiskni **F**. Vyslechni řidiče a dalším **F** převezmi řízení. Bod získáš až za volantem zapůjčeného auta.
+Začneš pěšky. Přibliž se ke stojícímu vozu v provozu a podívej se na dveře. Když je poblíž víc aut, zkontroluj název na tlačítku. Při nabídce půjčení stiskni **F**. Vyslechni řidiče a dalším **F** převezmi řízení. Bod získáš až za volantem zapůjčeného auta.
 
 Pokud se objeví nabídka jetpacku, přibliž se ke dveřím zastaveného vozu. Během domluvy můžeš přes **R** zopakovat rozhovor. Zkus si vůz půjčit i v tunelu.
-
-![Vozidlo s řidičem v tunelu](../snimky/tunel.png)
 
 ### 32. OBI / Brikety
 
@@ -359,8 +341,6 @@ Otevři **M**, pomocí **Tab** projdi další cíle. Přijeď k vybranému míst
 
 Přes **F1 → F8** se rovnou dostaneš do správné skupiny. Za jízdy znamenají stejná tlačítka něco jiného. Ve vlaku přidej přes **W**, brzdi přes **S**. Na tratích do Krče stiskni **E** i ve výchozí stanici a počkej šest sekund na obsluhu. V cíli zastav a obsluž vlak znovu. [Plán kolejí a mise v Krči](koleje.md)
 
-![Devět možností ve skupině Vlaky](../snimky/vlaky.png)
-
 ### 36. 714 / Nákladní vlaky • Zbraslav ↔ Braník
 
 **F1 → F8 → 1**
@@ -384,8 +364,6 @@ Začni v Braníku. Otevři plán a ověř, kudy povede posun. Přes **V** mění
 Převezmi Peršing. Rychlá cesta vede přes **F1 → P**. Bod získáš po otevření jízdy s elektrickou lokomotivou 163.
 
 Vyzkoušej přepravu obilí. V plánu **M** vyber **3**, přes **1** směr z Krče a potvrď přes **Enter**. Po obsluze výchozí stanice přejeď most Inteligence do Velké Chuchle.
-
-![Nákladní souprava na mostě Inteligence](../snimky/naklad.png)
 
 ### 39. 714 / Vlečka • Teplárna západ
 
@@ -435,15 +413,11 @@ V nabídce souprav vyber přes **← →** třeba CityElefant 471 nebo RegioPant
 
 Pro opačnou cestu použij po dokončení **R**. Zkus některou z deseti historických variant. Stejnou nabídku najdeš přes **F1 → P → M → 7**.
 
-![Výběr soupravy do Velké Chuchle](../snimky/chuchle-vyber.png)
-
 <a name="letani"></a>
 
 ## 45–47 · Létání
 
 V hangáru rozlišuj letadlo a vrtulník. Do SCORE stačí převzít řízení zvoleného typu. Úspěšné přistání po vzletu je zvláštní úkol. Jetpack vyzkoušíš venku pěšky.
-
-![Startovní plocha na Točné](../snimky/letiste.png)
 
 ### 45. Letadla na Točné
 
@@ -459,9 +433,7 @@ Přidej výkon přes **W**. Vyzkoušej pohled z kabiny přes **C**. Vystoupej as
 
 V nabídce už bude označen vrtulník. Potvrď přes **Enter**. Z úvodu jej vybereš přes **F3 → H → Enter**. Uvidíš přístroje pro svislý let.
 
-Podrž **W** pro stoupání. Až ho pustíš, vyzkoušej visení. Šipkou **↑** se rozletíš dopředu. Pro úkol přistaň na ploše označené písmenem H.
-
-![Pohled z vrtulníku nad Točnou](../snimky/helikoptera.png)
+Podrž **W** pro stoupání. Až ho pustíš, vyzkoušej visení. Šipkou **↑** se rozletíš dopředu. Klesej držením **S**. Na volné rovině drž **mezerník + S** až do dosednutí. Pro úkol přistaň na ploše označené písmenem H. Automatický návrat na H spustíš přes **L**.
 
 ### 47. Jetpack
 
@@ -476,8 +448,6 @@ Přes **mezerník** vystoupej nad střechy, pomocí **Ctrl** sniž výšku. Pře
 ## 48–54 · Kolo a motorka
 
 Po přesunu na start zkontroluj název trasy. Rozjíždíš se přes **W**, zatáčíš přes **A / D**. Pokud chceš zamířit k jinému startu, vrať se přes **F1** do skupiny **Kolo a motorka**.
-
-![Jízda lesem za hájovnou](../snimky/kolo.png)
 
 ### 48. Bikepark za hájovnou
 
@@ -537,75 +507,73 @@ Z úvodu otevře nabídku i **F10**. Přes **M** zkontroluj cestu od náměstí.
 
 <a name="pesky"></a>
 
-## 55–63 · Pěšky a po okolí
+## 55–74 · Pěšky a po okolí
 
 Každý řádek tě přenese k jinému místu nebo otevře jiný seznam. Venku se rozhlížej myší, choď přes **WASD** a běž se **Shift**. U četby a meditace je nutné udělat ještě jeden krok přímo na místě.
 
-![Ulička v areálu Sapy](../snimky/sapa.png)
-
-### 55. Obchody a podniky
+### 55. Meditační les
 
 **F1 → Pěšky a po okolí → 1**
-
-Otevři katalog provozoven. Z úvodu funguje také **O**. Bod získáš už při otevření seznamu obchodů. Podívej se, zda jsi v seznamu obchodů nebo u zvonků.
-
-Napiš část názvu či ulici, vyber výsledek šipkami a potvrď přes **Enter**. Po příjezdu se rozhlédni po vstupu. Nakoupené hračky nebo knihu můžeš později darovat při návštěvě.
-
-### 56. Domovní zvonky
-
-**F1 → Pěšky a po okolí → 2**
-
-Přejdi do adresáře zvonků. Stejnou položku otevřeš přes **O → Tab**. Započítá se otevřený adresář s vyhledáváním, samotná chůze okolo domu nestačí.
-
-Napiš **Plovdivská 3266** a stiskni **Enter**. Před vchodem zkus vstoupit přes **E**. Pokud chceš rovnou navštívit rodinu bez hledání adresy, pokračuj číslem 63.
-
-### 57. Sapa
-
-**F1 → Pěšky a po okolí → 3**
-
-Přeneseš se k tržnici. Z úvodu můžeš použít **F12**. Vyzkoušení potvrzuje označení **SAPA** a první přesun k areálu.
-
-Vyjeď od brány 2 po hlavní uličce. Dalším **F12** se přenes k chrámu Vĩnh Nghiêm. Po zastavení sesedni přes **X** a pěšky dojdi pod lampiony.
-
-### 58. Meditační les
-
-**F1 → Pěšky a po okolí → 4**
 
 Přesuň se do lesa. Z úvodu použij **Y**. Budeš u lesní trasy a činnost se započítá už při příchodu do oblasti.
 
 Zastav, přes **X** sesedni a jdi za barevnými praporky. U plechníku zkus přes **E** otevřít vrata. Samostatný bod za čtení získáš u listů na stěně.
 
-### 59. Hájovna mystické školy
+### 56. Z tunelu k hájovně
 
-**F1 → Pěšky a po okolí → 5**
-
-Zahaj cestu u hájovny nebo se tam z úvodu přenes přes **J**. Už přemístěním do areálu získáš bod. Zvlášť si můžeš započítávat poslech nástrojů.
-
-Zastav a sesedni přes **X**. Vejdi dovnitř a u polic vedle pódia otevři přes **B** knihovnu. Vyber **1–7**. Ve veřejné alfě jsou zde krátké texty. Zkus také mísy a gong.
-
-### 60. Z tunelu k hájovně
-
-**F1 → Pěšky a po okolí → 6**
+**F1 → Pěšky a po okolí → 2**
 
 Začneš pěšky u dveří propojky 05. Při zobrazení trasy z tunelu už máš činnost zaznamenanou. Celý výstup přísluší samostatnému úkolu.
 
 Přes **E** vstup do propojky a dojdi k žebříku. **E** tě na něj přepne, přes **W** lez nahoru, nahoře přes **E** vyjdi ven. U žebříku můžeš přes **T** zkusit schody.
 
-### 61. Čtení na plechníku
+### 57. Hájovna mystické školy
 
-**F1 → Pěšky a po okolí → 7**
+**F1 → Pěšky a po okolí → 3**
+
+Zahaj cestu u hájovny nebo se tam z úvodu přenes přes **J**. Už přemístěním do areálu získáš bod. Zvlášť si můžeš započítávat poslech nástrojů.
+
+Zastav a sesedni přes **X**. Vejdi dovnitř a u polic vedle pódia otevři přes **B** knihovnu. Číslem **1–7** vyber knihu. Pokud máš v počítači příslušné místní PDF, přes **Enter** otevřeš čtečku. Zkus také mísy a gong.
+
+### 58. Čtení na plechníku
+
+**F1 → Pěšky a po okolí → 4**
 
 Po přenesení k listům se podívej na stěnu. Stiskni **B** a nech text skutečně otevřený. Započítá se až pohled do čtečky.
 
 Po přečtení se vrať přes **Esc**. Zkus dojít ke stejnému místu od praporků z meditačního lesa. Knihovna v hájovně patří k jiné činnosti.
 
-### 62. Meditace u Buddhy
+### 59. Meditace u Buddhy
 
-**F1 → Pěšky a po okolí → 8**
+**F1 → Pěšky a po okolí → 5**
 
 Stojíš u špalku čelem k soše. Přes **E** začni meditovat. Bod získáš při přechodu do meditace. Z libovolné skupiny můžeš také stisknout **F1 → E** pro přímé usednutí.
 
 Počkej na dokončení usednutí. Přes **C** změň pohled, přes **Esc** vstaneš. V záložce **Navíc** můžeš sledovat čas strávený v lotosu.
+
+### 60. Obchody a podniky
+
+**F1 → Pěšky a po okolí → 6**
+
+Otevři katalog provozoven. Z úvodu funguje také **O**. Bod získáš už při otevření seznamu obchodů. Podívej se, zda jsi v seznamu obchodů nebo u zvonků.
+
+Napiš část názvu či ulici, vyber výsledek šipkami a potvrď přes **Enter**. Po příjezdu se rozhlédni po vstupu. Nakoupené hračky nebo knihu můžeš později darovat při návštěvě.
+
+### 61. Domovní zvonky
+
+**F1 → Pěšky a po okolí → 7**
+
+Přejdi do adresáře zvonků. Stejnou položku otevřeš přes **O → Tab**. Započítá se otevřený adresář s vyhledáváním, samotná chůze okolo domu nestačí.
+
+Napiš **Plovdivská 3266** a stiskni **Enter**. Před vchodem zkus vstoupit přes **E**. Pokud chceš rovnou navštívit rodinu bez hledání adresy, pokračuj číslem 63.
+
+### 62. Sapa
+
+**F1 → Pěšky a po okolí → 8**
+
+Přeneseš se k tržnici. Z úvodu můžeš použít **F12**. Vyzkoušení potvrzuje označení **SAPA** a první přesun k areálu.
+
+Vyjeď od brány 2 po hlavní uličce. Dalším **F12** se přenes k chrámu Vĩnh Nghiêm. Po zastavení sesedni přes **X** a pěšky dojdi pod lampiony.
 
 ### 63. Plovdivská 3266/2 / Návštěva bytů
 
@@ -613,17 +581,115 @@ Počkej na dokončení usednutí. Přes **C** změň pohled, přes **Esc** vstan
 
 Stojíš na podestě proti vstupním dveřím. Stiskni **E** u nabídky **Vstoupit do domu**. Teprve v zádveří se započítá návštěva. Dřívější postup přes vyhledání zvonku funguje také.
 
-Podruhé stiskni **E** pro odemčení. Projdi kolem schránek, další dveře jsou mírně vpravo. U dveří bytu 02 zaklepej přes **E** a vyčkej na pozvání. Uvnitř zkus **2** pro pohlazení zvířete, **3** pro dárek nebo dojdi ke stolu a přes **6** [zapni počítač](pocitac.md). Přes **R** se vrátíš k vozidlu.
+Podruhé stiskni **E** pro odemčení. Projdi kolem schránek, další dveře jsou mírně vpravo. U dveří bytu 02 zaklepej přes **E** a vyčkej na pozvání. Uvnitř zkus **2** pro pohlazení zvířete, **3** pro dárek nebo dojdi ke stolu a přes **6** [zapni počítač](hry.md). Přes **R** se vrátíš k vozidlu.
 
-![Pozvání k rodině v Plovdivské](../snimky/rodina.png)
+### 64. Koně / Issabella
+
+**F1 → Pěšky a po okolí → PgDn → 1**
+
+Na konci ulice Do koutů se přibliž ke koni. Pomocí **J** nebo šipek vyber klidného Borka. Pro bod nasedni přes **E** nebo **G**. Pouhé přemístění ke stáji nestačí.
+
+Při volné jízdě drž **W**, zatáčej **A** a **D**, přibrzdi **S**. Přes **C** přepni pohled do sedla. Zastav mezerníkem, **F** sesedni. Přímo ze sedla můžeš přes **R** vrátit koně do stáje.
+
+![Výběr koně v Modřanech](../snimky/kone-staj-0-0.png)
+
+### 65. Koně / Jezdecký klub Cholupice
+
+**F1 → Pěšky a po okolí → PgDn → 2**
+
+U stáje Pod Remízkem vyber Vločku. Zvol **G** pro vedenou jízdu. Jakmile jsi v sedle, přibude bod za druhou stáj. Drž **W** a nech koně zatáčet po trase. Drž **Shift + W** pro cval a **Ctrl + W** pro trysk.
+
+Po cestě alejí za hájovnu počkej, až se kůň na konci trasy otočí. Dojeď zpět do stáje. Pokud během jízdy přepneš přes **G** na volnou jízdu, zatáčíš už sám.
+
+### 66. Koně / JS Fénix
+
+**F1 → Pěšky a po okolí → PgDn → 3**
+
+V Podchýšské nasedni na Lišku nebo Stína. Bod máš za nasednutí u třetí stáje. Výběr stejného koně jako v předchozí stáji je také v pořádku.
+
+Ve volné jízdě zkus jet rovně. Zvídavá Liška a svéhlavý Stín občas mírně odbočí. Srovnej směr přes **A** nebo **D**. Podle rytmu podkov poznáš změnu tempa.
+
+### 67. Kostel v Modřanech
+
+**F1 → Pěšky a po okolí → PgDn → 4**
+
+Dojdi ke dveřím kostela Nanebevzetí Panny Marie. Projdi otevřenými dveřmi do lodi. Za vstup získáš bod. U farníků stiskni **T**. Když se přesuneš k dalšímu člověku, uslyšíš jinou průpovídku.
+
+Vyjdi po schodech na kůr. Uprostřed kůru se přes **E** přidej ke sboru. Vyber **1** pro Kyrie nebo **2** pro Benedictus. Mezerníkem střídej poslech a zpěv, přes **E** sbor opusť. Sejdi po schodech a vyjdi ven stejnými dveřmi.
+
+![Výběr skladby na kůru v Modřanech](../snimky/kostel-modrany-sbor-1.png)
+
+### 68. Kostel na Lhotce / Novodvorská
+
+**F1 → Pěšky a po okolí → PgDn → 5**
+
+Bod získáš za průchod dveřmi do kostela. U kterékoliv lavice stiskni **E** pro sezení a modlitbu za všechny, **K** pro klečení nebo **B** pro čtení Nového zákona. Po schodech vlevo se dostaneš k varhanám. Zpívat se sborem můžeš v Modřanech.
+
+### 69. Prague Retro Challenge
+
+**F1 → Pěšky a po okolí → PgDn → 6**
+
+V Nečově ulici si najdi očíslované dveře. První vstup přes **E** do některého z objektů stačí na bod. Přes **X** se vrať na dvůr. Za další místnosti ve stejném areálu už další bod nedostaneš.
+
+Od zděné jedničky se zvonkem INFO jdi k terase dvojky u plotu. U domu 3 najdeš tabuli meditačního centra. V dlouhém žlutém domě projdi místnosti 4 až 6 včetně koupelny uprostřed. U karavanu jsou dvoje dveře chatky 7 a 8. Červený srub 9 hledej za jedničkou.
+
+### 70. Strojovna výtahů / Plovdivská 3266
+
+**F1 → Pěšky a po okolí → PgDn → 7**
+
+Začínáš v 11. patře. Přijdi k žebříku, přes **V** srovnej pohled a přes **E** vystoupej. Na herním panelu nejprve potvrď zastavení, počkej na obě kabiny a přes **E** zajisti pohony.
+
+Dojdi postupně ke čtyřem žlutým kapkám. U každé stiskni **E** a zkontroluj dílek na panelu. U žebříku přes **E** spusť zkoušku. Počkej, až obě kabiny dokončí jízdu a otevřou dveře. Sestup přes **E**. Až návrat do 11. patra po úspěšné zkoušce přinese bod a **25 XP**.
+
+![Označená místa na pohonech](../snimky/olej-kapky.png)
+
+### 71. Šipky / Club Bar Pomeranč
+
+**F1 → Pěšky a po okolí → PgDn → 8**
+
+U terče stiskni **E**. V baru na Obchodním náměstí 51/1 fungují oba automaty. Můžeš sem přijít také z ulice. V seznamu obchodů přes **O** hledej „šipky“.
+
+Čísly **1–3** vyber 301, 501 nebo Cricket. Přes **Tab** vystřídej soupeře. Poslední možnost je pro dva u jednoho počítače. Začni přes **Enter**. Miř myší nebo šipkami, házej levým tlačítkem nebo mezerníkem. Na první dopad získáš bod SCORE a 25 XP.
+
+**Pravé tlačítko myši nebo Shift** na chvíli zklidní ruku. Na tři šipky máš dohromady 2,7 sekundy klidu. **H** zvýrazní doporučené pole. Po zásahu dostaneš novou radu.
+
+U 301 a 501 musí poslední hod přesně vynulovat zbytek dvojitým polem nebo středem za 50. Přehoz, zbytek 1 nebo chybná nula ruší celý tah. V Cricketu zavři třemi zásahy každé číslo od 15 do 20 i střed. Zásahy navíc bodují, dokud soupeř dané pole nezavře. K výhře potřebuješ mít zavřeno vše a aspoň tolik bodů jako soupeř.
+
+**Esc** pozastaví partii, další **Esc** tě vrátí do nabídky. Po výhře si můžeš přes **Enter** zahrát odvetu.
+
+![Míření a průběžné skóre v Pomeranči](../snimky/terc.png)
+
+### 72. Kino Modřany / Radim Brixí
+
+**F1 → Pěšky a po okolí → PgDn → 9**
+
+Devítka na druhé stránce tě posadí do **17. řady na sedadlo 7** u prostřední uličky. Za první usednutí získáš bod. Když do kina přijdeš pěšky z ulice U Kina, dojdi před libovolné sedadlo a stiskni **E**. Vstup je zdarma.
+
+Stiskni **mezerník**. Na plátně se spustí [vystoupení Radima Brixího v Česko Slovensko má talent 2011](https://www.youtube.com/watch?v=DLiYBNu5BEo). Porota mu vybrala z novin harmonogram přistavování kontejnerů. Uslyšíš, jak z něj vznikla písnička.
+
+Pro sledování potřebuješ internet a Microsoft Edge WebView2. Pokud přehrávač čeká na potvrzení, klikni na přehrávání na plátně. **Mezerník** zastaví a znovu pustí video. **Esc** ukončí projekci, **E** tě zvedne ze sedadla. Z kina odejdeš dveřmi za poslední řadou nebo přes **X**.
+
+![Novinový song ze 17. řady v Kině Modřany](../snimky/kino.png)
+
+### 73. Lavička s výhledem na Prahu 12
+
+**F1 → Pěšky a po okolí → PgDn → PgDn → 1**
+
+U žluté zdi za kostelem se přibliž k lavičce a stiskni **E**. Za první usednutí získáš bod. Rozhlédni se myší přes Vltavu k Praze 12. Přes **E** se zase postavíš.
+
+### 74. Kostel sv. Jana Nepomuckého
+
+**F1 → Pěšky a po okolí → PgDn → PgDn → 2**
+
+Projdi pod věží dovnitř. Za vstup získáš bod a uslyšíš chorál s varhanami. Zahni vlevo a jdi k lavicím. **E** tě posadí k modlitbě za všechny, **K** tě nechá kleknout a **B** otevře Nový zákon. Znovu přes **E** vstaneš. Z kostela vyjdi pod věží nebo stiskni **X**.
 
 <a name="urady"></a>
 
-## 64–65 · Úřady
+## 75–76 · Úřady
 
 V obou případech se bod připíše až uvnitř budovy. Vlevo uvidíš název úřadu a patro. Vyzkoušej plán přes **M** a sleduj čísla nad jednotlivými dveřmi.
 
-### 64. Radnice / Cukrové kostky
+### 75. Radnice / Cukrové kostky
 
 **F1 → Úřady → 1**
 
@@ -631,7 +697,7 @@ Rozcestník tě přenese rovnou dovnitř radnice na adrese Generála Šišky 237
 
 Přes **M** si vyber kancelář, šipkami změň výběr a stiskni **Enter**. Pak si zkus projít cestu mezi patry po schodech. Klávesy **PgUp / PgDn** mění patro výtahem.
 
-### 65. Finanční úřad / Modřany
+### 76. Finanční úřad / Modřany
 
 **F1 → Úřady → 2**
 
@@ -641,13 +707,11 @@ Přes **M** vyber jiné pracoviště a potvrď **Enter**. U štítku s více str
 
 <a name="metro"></a>
 
-## 66–70 · Metro
+## 77–81 · Metro
 
 Každou ze čtyř linek započítá jízda v jejím režimu. Sleduj označení linky a soupravy v horním pruhu. Služební drezína má vlastní položku. Pro výběr konkrétní stanice otevři **M**, zvol linku, přes **↑ ↓** stanici, přes **← →** směr a potvrď přes **Enter**. [Vše o přestupech, výhybkách a depech](koleje.md)
 
-![Jízda metrem v kabině](../snimky/metro.png)
-
-### 66. A / 81-71M
+### 77. A / 81-71M
 
 **F1 → Metro → 1**
 
@@ -655,7 +719,7 @@ Vyber linku A. Po načtení stanice uvidíš zelené označení linky a soupravu
 
 Přes **M** vyber Skalku směrem k Depu Hostivař. Přes **E** zavři dveře, po dovření přidej **W**. Sleduj výjezd z tunelu a rozpletení kolejí před halou.
 
-### 67. B / 81-71M
+### 78. B / 81-71M
 
 **F1 → Metro → 2**
 
@@ -663,9 +727,7 @@ Vyber linku B se stejnou řadou vozu. Sleduj písmeno **B**, které určuje tuto
 
 V plánu vyber Rajskou zahradu. U otevřených dveří vystup přes **F**. Projdi z horní úrovně směrem na Zličín na dolní pro směr Černý Most. Zkus také prosklený tubus mezi Hůrkou a Lužinami.
 
-![Horní nástupiště Rajské zahrady](../snimky/rajska-nastupiste-horni.png)
-
-### 68. C / M1
+### 79. C / M1
 
 **F1 → Metro → 3**
 
@@ -673,7 +735,7 @@ Spusť linku C. V kabině ověř červené označení **C** a název **M1**. Tí
 
 Přes **M** si zvol Vyšehrad. Když se u okénka objeví kolega, **Enter** ho pozve dál. Při zavírání přes **E** sleduj světla nad dveřmi a nástupiště v zrcátku.
 
-### 69. D / Náměstí Míru – Depo Písnice
+### 80. D / Náměstí Míru – Depo Písnice
 
 **F1 → Metro → 4**
 
@@ -681,7 +743,7 @@ Převezmi řízení na herní lince D. Přímá zkratka je **F1 → M**. Zápoč
 
 V Krči vystup přes **F** a sleduj směrovky k železnici. Na Pankráci zkus cestu k červené lince C. **F** u otevřených dveří umožní další nástup.
 
-### 70. Služební drezína / Mytí tunelů
+### 81. Služební drezína / Mytí tunelů
 
 **F1 → Metro → 5**
 
@@ -689,11 +751,9 @@ Převezmi MUV 69 na Vyšehradě. Činnost se zaznamená po přepnutí do služeb
 
 Přes **M** vyber linku a **J** spusť úsek k mytí. Před koncem prvního nástupiště zapni přes **X** kartáče a vodu. Přes **Tab** při volné jízdě přehazuj příští výhybku. K obratu použij **R**.
 
-![Služební drezína při práci](../snimky/drezina.png)
-
 <a name="sanitka"></a>
 
-## 71–95 · Sanitka
+## 82–106 · Sanitka
 
 **F1 → A** vybere první nedokončený výjezd. K jeho spuštění stačí **Enter**. Pro konkrétní číslo níže najdi stránku přes **PgUp / PgDn**, teprve pak stiskni uvedenou číslici. Řádky se na každé stránce číslují znovu od 1.
 
@@ -701,13 +761,9 @@ Každý výjezd začíná u **Polikliniky Modřany**. Bod SCORE získáš už p�
 
 1. Přes **M** si prohlédni trasu. Při otevřené mapě odpočet stojí. Po zavření vyjeď přes **W**. Majáky blikají automaticky, přes **B** ovládáš sirénu.
 2. Vjeď do žlutého kruhu pod šipkou. Zastav zadními dveřmi k pacientovi a nech za vozem místo pro nosítka. Přes **E** zahaj naložení. V ten okamžik se čas zastaví. Když to nestihneš, **R** pokus zopakuje.
-3. Počkej na zavření dveří, vrať se bez časového limitu k příjmu polikliniky a v cílovém kruhu stiskni **E**. Po předání pacienta v budově přejdi k dalšímu výjezdu přes **J**.
+3. Počkej na zavření dveří a vrať se bez časového limitu do dvora polikliniky. Zastav na žlutém stání za stromem a stiskni **E**. Posádka odveze pacienta do budovy vchodem napravo od lékárny. Po předání přejdi k dalšímu výjezdu přes **J**.
 
-![Místo pro zastavení u pacienta](../snimky/prijezd.png)
-
-![Třetí stránka nabídky sanitek a nejvzdálenější cíle](../snimky/sanitka-25.png)
-
-### 71. Úroveň 1 / Soukalova
+### 82. Úroveň 1 / Soukalova
 
 **F1 → A → strana 1 → 1**
 
@@ -715,7 +771,7 @@ Poliklinika Modřany → **Soukalova** · Před služebnou · **129 m** · limit
 
 Na krátké cestě zkus nejprve polohu kruhu na mapě. U služebny nech dost místa pro otevření zadních dveří.
 
-### 72. Úroveň 2 / K Vltavě
+### 83. Úroveň 2 / K Vltavě
 
 **F1 → A → strana 1 → 2**
 
@@ -723,7 +779,7 @@ Poliklinika Modřany → **K Vltavě** · U odbočky na Amortovu · **149 m** ·
 
 Druhý cíl je o něco dál než první a přitom máš o 15 sekund méně. Prohlédni si odbočku ještě na mapě.
 
-### 73. Úroveň 3 / Botevova
+### 84. Úroveň 3 / Botevova
 
 **F1 → A → strana 1 → 3**
 
@@ -731,7 +787,7 @@ Poliklinika Modřany → **Botevova** · Na chodníku · **666 m** · limit **2:
 
 Ve směru k chodníku sleduj šipku nad pacientem. Najeď tak, aby ses s nosítky dostal k zadním dveřím.
 
-### 74. Úroveň 4 / Povodňová
+### 85. Úroveň 4 / Povodňová
 
 **F1 → A → strana 1 → 4**
 
@@ -739,7 +795,7 @@ Poliklinika Modřany → **Povodňová** · U krajnice · **701 m** · limit **2
 
 Krajnici si najdi ještě před zastavením. Když se neobjeví pokyn k naložení, ověř polohu v kruhu a úplné zastavení.
 
-### 75. Úroveň 5 / Generála Šišky
+### 86. Úroveň 5 / Generála Šišky
 
 **F1 → A → strana 1 → 5**
 
@@ -747,7 +803,7 @@ Poliklinika Modřany → **Generála Šišky** · Směr Libuš · **969 m** · l
 
 Na hlavní ulici si pohlídej správný směr na Libuš. Krátce před šipkou zpomal, aby ses nemusel vracet.
 
-### 76. Úroveň 6 / Chuchelská
+### 87. Úroveň 6 / Chuchelská
 
 **F1 → A → strana 1 → 6**
 
@@ -755,7 +811,7 @@ Poliklinika Modřany → **Chuchelská** · Poblíž Emlerovy · **1 118 m** ·
 
 První cesta delší než kilometr. Na mapě si zapamatuj poslední odbočení v okolí Emlerovy.
 
-### 77. Úroveň 7 / K vyhlídce
+### 88. Úroveň 7 / K vyhlídce
 
 **F1 → A → strana 1 → 7**
 
@@ -763,7 +819,7 @@ Poliklinika Modřany → **K vyhlídce** · Poblíž ulice K Orionce · **1 246
 
 V závěru sleduj jméno K vyhlídce. K Orionce je orientační bod v sousedství.
 
-### 78. Úroveň 8 / Nikoly Vapcarova
+### 89. Úroveň 8 / Nikoly Vapcarova
 
 **F1 → A → strana 1 → 8**
 
@@ -771,7 +827,7 @@ Poliklinika Modřany → **Nikoly Vapcarova** · U Rilské · **1 384 m** · li
 
 Přes mapu přibliž okolí Rilské. K dokončení výjezdu nezapomeň ani na předání zpět u polikliniky.
 
-### 79. Úroveň 9 / Urbánkova
+### 90. Úroveň 9 / Urbánkova
 
 **F1 → A → strana 1 → 9**
 
@@ -779,7 +835,7 @@ Poliklinika Modřany → **Urbánkova** · Poblíž Mezihorské · **1 456 m** 
 
 Po předání přejdi přes **J** rovnou na další výjezd. Při ruční volbě už budeš potřebovat druhou stránku.
 
-### 80. Úroveň 10 / Ke Srážku
+### 91. Úroveň 10 / Ke Srážku
 
 **F1 → A → strana 2 → 1**
 
@@ -787,7 +843,7 @@ Poliklinika Modřany → **Ke Srážku** · U Kolářovy · **1 575 m** · limi
 
 Číslice 1 na druhé stránce spouští desátou úroveň. Ověř v záhlaví Ke Srážku.
 
-### 81. Úroveň 11 / K Trnkám
+### 92. Úroveň 11 / K Trnkám
 
 **F1 → A → strana 2 → 2**
 
@@ -795,7 +851,7 @@ Poliklinika Modřany → **K Trnkám** · U Herrmannovy · **1 684 m** · limit
 
 Před odbočením u Herrmannovy si na mapě zkontroluj, z které strany je kruh nejblíž vozovce.
 
-### 82. Úroveň 12 / Pod vinicí
+### 93. Úroveň 12 / Pod vinicí
 
 **F1 → A → strana 2 → 3**
 
@@ -803,7 +859,7 @@ Poliklinika Modřany → **Pod vinicí** · Poblíž ulice Pod Belárií · **1�
 
 Pod vinicí je cíl. Pod Belárií slouží k orientaci. Sleduj, kam vede poslední úsek trasy.
 
-### 83. Úroveň 13 / Lhotecká
+### 94. Úroveň 13 / Lhotecká
 
 **F1 → A → strana 2 → 4**
 
@@ -811,7 +867,7 @@ Poliklinika Modřany → **Lhotecká** · U Imrychovy · **1 952 m** · limit *
 
 Poslední zatáčku si najdi podle Imrychovy. Při nájezdu k pacientovi nech záď orientovanou k němu.
 
-### 84. Úroveň 14 / Mezi Vodami
+### 95. Úroveň 14 / Mezi Vodami
 
 **F1 → A → strana 2 → 5**
 
@@ -819,7 +875,7 @@ Poliklinika Modřany → **Mezi Vodami** · Poblíž Potahové · **1 970 m** �
 
 Sleduj polohu šipky při příjezdu od Potahové. Na návrat už časový limit neplatí.
 
-### 85. Úroveň 15 / U Kamýku
+### 96. Úroveň 15 / U Kamýku
 
 **F1 → A → strana 2 → 6**
 
@@ -827,7 +883,7 @@ Poliklinika Modřany → **U Kamýku** · Kamýk · **2 647 m** · limit **5:16
 
 Oproti předchozí jízdě tě čeká o 677 metrů víc. Pokud ztratíš odbočku, otevři mapu a v klidu uprav směr.
 
-### 86. Úroveň 16 / Na Homoli
+### 97. Úroveň 16 / Na Homoli
 
 **F1 → A → strana 2 → 7**
 
@@ -835,7 +891,7 @@ Poliklinika Modřany → **Na Homoli** · Poblíž ulice U Vlečky · **2 880 m
 
 Poblíž vlečky zkontroluj, zda máš v záhlaví Na Homoli. Po naložení vyčkej na zavření dveří.
 
-### 87. Úroveň 17 / Libeřská
+### 98. Úroveň 17 / Libeřská
 
 **F1 → A → strana 2 → 8**
 
@@ -843,7 +899,7 @@ Poliklinika Modřany → **Libeřská** · U Písnické · **3 048 m** · limit
 
 První výjezd přes tři kilometry. Před startem si prohlédni celou cestu a pak detail okolí Písnické.
 
-### 88. Úroveň 18 / Revoluce
+### 99. Úroveň 18 / Revoluce
 
 **F1 → A → strana 2 → 9**
 
@@ -851,7 +907,7 @@ Poliklinika Modřany → **Revoluce** · U Pacholíkovy · **3 224 m** · limit
 
 Tohle je poslední výjezd druhé stránky. Po návratu sleduj předání v budově, kterým odemkneš třetí stránku.
 
-### 89. Úroveň 19 / Durychova
+### 100. Úroveň 19 / Durychova
 
 **F1 → A → strana 3 → 1**
 
@@ -859,7 +915,7 @@ Poliklinika Modřany → **Durychova** · U Cílkovy · **3 277 m** · limit **
 
 Číslice 1 nyní patří Durychově. Cesta je nepatrně delší než předchozí a na vyzvednutí máš o tři sekundy méně.
 
-### 90. Úroveň 20 / Podchýšská
+### 101. Úroveň 20 / Podchýšská
 
 **F1 → A → strana 3 → 2**
 
@@ -867,7 +923,7 @@ Poliklinika Modřany → **Podchýšská** · Poblíž ulice U Obce · **3 426 
 
 Na posledním úseku hledej Podchýšskou. U Obce je název sousední ulice.
 
-### 91. Úroveň 21 / Vranská
+### 102. Úroveň 21 / Vranská
 
 **F1 → A → strana 3 → 3**
 
@@ -875,7 +931,7 @@ Poliklinika Modřany → **Vranská** · Poblíž ulice U Vodojemu · **3 750 m
 
 Při příjezdu do okolí vodojemu zkontroluj v mapě poslední odbočení. Kruh ukazuje, kde má stát vůz.
 
-### 92. Úroveň 22 / Dostálova
+### 103. Úroveň 22 / Dostálova
 
 **F1 → A → strana 3 → 4**
 
@@ -883,7 +939,7 @@ Poliklinika Modřany → **Dostálova** · Poblíž ulice Do Koutů · **3 757 
 
 Oproti Vranské přibývá jen sedm metrů, čas na dojezd je ale o osm sekund kratší.
 
-### 93. Úroveň 23 / Boješická
+### 104. Úroveň 23 / Boješická
 
 **F1 → A → strana 3 → 5**
 
@@ -891,7 +947,7 @@ Poliklinika Modřany → **Boješická** · U Ražické · **4 388 m** · limit
 
 Podívej se na trasu kolem Ražické předem. U pacienta stiskni **E** až po úplném zastavení v kruhu.
 
-### 94. Úroveň 24 / Ke Kálku
+### 105. Úroveň 24 / Ke Kálku
 
 **F1 → A → strana 3 → 6**
 
@@ -899,18 +955,16 @@ Poliklinika Modřany → **Ke Kálku** · U Vojslavické · **4 624 m** · limi
 
 Předposlední převoz. Po návratu vyčkej, až pacient skutečně projde do polikliniky a odemkne se poslední úroveň.
 
-### 95. Úroveň 25 / Hrazanská
+### 106. Úroveň 25 / Hrazanská
 
 **F1 → A → strana 3 → 7**
 
 Poliklinika Modřany → **Hrazanská** · Točná · **5 795 m** · limit **9:56**
 
-Nejdelší výjezd. Po přidělení Hrazanské zkontroluj číslo 95 ve sbírce. Pro poslední úkol ještě dokonči předání u polikliniky.
-
-![Předání u příjmu polikliniky](../snimky/prijem.png)
+Nejdelší výjezd. Po přidělení Hrazanské zkontroluj číslo 106 ve sbírce. Pro poslední úkol ještě dokonči předání u polikliniky.
 
 ## Když poslední bod nepřibývá
 
-Vrať se na **F1 → S → 1**. Přes **End** přejdi na konec a listuj zpět přes **PgUp**. Hledej řádek bez bronzové hvězdy. Uložení můžeš zkontrolovat tak, že otevřeš detail, vrátíš se do hry a po příštím spuštění se podíváš na počet pokusů. Při přechodu na jiný počítač se řiď [návodem k přenosu uloženého postupu](instalace.md#uložený-postup).
+Vrať se na **F1 → S → 1**. Přes **End** přejdi na konec a listuj zpět přes **PgUp**. Hledej řádek bez bronzové hvězdy. Uložení můžeš zkontrolovat tak, že otevřeš detail, vrátíš se do hry a po příštím spuštění se podíváš na počet pokusů. Při přechodu na jiný počítač se řiď [návodem k přenosu uloženého postupu](pruvodce.md#postup).
 
-[↑ Přehled skupin](#jak-získat-všech-95-bodů-score) · [Zpět na hlavní stránku](../README.md)
+[↑ Přehled skupin](#jak-získat-všech-106-bodů-score) · [Zpět na hlavní stránku](pruvodce.md)

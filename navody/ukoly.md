@@ -1,8 +1,8 @@
-[← Přehled hry](../README.md) · [Činnosti 1–95](skore.md) · [Služby](sluzby.md) · [Doprava](mesto.md) · [Koleje](koleje.md)
+[← Přehled hry](pruvodce.md) · [Činnosti 1–106](skore.md) · [Služby](sluzby.md) · [Doprava](mesto.md) · [Koleje](koleje.md)
 
 # Jak získat trofeje ve SCORE
 
-Za první vyzkoušení činnosti přibude bod v horním počítadle **SCORE**. Je jich [celkem 95](skore.md). Na této stránce najdeš další tři záložky. V každé začíná číslování znovu od jedničky.
+Za první vyzkoušení činnosti přibude bod v horním počítadle **SCORE**. Je jich [celkem 106](skore.md). Na této stránce najdeš další tři záložky. V každé začíná číslování znovu od jedničky.
 
 | Ve hře | Co najdeš v návodu | Co se počítá |
 |---|---|---|
@@ -15,8 +15,6 @@ Za první vyzkoušení činnosti přibude bod v horním počítadle **SCORE**. J
 Například pro úkol **56** stiskni v záložce 2 **Home**, šestkrát **PgDn** a sedmkrát **↓**. Po dvojím potvrzení vyjedeš sanitkou do Soukalovy. Činnost **71** získáš převzetím sanitky, úkol **56** až po předání pacienta zpátky na poliklinice.
 
 Poslední sloupec uvádí postupně **bronz / stříbro / zlato**. Když je uvedeno 1 / 3 / 5, páté úspěšné dokončení už stačí na zlato. V detailu ve hře si zkontroluj, kolik ještě chybí.
-
-![Poslední stránka úkolů s čísly a podmínkami medailí](../snimky/skore-ukoly.png)
 
 ## Úkoly
 
@@ -66,8 +64,6 @@ Z garáže vyjeď přes **W**. Sleduj šipku a dojeď k cíli. Zastav a stiskni 
 
 Každý druh odpadu má šest samostatných tras. V nabídce **Delete** volíš okruh přes **← →** a druh odpadu číslem. Přes detail SCORE získáš správnou kombinaci rovnou. Dojeď ke každému bodu, zabrzdi a stiskni **E**. Po posledním stanovišti ještě zajeď do dvora a vylož náklad.
 
-![Srovnání háku nad kontejnerem na sklo](../snimky/sklo.png)
-
 | Č. | Název ve hře | Co udělat | Hotovo × |
 |---:|---|---|---:|
 | 20 | Objemný odpad / okruh 1 | Převezmi velký kontejner a odvez ho zpět do dvora. | 1 / 2 / 3 |
@@ -110,8 +106,6 @@ Každý druh odpadu má šest samostatných tras. V nabídce **Delete** volíš 
 ## Sanitka
 
 Začni na poliklinice. Dojeď do žlutého kruhu, zastav zadními dveřmi k pacientovi a před vypršením limitu stiskni **E**. Nech místo pro nosítka. Po zavření dveří se vrať k příjmu a opět stiskni **E**. Počkej, až posádka předá pacienta uvnitř. Po splnění se odemkne další úroveň. Přes **R** opakuješ výjezd, přes **J** pokračuješ na další.
-
-![Kam přistavit sanitku a nechat místo za dveřmi](../snimky/prijezd.png)
 
 | Č. | Název ve hře | Co udělat | Hotovo × |
 |---:|---|---|---:|
@@ -198,8 +192,6 @@ Pro průběžnou přepravu vyber **F1 → F8 → 1**. Zakázku změníš šipkam
 
 Vlevo v názvu je stanice, uprostřed cílová kolej a vpravo náklad. Přes **M** otevři plán, přes **V** změň výhybku. **R** mění směr při stání, **W** jede ve zvoleném směru. Zastav u vozů, spoj je přes **E** a doprav je k cílové značce. Přes **E** odpoj náklad a popojeď podle pokynů, dokud hra posun nevyhodnotí.
 
-![Výběr železničních činností](../snimky/vlaky.png)
-
 | Č. | Název ve hře | Co udělat | Hotovo × |
 |---:|---|---|---:|
 | 113 | Modřany / 4 / Uhlí | Místní úkol 1. Odstav náklad na koleji **4** a odjeď od vozů. | 1 / 2 / 3 |
@@ -264,8 +256,6 @@ Vyber úkol ve SCORE. Přes **M** si prohlédni trasu a přibliž si její konec
 
 Při mytí zapni vodu přes **X** už před koncem výchozího nástupiště. Vynechaný kus dočisti po změně směru přes **R**. Po úplném umytí úseku zastav v cílové stanici. V železničních misích potvrď **E** také na začátku a v cíli a vyčkej na konec obsluhy.
 
-![Volba úseku k umytí](../snimky/zakazka.png)
-
 | Č. | Název ve hře | Co udělat | Hotovo × |
 |---:|---|---|---:|
 | 163 | Spoj vozy s Brejlovcem | S Brejlovcem 754 dojeď ve volné jízdě k vozům, zastav a přes E je připoj. | 1 / 3 / 5 |
@@ -284,8 +274,6 @@ Při mytí zapni vodu přes **X** už před koncem výchozího nástupiště. Vy
 ## Les a Točná
 
 U letadel přidej výkon přes **W**. Vystoupej aspoň **15 m** nad zem, potom se vrať na Točnou a bezpečně dosedni na dráhu. Hra sleduje vzdálenost menší než 35 m od osy dráhy včetně jejích konců. Vrtulník má vlastní přistávací plochu. S návratem a přistáním pomůže **L**.
-
-![Let nad krajinou u Točné](../snimky/letiste.png)
 
 | Č. | Název ve hře | Co udělat | Hotovo × |
 |---:|---|---|---:|
@@ -333,8 +321,6 @@ Přes **F1 → S → 3** zkontroluj odehranou dobu. Hra sčítá minuty napří�
 
 Otevři **F1 → S → 4**. První výzva sčítá minuty, ostatní celá vystoupení, rozhovory, skladby nebo různé nástroje. U zvuků zůstaň na doslech až do konce. Předčasné přepnutí stanice nebo odchod může přehrávání přerušit.
 
-![Výzvy navíc a postup k první trofeji](../snimky/skore-navic.png)
-
 | Č. | Název ve hře | Co udělat | Limit |
 |---:|---|---|---:|
 | 1 | V lotosu u Buddhy | Po úklonách zůstaň sedět u Buddhy. Počítají se minuty v lotosu, pauzu a úklony hra vynechá. | 15 / 45 / 90 |
@@ -350,4 +336,4 @@ Otevři **F1 → S → 4**. První výzva sčítá minuty, ostatní celá vystou
 | 11 | Na plný pecky | V autě nech hrát celou skladbu až do jejího konce. Během ní neměň stanici. | 1 / 4 / 8 |
 | 12 | Rozezněná hájovna | U hájovny sesedni přes X a rozeznívej různé mísy a gong. Tentýž nástroj se započítá jen jednou. | 1 / 5 / 10 |
 
-[Zpět k přehledu činností](skore.md) · [Uložení postupu](instalace.md#uložený-postup) · [Co si vyzkoušet v bytě](pocitac.md)
+[Zpět k přehledu činností](skore.md) · [Uložení postupu](pruvodce.md#postup) · [Co si vyzkoušet v bytě](hry.md)

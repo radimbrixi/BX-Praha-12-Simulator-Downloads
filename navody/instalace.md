@@ -2,15 +2,39 @@
 
 # Hraní na druhém počítači
 
-**Windows x64 · vývojová alfa 0.26.12.17.1**
+**Windows x64 · vývojová alfa 0.26.12.18.1**
 
-1. Otevři [veřejné vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.17.1). Hru i návody získáš bez účtu na GitHubu.
-2. V oddílu **Assets** stáhni [BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.17.1/BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip). Vedle je malý soubor s koncovkou `.sha256` pro kontrolu stažení.
-3. Nech na disku místo pro ZIP i rozbalenou hru. V Průzkumníku klikni na ZIP pravým tlačítkem a vyber **Extrahovat vše**. Pro každou verzi použij novou složku, kam můžeš zapisovat.
-4. Uvnitř najdeš **BX Praha 12 Simulator.cmd**. Spusť ho dvojklikem. Při načítání se sestavuje terén, doprava i fasády. Další kopii hry mezitím nespouštěj.
+**Stav testování**
+
+Při zkoušce ZIPu v čistém prostředí Windows se zapnutou funkcí Smart App Control systém zablokoval knihovnu `GodotPlugins.dll` před otevřením nabídky. Stejnou blokaci jsme zaznamenali u předchozí verze 0.26.12.17.1. Pokud ji uvidíš, nech ochranu zapnutou a vyčkej na opravené vydání. Přibalený .NET ani přeinstalace WebView2 tuto blokaci nevyřeší.
+
+## Přenosná hra v ZIPu
+
+1. Otevři [veřejné vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.18.1). Hru i návody získáš bez účtu na GitHubu.
+2. V oddílu **Assets** stáhni [BX-Praha-12-Simulator-0.26.12.18.1-Windows-x64.zip](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.18.1/BX-Praha-12-Simulator-0.26.12.18.1-Windows-x64.zip). Vedle je malý soubor s koncovkou `.sha256` pro kontrolu stažení.
+3. ZIP má asi **1,82 GB** a rozbalená hra zabere dalších **1,93 GB**. Na disku si nech alespoň 4 GB volného místa. V Průzkumníku klikni na ZIP pravým tlačítkem a vyber **Extrahovat vše**. Pro každou verzi použij novou složku, kam můžeš zapisovat.
+4. Uvnitř najdeš **BX Praha 12 Simulator.cmd**. Spusť ho dvojklikem. Součástí je **.NET 8.0.34 pro Windows x64**. U čisté instalace Windows může být při prvním spuštění potřeba připojení k internetu kvůli ověření podpisu. Ochranu Windows nech zapnutou. Při načítání se sestavuje terén, doprava i fasády. Další kopii hry mezitím nespouštěj.
 5. Až uvidíš nabídku, stiskni **Enter** nebo **F1**. Přes **Esc** zobrazíš nápovědu, v této pauze hru ukončíš klávesou **Q**.
 
-![Úvodní obrazovka s výběrem činnosti](../snimky/rozcestnik.png)
+![Úvodní nabídka hry](../snimky/online-uvod.png)
+
+Na úvodní obrazovce zvol **C** a potvrď auto klávesou **Enter**. K rozjezdu drž **W**, přes **A** a **D** zatáčej a přes **S** brzdi. Další možnosti najdeš v [průvodci hrou](pruvodce.md). Přes **Ctrl + U** otevřeš [aktualizace a statistiky](pruvodce.md#aktualizace-a-soukromí). Hlášení statistik je výchozím nastavením zapnuté, přes **S** ho vypneš.
+
+## Testovací instalátor MSI
+
+**[Stáhnout testovací MSI · 1,93 GB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.18.1/BX-Praha-12-0.26.12.18.1-x64.msi)** · [Kontrolní součet MSI](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.18.1/BX-Praha-12-0.26.12.18.1-x64.msi.sha256)
+
+**MSI není digitálně podepsané.** Instaluje stejnou hru jako ZIP. Ke hraní stačí jedna z těchto dvou variant. V čistém Windows Sandboxu proběhla instalace, oprava i odinstalace. Při spuštění ze zástupce zablokoval Smart App Control knihovnu `GodotPlugins.dll`. Pokud chceš zachovat stávající rozehranou instalaci, nejprve si uschovej kopii složky **Saves**. Při hlášení o blokaci ochranu nevypínej.
+
+1. Zkontroluj otisk MSI podle pokynů níže. Spusť instalátor a přečti si podmínky.
+2. Po instalaci najdeš **BX Praha 12 World Simulator** v nabídce Start i na ploše. Hra se instaluje pro aktuálního uživatele do `%LOCALAPPDATA%\Programs\BX Praha 12 Simulator`.
+3. Při odinstalaci použij **Nastavení → Aplikace → Nainstalované aplikace**. Složku s postupem zálohuj před opravou i odinstalací.
+
+## Kino a výuka jazyků
+
+Pro video v [Kině Modřany](skore.md#72-kino-modřany--radim-brixí) a web Dente di Leone na počítači přes **F2 → 2** potřebuješ internet a **Microsoft Edge WebView2 Runtime**. Pokud obě služby fungují, nic nedoinstalovávej.
+
+Pokud hra hlásí chybějící WebView2, ukonči ji. Ve složce hry spusť přibalený instalátor **Runtime/MicrosoftEdgeWebView2RuntimeInstallerX64.exe**, dokonči instalaci a znovu spusť hru. U instalace přes MSI najdeš složku `Runtime` v `%LOCALAPPDATA%\Programs\BX Praha 12 Simulator`. Jde o ruční zálohu pro počítače bez WebView2. Ochrany Windows nevypínej. Když je nedostupný samotný jazykový web, můžeš si [procvičit slovíčka bez internetu](hry.md#výuka-jazyků-a-procvičování-bez-internetu).
 
 ## Uložený postup
 
@@ -27,13 +51,20 @@ Po ukončení hry si z původní složky zkopíruj celou složku **Saves** vedle
 
 Ve Windows může ochrana počítače odmítnout nepodepsanou vývojovou verzi. V takovém případě nech zabezpečení zapnuté a nahlas přesné znění chyby.
 
-## Kontrola archivu
+## Kontrola ZIPu nebo instalátoru
 
-Ve složce se staženým ZIP a jeho souborem SHA-256 otevři PowerShell. Příkaz má vrátit **True**.
+| Soubor | SHA-256 |
+| --- | --- |
+| ZIP | `4578fb26f6549f85e0f24269ae4b166cf542c7dfc6d8b62d683789ee110da081` |
+| MSI | `57b15d00ed4830ce52c83d45ace27d38b5cb02abda60e97cc0cb47d868c8ca96` |
+
+Ulož vedle staženého souboru také [otisk ZIPu](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.18.1/BX-Praha-12-Simulator-0.26.12.18.1-Windows-x64.zip.sha256) nebo [otisk MSI](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.18.1/BX-Praha-12-0.26.12.18.1-x64.msi.sha256) ze stejného vydání.
+
+Ve složce se staženými soubory otevři PowerShell. Pro instalátor nahraď název na prvním řádku názvem `BX-Praha-12-0.26.12.18.1-x64.msi`. Výsledkem musí být **True**. Pokud vyjde **False**, soubor nespouštěj.
 
 ```powershell
-$zip = 'BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip'
-(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -eq ((Get-Content -LiteralPath "$zip.sha256") -split '\s+')[0]
+$soubor = 'BX-Praha-12-Simulator-0.26.12.18.1-Windows-x64.zip'
+(Get-FileHash -LiteralPath $soubor -Algorithm SHA256).Hash -eq ((Get-Content -LiteralPath "$soubor.sha256") -split '\s+')[0]
 ```
 
 [První jízda](mesto.md) · [Vlaky a metro](koleje.md) · [Služby a výlety](sluzby.md)

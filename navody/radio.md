@@ -1,17 +1,18 @@
 [← Domů](../README.md) · [Jízda autem](mesto.md)
 
-# Čtyři stanice autorádia
+# Pět stanic autorádia
 
-Při běžném nástupu hra vylosuje jednu ze čtyř stanic. Při svozu odpadu vždy hraje Rádio Dvanáct. Pauza a přeskakování pořadů fungují dál. Mimo svoz stiskni pro změnu stanice **čárku** nebo **tečku**, případně podrž **Alt** a klikni na šipku nad názvem stanice.
+Při běžném nástupu hra vylosuje jednu z pěti stanic. Při svozu odpadu vždy hraje Rádio Dvanáct. Pauza a přeskakování pořadů fungují dál. Mimo svoz stiskni pro změnu stanice **čárku** nebo **tečku**, případně podrž **Alt** a klikni na šipku nad názvem stanice.
 
 | Stanice | Šance při nástupu | Co uslyšíš |
 |---|---:|---|
 | Rádio Dvanáct | 75 % | Čtyři skladby a 32 rozhovorů Báry a Ondry |
-| Rádio EX’STYLE | 12,5 % | 17 titulů z CD Limited Edition a šest bonusů |
+| Rádio EX’STYLE | 6,25 % | 17 titulů z CD Limited Edition a šest bonusů |
 | Rádio Brixí | 6,25 % | Fortep I–X a dvě části Mystické mše |
 | Rádio Kvintesence | 6,25 % | Něco mi schází, Sen poznání, Bonboniéra a Anička |
+| Rádio Nash PopRock | 6,25 % | To se stává, Vánoční, Strach a Štíři |
 
-Ve verzi 0.26.12.17.1 znějí skladby EX’STYLE, Brixí a Kvintesence hlasitěji. Hra upravuje hlasitost pro každou skladbu zvlášť a tlumí nejhlasitější špičky. Rádio Dvanáct si zachovalo původní hlasitost. V [sanitce](sluzby.md#sanitka-na-čas) místo hudby uslyšíš vysílačku a krátké lekce první pomoci.
+Ve verzi 0.26.12.18.1 znějí skladby EX’STYLE, Brixí a Kvintesence hlasitěji. Hra upravuje hlasitost pro každou skladbu zvlášť a tlumí nejhlasitější špičky. Rádio Dvanáct si zachovalo původní hlasitost. V [sanitce](sluzby.md#sanitka-na-čas) místo hudby uslyšíš vysílačku a krátké lekce první pomoci.
 
 ## Ovládání
 
@@ -25,7 +26,7 @@ Ve verzi 0.26.12.17.1 znějí skladby EX’STYLE, Brixí a Kvintesence hlasitěj
 
 Přeladění i **PgDn** zapnou vypnuté rádio. Každá stanice si během hry pamatuje, kde jsi přestal poslouchat. Při chůzi, otevření mapy a nabídek, během výslechu, při zásahu, nakládce, nástupu cestujícího a zapnuté siréně rádio počká. Při návratu k řízení se přehrávání obnoví, pokud jsi rádio nevypnul.
 
-Na začátku [svozu objemného odpadu](sluzby.md#svoz-a-rozvoz) má před naladěnou stanicí přednost krátký speciál Rádia Dvanáct. Všechny čtyři stanice fungují bez internetu. Nahrávky jsou součástí hry a při přehrávání se načítají přímo do paměti. Připojení potřebuješ jen k otevření videa nebo zdrojů zpráv.
+Na začátku [svozu objemného odpadu](sluzby.md#svoz-a-rozvoz) má před naladěnou stanicí přednost krátký speciál Rádia Dvanáct. Všech pět stanic fungují bez internetu. Nahrávky jsou součástí hry a při přehrávání se načítají přímo do paměti. Připojení potřebuješ jen k otevření videa nebo zdrojů zpráv.
 
 ## Rádio EX’STYLE
 
@@ -49,18 +50,22 @@ Za přibližně **30 min 15 s** uslyšíš postupně deset skladeb **Fortep I–
 
 ## Rádio Kvintesence
 
-Z Rádia Dvanáct se sem dostaneš jedním stiskem **čárky**. Na displeji uvidíš název skladby a její pořadí. Čtyři písně dohromady zaberou přibližně **16 min 43 s**.
+Z Rádia Dvanáct se sem dostaneš dvěma stisky **čárky**. Na displeji uvidíš název skladby a její pořadí. Čtyři písně dohromady zaberou přibližně **16 min 43 s**.
 
 | Číslo | Skladba |
 |---|---|
-| 01 | Něco mi schází |
-| 02 | Sen poznání |
-| 03 | Bonboniéra |
+| 01 | Bonboniéra |
+| 02 | Něco mi schází |
+| 03 | Sen poznání |
 | 04 | Anička |
 
 Kapelu najdeš na [profilu Kvintesence](https://bandzone.cz/kvintesence). Ve hře znějí verze z [profilu Dekameron](https://bandzone.cz/dekameron).
 
 ![Rádio Kvintesence ve služebním voze](../snimky/radio-kvintesence.png)
+
+## Rádio Nash PopRock
+
+Z Rádia Dvanáct stiskni jednou **čárku**. Poprvé uslyšíš *To se stává*. Přes **PgDn** můžeš přeskočit na další skladby. Následují *Vánoční*, *Strach* a *Štíři*.
 
 ## Rádio Dvanáct
 
@@ -74,6 +79,6 @@ V každém rozhovoru zazní skutečná zajímavost a vymyšlená pointa. Po krá
 
 **Delete → 1** vybere svoz objemného odpadu. V roce 2011 porota soutěže *Česko Slovensko má talent* vybrala Radimovi z novin [harmonogram přistavování kontejnerů](https://www.lupa.cz/tiskove-zpravy/sedmy-dil-csmt/). Radim ho zhudebnil přímo na pódiu.
 
-Herní moderátor připomene příběh při začátku okruhu. Podrž **Alt** a klikni na **Talent 2011 / Otevřít YouTube**. Hra se pozastaví a otevře [oficiální video vystoupení](https://www.youtube.com/watch?v=DLiYBNu5BEo) v prohlížeči. Televizní nahrávka není v ZIPu.
+Herní moderátor připomene příběh při začátku okruhu. Podrž **Alt** a klikni na **Talent 2011 / Otevřít YouTube**. Hra se pozastaví a otevře [oficiální video vystoupení](https://www.youtube.com/watch?v=DLiYBNu5BEo) v prohlížeči. Pokud chceš projekci přímo ve hře, zamiř do [Kina Modřany](skore.md#72-kino-modřany--radim-brixí). V obou případech potřebuješ internet.
 
 ![Speciál při svozu objemného odpadu](../snimky/radio-svoz.png)

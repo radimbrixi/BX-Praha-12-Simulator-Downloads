@@ -1,12 +1,12 @@
 [← Domů](../README.md) · [Stažení](instalace.md)
 
-# Co je ve vývojové alfě 0.26.12.17.1
+# Co je ve vývojové alfě 0.26.12.18.1
 
 Herní svět soustředí podrobné ulice a provozovny do Prahy 12. Do okolí pokračují vybrané silnice a železniční tratě. Metro pokrývá linky A, B, C a herní podobu plánované linky D. U části stanic je hranice světa u výstupních dveří. Stavba a provoz D ve hře jsou fikce podle návrhů.
 
 ## Kontrolní jízdy
 
-Při vývoji jsme zvlášť zkoušeli průchodnost, ovládání a zvuk. Uvedené počty a časy platí pro herní model. Míru podobnosti se skutečnou Prahou popisujeme [níže](#otevřené-připomínky).
+Přehled shrnuje zkoušky průchodnosti, ovládání a zvuku z různých fází vývoje. Některé jízdy proběhly ve starších sestaveních. Uvedené počty a časy platí pro herní model. Míru podobnosti se skutečnou Prahou popisujeme [níže](#otevřené-připomínky).
 
 | Místo a vstup | Pozorováno |
 |---|---|
@@ -36,7 +36,7 @@ Při vývoji jsme zvlášť zkoušeli průchodnost, ovládání a zvuk. Uvedené
 | Pepa a Venca | 16 800 kontrol úchopu madel v šesti režimech. Při 74 km/h ještě stojí na stupátkách, při 74,01 km/h už vlají. |
 | [Počítač v bytě](pocitac.md) | Cesta ke stolu i zpět ve všech 35 bytech. BIOS, výběr her, komentář hostitelky s titulky, přiblížení a návrat přes Pause v rozlišeních 1280 × 720, 1920 × 1080 a 3840 × 2160. |
 | [Podpora](../PODPORA.md) | Ověřené načtení kódu z obrázků 142 ploch metra a 19 nových míst v ulicích ve třech rozlišeních. |
-| [SCORE podle čísel](skore.md) | Názvy a pořadí všech 95 činností i [ostatních 211 řádků](ukoly.md) odpovídají výpisu hry. Kontrola textu neznamená odehrání každé úrovně na zlato. |
+| [SCORE podle čísel](skore.md) | Názvy a pořadí všech 106 činností i [ostatních 211 řádků](ukoly.md) odpovídají výpisu hry. Kontrola textu neznamená odehrání každé úrovně na zlato. |
 | SCORE, zavřít a znovu načíst | Obnoveno 10 činností a 525 XP. Oslava se při načtení nezopakovala. |
 | Oba výtahy, změna ukazatele a zvuku | 13 zastavení na kabinu. Do obou výtahů lze dojít od každého vchodu. |
 | Výstraha na C, od stisku E při požadavku na jízdu | Kontrolka 1,74 s, křídla 5,82 s, doraz 7,06 s, odbrzdění 7,28 s, rozjezd 7,36 s. |
@@ -59,7 +59,7 @@ Při výstupu v patře bys měl vidět dvě okna a vlevo dveře ke schodům. Vra
 - **Zvuk** veřejné verze používá vlastní syntetické gongy a ruchy metra. Hlášení a zvuky výtahů jsou syntetické. Rozteče kolejových spojů a charakter jednotlivých vozů se dál upřesňují.
 - **Kabina metra** dovolí přibrat až dva kolegy. Pro rozhovory kombinujeme 96 námětů, 288 point a 24 úvodů do 6 912 variant. Mezi příhodami je 3,5 až 6,5 sekundy ticha. Hlášení má přednost.
 - **Chatky po hostech** jsme srovnali s [galerií ubytování](https://www.booking.com/hotel/cz/prague-retro-challenge-and-garden.cs.html). Rozměry jsou odhad, dvůr ve hře je světlejší a drobný nábytek jednodušší.
-- **Příjem polikliniky** je herní přístavba u služební komunikace. Polohu dveří a uspořádání příjmu jsme odhadli.
+- **Příjem polikliniky** najdeš ve hře za stromem na parkovišti. Posádka vchází napravo od lékárny. Přesná shoda se skutečným vstupem a interiérem zůstává neověřená.
 - **Domy a ulice** mají různou úroveň detailu. Pro Plovdivskou chybí původní výkres konkrétního vchodu. Typ D12 a popis domu pomohly s rozmístěním bytů a výtahů. U radnice známe polohu schodišť podle půdorysů. Výšky, šířky a počty stupňů jsou odhady. Ceny a nabídky prodejen jsou herní.
 - **Tržnice Sapa** má 45 pojmenovaných provozoven. U dalších 58 stánků najdeš na štítu druh zboží nebo služby. Z 1 794 poloh aut odečtených z leteckých snímků se do modelu vešlo 1 645. Zbytek by zasahoval do průjezdů, dveří, zdí nebo jiných vozů. Přesná podoba jednotlivých průčelí zůstává neověřená.
 
@@ -71,4 +71,4 @@ Při výstupu v patře bys měl vidět dvě okna a vlevo dveře ke schodům. Vra
 
 Do [nové připomínky](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new) napiš číslo verze, místo, směr jízdy, typ vozu, poslední stisknutou klávesu a výsledek, který jsi čekal. Pomůže snímek s viditelným názvem zastávky. U zvuku přidej, při jakém pohybu měl zaznít.
 
-**Číslování vydání** používá formát `0.RR.MM.DD.pořadí`. Úvodní 0 označuje vývojovou alfu. Číslo 0.26.12.17.1 patří prvnímu sestavení ze 17. prosince 2026.
+**Číslování vydání** používá formát `0.RR.MM.DD.pořadí`. Úvodní 0 označuje vývojovou alfu. Číslo 0.26.12.18.1 patří prvnímu sestavení z 18. prosince 2026.

@@ -27,6 +27,8 @@ Stiskni **I** ve hře, v pauze nebo v rozcestníku **F1**. Dalším **I** nebo p
 
 Myší vyber **DONATE** na úvodní obrazovce, ve **F1** nebo vedle Rozcestníku. Při jízdě uvolníš kurzor podržením **Alt**. Klávesou **C** zkopíruješ číslo účtu, **V** ovládá hlasový vzkaz. Připomínka se sama ukáže jednou při první pauze po dvou hodinách hraní. XP ani splněné úkoly částku nemění.
 
+Ve hře otevřeš druhou nabídku přes **Tab** nebo duhové tlačítko. Nabídne **999 Kč** za tři příspěvky najednou. Pro vlastní částku stiskni **B**. Podrobnosti najdeš [v průvodci](navody/pruvodce.md#aktualizace-a-soukromí).
+
 ![Nabídka dobrovolné podpory ve hře](snimky/podpora.png)
 
 | Na zastávce | V metru |

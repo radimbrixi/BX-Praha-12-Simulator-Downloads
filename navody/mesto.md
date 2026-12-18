@@ -40,7 +40,11 @@ V rozcestníku otevři **F1 → N** a vyber číslicí **1–8** tahač, nákla�
 
 ## Tankování
 
-Zastav u stojanu na Lhotecké, v ulici Československého exilu nebo v Krči u nádraží. Přes **G** otevři tankování, zvol množství šipkami a potvrď přes **G** nebo **Enter**. Během čerpání ho můžeš zastavit přes **Esc**. Zaplatíš za celé načerpané litry. Dalším **Esc** zavřeš účtenku. Ceny a účtenka jsou součástí hry.
+Zastav u stojanu na Lhotecké, v ulici Československého exilu nebo v Krči u nádraží. Přes **G** otevři tankování. Hra vybere palivo podle vozu. Šipkami **← →** změň množství o litr, přes **↓ ↑** o pět litrů. Před čerpáním můžeš objednávku zrušit přes **Esc**.
+
+Přes **G** nebo **Enter** spusť čerpání. U Trabantu 601 a Wartburgu 353 vedou do jedné pistole dvě hadice. Černou teče Speciál, oranžovou olej 2T. U Škody 120, Formana a Brouka tankuješ čistý Speciál. [Volbu vozu, zvuk motoru a objem nádrže](pruvodce.md#tankování-a-zvuk-motoru) najdeš v průvodci.
+
+Přes **G** nebo **Esc** můžeš čerpání ukončit dřív. Zaplatíš za celé načerpané litry. Za deset litrů směsi včetně oleje dáš ve hře 390 Kč. Doklad zavři přes **G**.
 
 **End** vybere nejvyšší množství, které se vejde do nádrže a na které máš peníze. Objednávku můžeš otevřít i po vystoupení. Po dobu hraní se odečítá palivo i herní peníze. Po novém spuštění se nádrž a peněženka obnoví. S prázdnou nádrží můžeš dojet ke stojanu.
 
@@ -49,6 +53,8 @@ Zastav u stojanu na Lhotecké, v ulici Československého exilu nebo v Krči u n
 | ![Příjezd ke stojanům RS Petrol](../snimky/pumpa-krc.png) | ![Objednávka u stojanu](../snimky/tankovani.png) |
 
 ## Auto nebo taxi
+
+Na hlavní obrazovce stiskni **C**, vyber vůz a potvrď přes **Enter**. Přidej plyn přes **W**, zatáčej přes **A** a **D**, přes **S** brzdi. Za jízdy zapni blinkr přes **Ctrl + A** nebo **Ctrl + D**. Stejná kombinace ho vypne.
 
 Brzdi přes **S** nebo **↓**. I na svahu můžeš držet brzdu až do zastavení. Pro couvání pusť obě brzdové klávesy a znovu stiskni **S** nebo **↓**.
 
@@ -70,7 +76,7 @@ Pěšky se přibliž ke stojícímu vozu. Sleduj nabídku **F**, požádej o pů
 
 Z úvodu otevři **F2**. V prázdném stojícím taxi vybereš **J** jeden z patnácti vozů. **K** přepíná službu a soukromou jízdu. Přijeď na označené místo, zastav, stiskni **E** a stejný postup opakuj u cíle.
 
-V autě **čárkou** a **tečkou** přepínej [čtyři stanice autorádia](radio.md). **PgDn** přeskočí skladbu, **PgUp** rádio vypne a zapne.
+V autě **čárkou** a **tečkou** přepínej [pět stanic autorádia](radio.md). **PgDn** přeskočí skladbu, **PgUp** rádio vypne a zapne.
 
 ## Autobus a tramvaj
 
@@ -141,7 +147,7 @@ Ve všech 35 bytech se po zaklepání otevřou dveře. Vejdi a stiskni **E** pro
 |---|---|
 | ![Pozvání do bytu](../snimky/pozvani.png) | ![Rodina s domácím mazlíčkem](../snimky/rodina.png) |
 
-**4** spustí šachy, **5** dámu. Dojdi ke stolu a přes **6** zapni počítač. Z dálky ti šestka napoví, kde ho hledat. Po BIOSu stiskni ve správci souborů **F2**. Vyber [jednu z pěti her](pocitac.md), včetně samotné Prahy 12. V ní můžeš navštívit další byt. Klikni na blikající lištu s číslem bytu nebo stiskni **Pause** pro návrat o jednu návštěvu zpět. Okna sdílejí uložený postup. Po zavření hlavního programu se otevřené návštěvy neobnoví.
+**4** spustí šachy. V bytě 32 otevře **5** [výběr 21 her](hry.md), v ostatních bytech spustí oblíbenou hru hostitelů. Dojdi ke stolu a přes **6** zapni počítač. Z dálky ti šestka napoví, kde ho hledat. Po BIOSu stiskni ve správci souborů **F2**. Přes **2** si [procvič jazyky](hry.md#výuka-jazyků-a-procvičování-bez-internetu) nebo přes **1** spusť další Prahu 12. V ní můžeš navštívit další byt. Klikni na blikající lištu s číslem bytu nebo stiskni **Pause** pro návrat o jednu návštěvu zpět. Okna sdílejí uložený postup. Po zavření hlavního programu se otevřené návštěvy neobnoví.
 
 Při příchodu z ulice najdeš kočárkárnu uprostřed delší pravé stěny za druhými dveřmi. V koupelnách 4+1 je umyvadlo se zrcadlem u stěny společné s WC. V 11. patře se rozhlédni u nákladního výtahu po žebříku do strojovny.
 

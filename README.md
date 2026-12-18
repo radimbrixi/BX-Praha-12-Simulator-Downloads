@@ -1,10 +1,12 @@
 # BX Praha 12 World Simulator
 
-**Vývojová alfa · 0.26.12.17.1 · Windows x64 · Čeština**
+**Vývojová alfa · 0.26.12.18.1 · Windows x64 · Čeština**
+
+**Upozornění pro Windows 11.** Smart App Control může při startu zablokovat knihovnu hry. Pokud k tomu dojde, nech ochranu zapnutou. [Testovací MSI a známá omezení](navody/instalace.md#testovací-instalátor-msi) najdeš v návodu.
 
 Vyjeď ze Sofijského náměstí na kole, převezmi tramvaj a v Libuši dojdi na nástupiště metra D. Na Pankráci můžeš přestoupit na C nebo v Krči pokračovat jako strojvedoucí. Hra spojuje průzkum Prahy 12 s řízením vozidel, přepravou cestujících, prací městských služeb a létáním z Točné.
 
-**[Stáhnout hru pro Windows · ZIP](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.17.1/BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip)** &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases) &nbsp; · &nbsp; [Návod pro notebook](navody/instalace.md)
+**[Stáhnout hru pro Windows · ZIP 1,82 GB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.18.1/BX-Praha-12-Simulator-0.26.12.18.1-Windows-x64.zip)** &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases) &nbsp; · &nbsp; [Instalace na Windows](navody/instalace.md)
 
 **[DONATE · Podpoř autora našeho Matrixu](PODPORA.md)** &nbsp; · &nbsp; [Podmínky hraní](LICENSE.md) &nbsp; · &nbsp; [Autoři a zdroje](CREDITS.md)
 
@@ -12,28 +14,42 @@ Hraješ zdarma bez registrace i po dvou hodinách. Doporučený příspěvek 450
 
 ![Pěší zóna na Sofijském náměstí v herním modelu Modřan](snimky/namesti.png)
 
+## Začni tady
+
+**[Průvodce hrou krok za krokem](navody/pruvodce.md)** · [Stažení a první spuštění](navody/instalace.md) · [Ovládání v ulicích](navody/mesto.md) · [Uložení postupu](navody/pruvodce.md#postup)
+
+Na úvodu zvol **C** pro volnou jízdu autem a potvrď model přes **Enter**. Přidej plyn přes **W**, zatáčej přes **A** a **D**, zpomal přes **S**. Po zastavení pusť **S** a dalším stiskem zařaď zpátečku.
+
+**Zkus Trabant přes F1 → C → 8.** Klávesou **PgUp** vypni rádio a poslechni si hlasitější motor. U stojanu stiskni **G**. [Speciál a olej 2T](navody/pruvodce.md#tankování-a-zvuk-motoru) tečou dvěma hadicemi do jedné pistole. V návodu najdeš také zkratky pro Wartburg, Brouka, Škodu 120 a Formana.
+
+V **F1** začínáš ve skupině **Pěšky a po okolí**. Stiskni **PgDn**. Na druhé stránce tě **1** zavede [ke koním](navody/pruvodce.md#vyjížďka-alejí), **8** k [šipkám v Pomeranči](navody/skore.md#71-šipky--club-bar-pomeranč) a **9** do [Kina Modřany](navody/skore.md#72-kino-modřany--radim-brixí). V 17. řadě spusť vystoupení z ČSMT mezerníkem.
+
+[Jak přistát s vrtulníkem](navody/pruvodce.md#přistání-s-vrtulníkem) · [Kde předat pacienta](navody/pruvodce.md#sanitkou-na-polikliniku) · [Jak se setkat s guruem](navody/pruvodce.md#jak-se-setkat-s-guruem) · [Výhled od kostela](navody/pruvodce.md#lavička-a-modlitba-za-všechny)
+
 ## Jak získat každý bod SCORE
 
 Pro první bod stačí zkusit jednu činnost. Například v Plovdivské se započítá až vstup do domu. V nabídce **F1 → S** si vyber záložku a najdi číslo, které ti chybí. První **Enter** ukáže podrobnosti a druhý tě přenese na začátek vybrané činnosti.
 
 | Klávesa | Návod podle čísla | Co se počítá |
 |---|---|---|
-| **1** | [Všech 95 činností](navody/skore.md) | Za první vyzkoušení přidáš bod do horního počítadla SCORE. |
+| **1** | [Všech 106 činností](navody/skore.md) | Za první vyzkoušení přidáš bod do horního počítadla SCORE. |
 | **2** | [192 úkolů](navody/ukoly.md#úkoly) | Dokonči konkrétní jízdu, případ, zásah nebo zakázku. |
 | **3** | [7 časových trofejí](navody/ukoly.md#čas-ve-hře) | Započítává se čas strávený hraním. |
 | **4** | [12 výzev navíc](navody/ukoly.md#navíc) | Poslechni si celé rozhovory, rozezni gong nebo medituj. |
 
-| [Činnost 63 · Na návštěvě v Modřanech](navody/skore.md#pesky) | [Počítač v bytě · Pět her přes F2](navody/pocitac.md) |
+| [Činnost 63 · Na návštěvě v Modřanech](navody/skore.md#pesky) | [Počítač v bytě 32 · 21 her a výuka jazyků](navody/hry.md) |
 |---|---|
-| [![Detail bodu 63 ve hře](snimky/skore-byt.png)](navody/skore.md#pesky) | [![Výběr her na monitoru v bytě](snimky/pc-vyber.png)](navody/pocitac.md) |
-| **F1 → Pěšky a po okolí → 9** tě přenese ke vchodu 3266. Vejdi přes **E**, zaklepej u bytu a počkej na pozvání. | Dojdi ke stolu, zapni počítač přes **6** a po startu stiskni **F2**. Přes **1** si zahraješ Prahu 12 přímo v Praze 12. **Pause** tě vrátí o jednu návštěvu zpět. |
+| [![Detail bodu 63 ve hře](snimky/skore-byt.png)](navody/skore.md#pesky) | [![Nabídka her a jazyků v bytě 32](snimky/pracovna-f2-nahore.png)](navody/hry.md) |
+| **F1 → Pěšky a po okolí → 9** tě přenese ke vchodu 3266. Vejdi přes **E** a vyjeď do desátého patra. V bytě 32 po pozvání stiskni **5**. [Vyber hru](navody/hry.md#jak-vybrat-hru) šipkami a potvrď přes **Enter**, nebo klikni na název. **Esc** tě vrátí do bytu. | Dojdi ke stolu, zapni počítač přes **6** a po startu stiskni **F2**. Přes **1** si zahraješ Prahu 12 přímo v Praze 12, přes **2** si [procvičíš slovíčka](navody/hry.md#výuka-jazyků-a-procvičování-bez-internetu). **Pause** tě vrátí o jednu návštěvu zpět. |
 
 ## První spuštění
 
-1. Balíček si stáhni bez přihlášení. V [Assets u vydání 0.26.12.17.1](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.17.1) vyber **BX-Praha-12-Simulator-0.26.12.17.1-Windows-x64.zip**. Automatický archiv „Source code“ obsahuje zdejší návody a obrázky.
-2. V Průzkumníku zvol **Extrahovat vše** do nové zapisovatelné složky. Nech pohromadě všechny rozbalené složky včetně `Game`, `Runtime` a skryté složky `.data`. Hra má vlastní Godot a .NET a po rozbalení funguje offline.
+1. Balíček si stáhni bez přihlášení. V [Assets u vydání 0.26.12.18.1](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.18.1) vyber **BX-Praha-12-Simulator-0.26.12.18.1-Windows-x64.zip**. Automatický archiv „Source code“ obsahuje zdejší návody a obrázky.
+2. V Průzkumníku zvol **Extrahovat vše** do nové zapisovatelné složky. Nech pohromadě všechny rozbalené složky včetně `Game`, `Runtime` a skryté složky `.data`. Po rozbalení zabírá hra asi 1,93 GB. Godot i .NET jsou uvnitř balíčku. Při prvním spuštění může Windows potřebovat internet pro ověření podpisu.
 3. Dvojklikem spusť **BX Praha 12 Simulator.cmd**. Při prvním načtení dej hře čas na sestavení ulic. V titulku vývojové verze se může objevit „DEBUG“.
 4. **Enter** začne na Sofijském náměstí. **F1** otevře rozcestník. **← →** mění skupinu, **↑ ↓** vybírá činnost a **Enter** ji spustí. Aktuální ovládání zobrazíš přes **Esc**.
+
+V nabídce [Aktualizace a statistiky](navody/pruvodce.md#aktualizace-a-soukromí) přes **Ctrl + U** můžeš klávesou **S** vypnout hlášení statistik. Ve výchozím stavu hra posílá náhodné ID instalace, verzi, počet spuštění, odehraný čas a odznaky. Skóre ti zůstane uložené místně.
 
 | [Město a doprava](navody/mesto.md) | [Metro a železnice](navody/koleje.md) |
 |---|---|
@@ -43,15 +59,15 @@ Pro první bod stačí zkusit jednu činnost. Například v Plovdivské se zapo�
 | [![Záchrana z okna panelového domu](snimky/hasici.png)](navody/sluzby.md) | [![Let z Točné nad krajinou](snimky/letiste.png)](navody/sluzby.md) |
 | Sanitka na čas, odvoz po hostech, obě policejní hlídky, hasiči, svoz skla a rozvoz na paletách. | Výběr ze 13 letadel, vrtulník, bikepark, vyjížďky, meditační les a knihovna. |
 
-![Rozcestník F1 s nabídkou činností](snimky/volba-cinnosti.png)
+![Rozcestník F1 s nabídkou činností](snimky/rozcestnik.png)
 
-## Nově ve verzi 0.26.12.17.1
+## Další hry, výlety a služby
 
 | [Mozaika](navody/pocitac.md) | [Příliv](navody/pocitac.md) | [Tři na tahu](navody/pocitac.md) | [Šachta 12](navody/pocitac.md) |
 |---|---|---|---|
 | ![Padající dílky](snimky/pc-mozaika.png) | ![Pinball s dvojicí pálek](snimky/pc-priliv.png) | ![Tři v řadě proti počítači](snimky/pc-tri.png) | ![Bludiště se strážci](snimky/pc-sachta.png) |
 
-V autě drž **S** až do zastavení. Zpátečku zařadíš po uvolnění a novém stisku. Ze Sofijského náměstí se rozhlédni po protějším svahu a na kole zkus horní ochoz u Vratislava. V metru vyzkoušej upravený úsek z Roztyl na Kačerov a podívej se po [nových plakátech](PODPORA.md#kde-najdu-kód-ve-hře).
+Ze Sofijského náměstí se rozhlédni po protějším svahu a na kole zkus horní ochoz u Vratislava. V metru vyzkoušej upravený úsek z Roztyl na Kačerov a podívej se po [nových plakátech](PODPORA.md#kde-najdu-kód-ve-hře).
 
 | [Za volantem náklaďáku](navody/mesto.md#nákladní-vozy) | [Údržba metra](navody/koleje.md#služební-mycí-drezína) |
 |---|---|
@@ -86,7 +102,7 @@ Po [radnici](navody/mesto.md#schody-na-radnici) teď můžeš chodit po schodech
 
 ## Co vyzkoušet v této alfě
 
-- [Autorádio](navody/radio.md) přepínej čárkou a tečkou. Rádio EX’STYLE má 23 skladeb. Rádio Brixí hraje cyklus Fortep a dvě části Mystické mše. Na Rádiu Kvintesence uslyšíš čtyři české písně kapely.
+- [Autorádio](navody/radio.md) přepínej čárkou a tečkou. Rádio EX’STYLE má 23 skladeb. Rádio Brixí hraje cyklus Fortep a dvě části Mystické mše. Na Rádiu Kvintesence uslyšíš čtyři české písně kapely. Pátá stanice, Rádio Nash PopRock, začíná skladbou *To se stává*.
 - Zkus **Delete → 1**. Při svozu objemného odpadu uslyšíš speciál o soutěži Česko Slovensko má talent. [Pepa a Venca](navody/sluzby.md#svoz-a-rozvoz) za jízdy komentují zatáčky a výmoly.
 
 - [Plovdivská 3266](navody/mesto.md#plovdivská-3266) má oba vchody. Přivolej si osobní výtah, poslechni si změny pater a z okna v desátém se podívej do dvora. Nákladním se svez do sklepa.
@@ -95,7 +111,7 @@ Po [radnici](navody/mesto.md#schody-na-radnici) teď můžeš chodit po schodech
 
 ## Rozsah a přesnost
 
-V této verzi je **95 činností, 192 úkolů, 7 časových trofejí a 12 výzev navíc**. Otevři **F1 → S** a vyber si další úkol. Postup se ukládá do složky `Saves`. Při přenosu na druhý počítač ji přenes zvlášť.
+V této verzi je **106 činností, 192 úkolů, 7 časových trofejí a 12 výzev navíc**. Otevři **F1 → S** a vyber si další úkol. Postup se ukládá do složky `Saves`. Při přenosu na druhý počítač ji přenes zvlášť.
 
 [Co už bylo otestováno a kde model ještě nesedí](navody/stav.md) · [Zdroje a přesnost](navody/stav.md#podklady) · [Hlášení chyb](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new)
 
