@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="cs">
 <meta charset="utf-8">
+<meta name="world-programs" content="0ef743ec5e48e9e156be7cc6e3ccdee3c9f8c19b4d9d7d5f4b934e7718543f6b">
 <meta name="packed" content=".gz.bin">
 <meta name="world-assets" content="./world/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,6 +33,11 @@ progress::-moz-progress-bar { background:#ed4b54 }
     animation:pulse 1.65s linear infinite; will-change:transform }
 @keyframes pulse { from { transform:translateX(-100%) } to { transform:translateX(334%) } }
 @media (prefers-reduced-motion:reduce) { .track::after { display:none; animation:none } }
+#interrupted { width:min(440px,92vw); max-height:94vh; padding:24px; color:inherit; background:#101a25; border:1px solid #53667c; border-radius:14px }
+#interrupted::backdrop { background:#06121bc9 }
+#interrupted h2 { font-size:23px; margin:0 }
+#interrupted p { line-height:1.5; color:#d5e0ea }
+#interrupted button { background:#67f9c2; color:#101820; border-radius:7px; padding:11px 18px; font:inherit; font-weight:700; border:0; cursor:pointer }
 #busy { position:fixed; z-index:1; top:12%; left:50%; transform:translateX(-50%); pointer-events:none;
     background:#101a25; color:white; padding:11px 20px; border-radius:9px; font-weight:600 }
 #busy::before { content:''; display:inline-block; vertical-align:middle; width:15px; height:15px;
@@ -82,6 +88,11 @@ footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5
 </style>
 <canvas id="canvas" tabindex="0" aria-label="Simulátor metra Praha"></canvas>
 <div id="busy" hidden role="status">Načítám…</div>
+<dialog id="interrupted" aria-labelledby="interruption" aria-describedby="reason">
+  <h2 id="interruption">Hra se zastavila</h2>
+  <p id="reason"></p>
+  <button type="button" autofocus>Načíst hru znovu</button>
+</dialog>
 <main id="boot">
   <section>
     <header><strong>C</strong> BX PRAHA 12 &nbsp; / &nbsp; METRO <a id="donate" href="https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/blob/main/PODPORA.md" target="_blank" rel="noopener noreferrer">DONATE</a></header>
@@ -93,7 +104,7 @@ footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5
     <noscript>Ke spuštění hry je potřeba JavaScript.</noscript>
   </section>
 </main>
-<script defer src="godot.js?packed=2"></script>
+<script defer src="godot.js?packed=7dd09aecd3ff7390"></script>
 <script>
 const boot = document.querySelector('#boot'), bar = boot.querySelector('progress'), statusText = boot.querySelector('p');
 const percent=boot.querySelector('output');
@@ -249,13 +260,62 @@ async function play() {
     const fileSizes = await fetch('twodog.sizes.json').then(r=>r.ok ? r.json() : {});
     let loadingWorld=false,startedAt=0,pulse,finished=false,actionTimer;
     const busy=document.querySelector('#busy');
+    const interrupted=document.querySelector('#interrupted');
+    let failed=false;
+    const programs=new AbortController();
+    function stopGame(reason){
+        if(failed)return;
+        failed=finished=true;
+        programs.abort();
+        clearInterval(refresh);
+        clearInterval(pulse);
+        clearTimeout(actionTimer);
+        stopDigits();
+        busy.hidden=true;
+        if(document.pointerLockElement===canvas)document.exitPointerLock();
+        canvas.inert=true;
+        interrupted.querySelector('p').textContent=reason+' Neuložený průběh jízdy se může ztratit.';
+        interrupted.querySelector('button').onclick=()=>location.reload();
+        interrupted.oncancel=e=>e.preventDefault();
+        interrupted.showModal();
+    }
+    function checkFault(message){
+        if(/OutOfMemoryException|out of memory|realloc_static|cannot enlarge memory/i.test(message))
+            stopGame('Hře došla paměť. Pomůže zavřít další karty se hrou.');
+        else if(/memory access out of bounds|worker sent an error|RuntimeError: (?:unreachable|abort)/i.test(message))
+            stopGame('Herní modul přestal odpovídat.');
+    }
+    window.addEventListener('error',e=>checkFault(e.message||e.error?.message));
+    window.addEventListener('unhandledrejection',e=>checkFault(e.reason?.message||e.reason));
+    canvas.addEventListener('webglcontextlost',()=>stopGame('Prohlížeč ztratil spojení s grafikou.'));
+    // Capturing requires a user gesture. A denied request otherwise repeats
+    // on every game frame, also when the player is using DevTools.
+    if(canvas.requestPointerLock){
+        const lock=canvas.requestPointerLock.bind(canvas);
+        let pending=false,denied=false;
+        canvas.addEventListener('pointerdown',()=>{denied=false},true);
+        canvas.addEventListener('keydown',e=>{if(!e.repeat)denied=false},true);
+        document.addEventListener('pointerlockerror',()=>{denied=true;pending=false});
+        document.addEventListener('pointerlockchange',()=>{
+            pending=false;
+            if(failed && document.pointerLockElement===canvas)document.exitPointerLock();
+        });
+        canvas.requestPointerLock=(...args)=>{
+            if(failed||pending||denied||canvas.inert||document.hidden||!document.hasFocus()||document.pointerLockElement===canvas)return;
+            pending=true;
+            try { return lock(...args)?.catch(()=>{denied=true;pending=false}); }
+            catch {denied=true;pending=false;}
+        };
+    }
     const show = (success=true) => {
         if(finished)return;
         finished=true;
         clearInterval(refresh);
         clearInterval(pulse);
+        programs.abort();
         if(success){paintProgress(true);statusText.textContent='Připraveno';}
         setTimeout(()=>{
+            if(failed)return;
             if(success && world && reading){
                 boot.classList.add('ready');
                 enter.hidden=false;
@@ -275,7 +335,12 @@ async function play() {
     let phase='Připravuji město';
     const engine = new Engine({executable:'godot',canvasResizePolicy:2,focusCanvas:!world,args,fileSizes,precompressedSuffix,
         persistentPaths:world?['/userfs','/Saves']:['/userfs'],
+        onPrintError(...line) {
+            console.error(...line);
+            checkFault(line.join(' '));
+        },
         onPrint(...line) {
+            if(failed)return;
             const message=line.join(' ').trim();
             if(world && message==='WORLD ACTION'){
                 clearTimeout(actionTimer);
@@ -291,7 +356,17 @@ async function play() {
             if(world && message.startsWith('WORLD ')){
                 const stage=stages[message.slice(6)];
                 if(stage){advance(...stage);phase=stage[3];}
-                if(message==='WORLD READY' || message==='WORLD FAILED')show(message==='WORLD READY');
+                if(message==='WORLD SKY'){
+                    // The WebGL context now exists. Warm the same programs while
+                    // the world is built, without delaying a browser that lacks KHR.
+                    const hash=document.querySelector('meta[name=world-programs]')?.content;
+                    if(hash)import('./Programs.mjs').then(m=>m.preparePrograms(canvas,hash,
+                        programs.signal,options.has('telemetry'))).catch(e=>{
+                        if(!programs.signal.aborted)console.warn('WebGL warm-up',e.message);
+                    });
+                }
+                if(message==='WORLD READY')show();
+                if(message==='WORLD FAILED')stopGame('Město se nepodařilo načíst.');
             }
         },
         onProgress(done,total) {
@@ -315,9 +390,10 @@ async function play() {
         window.bxCinema=createCinema(canvas);
         await engine.init('godot');
         loadingWorld=true;
-        await mountWorld(engine,world,(done,total)=>{
+        await mountWorld(engine,world,(done,total,local=0)=>{
             advance(.05+.15*done/total,.20,25000);
-            statusText.textContent='Načítám město · '+Math.round(done/1e6)+' z '+Math.round(total/1e6)+' MB';
+            statusText.textContent='Město · '+Math.round(done/1e6)+' z '+Math.round(total/1e6)+' MB'+
+                (local?' · '+Math.round(local/1e6)+' MB z disku':'');
         });
         advance(.20,.21,5000);
         startedAt=performance.now();
@@ -333,7 +409,7 @@ async function play() {
     catch(error) { clearInterval(pulse); throw error; }
     if (!world && !Engine.reportsFrames) show();
     if(world){
-        const sync=()=>engine.rtenv?.FS?.syncfs(false,error=>{if(error)console.error(error);});
+        const sync=()=>!failed && engine.rtenv?.FS?.syncfs(false,error=>{if(error)console.error(error);});
         window.addEventListener('pagehide',sync);
         document.addEventListener('visibilitychange',()=>{if(document.hidden)sync();});
         setInterval(()=>{if(!document.hidden && !boot.isConnected)sync();},10000);

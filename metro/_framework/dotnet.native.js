@@ -327,7 +327,7 @@ if (ENVIRONMENT_IS_WEB || ENVIRONMENT_IS_WORKER) {
    xhr.send(null);
   };
  }
-} else  {}
+} else {}
 
 var out = Module["print"] || console.log.bind(console);
 
@@ -405,7 +405,7 @@ if (ENVIRONMENT_IS_PTHREAD) {
  } else {
   wasmMemory = new WebAssembly.Memory({
    "initial": INITIAL_MEMORY / 65536,
-   "maximum": 2147483648 / 65536,
+   "maximum": 3221225472 / 65536,
    "shared": true
   });
   if (!(wasmMemory.buffer instanceof SharedArrayBuffer)) {
@@ -617,6 +617,7 @@ function createWasm() {
  };
  /** @param {WebAssembly.Module=} module*/ function receiveInstance(instance, module) {
   wasmExports = instance.exports;
+  wasmExports = applySignatureConversions(wasmExports);
   Module["wasmExports"] = wasmExports;
   registerTLSInit(wasmExports["_emscripten_tls_init"]);
   wasmTable = wasmExports["__indirect_function_table"];
@@ -644,7 +645,7 @@ function createWasm() {
 var ASM_CONSTS = {
  7357008: ($0, $1) => {
   if (globalThis.webgpuDump) {
-   globalThis.webgpuLastSpirv = Array.from(GROWABLE_HEAP_U8().subarray($0, $0 + $1));
+   globalThis.webgpuLastSpirv = Array.from(GROWABLE_HEAP_U8().subarray($0 >>> 0, $0 + $1 >>> 0));
   }
  },
  7357114: () => typeof navigator !== "undefined" && /firefox/i.test(navigator.userAgent || "") ? 1 : 0,
@@ -716,7 +717,7 @@ var ASM_CONSTS = {
    detail: $0
   }));
  },
- 7359603: ($0, $1, $2) => WebGPU.ownerCalls[$0](...GROWABLE_HEAP_F64().subarray($2 / 8, $2 / 8 + $1))
+ 7359603: ($0, $1, $2) => WebGPU.ownerCalls[$0](...GROWABLE_HEAP_F64().subarray($2 / 8 >>> 0, $2 / 8 + $1 >>> 0))
 };
 
 /** @constructor */ function ExitStatus(status) {
@@ -794,7 +795,7 @@ var bigintToI53Checked = num => (num < MIN_INT53 || num > MAX_INT53) ? NaN : Num
 /** @type{function(number, (number|boolean), ...number)} */ var proxyToMainThread = (funcIndex, emAsmAddr, sync, ...callArgs) => withStackSave(() => {
  var serializedNumCallArgs = callArgs.length * 2;
  var args = stackAlloc(serializedNumCallArgs * 8);
- var b = ((args) >> 3);
+ var b = ((args) >>> 3);
  for (var i = 0; i < callArgs.length; i++) {
   var arg = callArgs[i];
   if (typeof arg == "bigint") {
@@ -802,7 +803,7 @@ var bigintToI53Checked = num => (num < MIN_INT53 || num > MAX_INT53) ? NaN : Num
    HEAP64[b + 2 * i + 1] = arg;
   } else {
    HEAP64[b + 2 * i] = 0n;
-   GROWABLE_HEAP_F64()[b + 2 * i + 1] = arg;
+   GROWABLE_HEAP_F64()[b + 2 * i + 1 >>> 0] = arg;
   }
  }
  return __emscripten_run_on_main_thread_js(funcIndex, emAsmAddr, serializedNumCallArgs, args, sync);
@@ -981,8 +982,8 @@ var callRuntimeCallbacks = callbacks => {
 
 var establishStackSpace = () => {
  var pthread_ptr = _pthread_self();
- var stackHigh = GROWABLE_HEAP_U32()[(((pthread_ptr) + (52)) >> 2)];
- var stackSize = GROWABLE_HEAP_U32()[(((pthread_ptr) + (56)) >> 2)];
+ var stackHigh = GROWABLE_HEAP_U32()[(((pthread_ptr) + (52)) >>> 2) >>> 0];
+ var stackSize = GROWABLE_HEAP_U32()[(((pthread_ptr) + (56)) >>> 2) >>> 0];
  var stackLow = stackHigh - stackSize;
  _emscripten_stack_set_limits(stackHigh, stackLow);
  stackRestore(stackHigh);
@@ -1002,28 +1003,28 @@ function exitOnMainThread(returnCode) {
  if (type.endsWith("*")) type = "*";
  switch (type) {
  case "i1":
-  return GROWABLE_HEAP_I8()[ptr];
+  return GROWABLE_HEAP_I8()[ptr >>> 0];
 
  case "i8":
-  return GROWABLE_HEAP_I8()[ptr];
+  return GROWABLE_HEAP_I8()[ptr >>> 0];
 
  case "i16":
-  return GROWABLE_HEAP_I16()[((ptr) >> 1)];
+  return GROWABLE_HEAP_I16()[((ptr) >>> 1) >>> 0];
 
  case "i32":
-  return GROWABLE_HEAP_I32()[((ptr) >> 2)];
+  return GROWABLE_HEAP_I32()[((ptr) >>> 2) >>> 0];
 
  case "i64":
-  return HEAP64[((ptr) >> 3)];
+  return HEAP64[((ptr) >>> 3)];
 
  case "float":
-  return GROWABLE_HEAP_F32()[((ptr) >> 2)];
+  return GROWABLE_HEAP_F32()[((ptr) >>> 2) >>> 0];
 
  case "double":
-  return GROWABLE_HEAP_F64()[((ptr) >> 3)];
+  return GROWABLE_HEAP_F64()[((ptr) >>> 3) >>> 0];
 
  case "*":
-  return GROWABLE_HEAP_U32()[((ptr) >> 2)];
+  return GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0];
 
  default:
   abort(`invalid type for getValue: ${type}`);
@@ -1070,35 +1071,35 @@ var registerTLSInit = tlsInitFunc => PThread.tlsInitFunctions.push(tlsInitFunc);
  if (type.endsWith("*")) type = "*";
  switch (type) {
  case "i1":
-  GROWABLE_HEAP_I8()[ptr] = value;
+  GROWABLE_HEAP_I8()[ptr >>> 0] = value;
   break;
 
  case "i8":
-  GROWABLE_HEAP_I8()[ptr] = value;
+  GROWABLE_HEAP_I8()[ptr >>> 0] = value;
   break;
 
  case "i16":
-  GROWABLE_HEAP_I16()[((ptr) >> 1)] = value;
+  GROWABLE_HEAP_I16()[((ptr) >>> 1) >>> 0] = value;
   break;
 
  case "i32":
-  GROWABLE_HEAP_I32()[((ptr) >> 2)] = value;
+  GROWABLE_HEAP_I32()[((ptr) >>> 2) >>> 0] = value;
   break;
 
  case "i64":
-  HEAP64[((ptr) >> 3)] = BigInt(value);
+  HEAP64[((ptr) >>> 3)] = BigInt(value);
   break;
 
  case "float":
-  GROWABLE_HEAP_F32()[((ptr) >> 2)] = value;
+  GROWABLE_HEAP_F32()[((ptr) >>> 2) >>> 0] = value;
   break;
 
  case "double":
-  GROWABLE_HEAP_F64()[((ptr) >> 3)] = value;
+  GROWABLE_HEAP_F64()[((ptr) >>> 3) >>> 0] = value;
   break;
 
  case "*":
-  GROWABLE_HEAP_U32()[((ptr) >> 2)] = value;
+  GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0] = value;
   break;
 
  default:
@@ -1117,6 +1118,7 @@ var UTF8Decoder = typeof TextDecoder != "undefined" ? new TextDecoder("utf8") : 
      * @param {number=} maxBytesToRead
      * @return {string}
      */ var UTF8ArrayToString = (heapOrArray, idx, maxBytesToRead) => {
+ idx >>>= 0;
  var endIdx = idx + maxBytesToRead;
  var endPtr = idx;
  while (heapOrArray[endPtr] && !(endPtr >= endIdx)) ++endPtr;
@@ -1165,32 +1167,47 @@ var UTF8Decoder = typeof TextDecoder != "undefined" ? new TextDecoder("utf8") : 
      *   frequent uses of UTF8ToString() with and without maxBytesToRead may throw
      *   JS JIT optimizations off, so it is worth to consider consistently using one
      * @return {string}
-     */ var UTF8ToString = (ptr, maxBytesToRead) => ptr ? UTF8ArrayToString(GROWABLE_HEAP_U8(), ptr, maxBytesToRead) : "";
-
-var ___assert_fail = (condition, filename, line, func) => {
- abort(`Assertion failed: ${UTF8ToString(condition)}, at: ` + [ filename ? UTF8ToString(filename) : "unknown filename", line, func ? UTF8ToString(func) : "unknown function" ]);
+     */ var UTF8ToString = (ptr, maxBytesToRead) => {
+ ptr >>>= 0;
+ return ptr ? UTF8ArrayToString(GROWABLE_HEAP_U8(), ptr, maxBytesToRead) : "";
 };
 
-var ___call_sighandler = (fp, sig) => getWasmTableEntry(fp)(sig);
+function ___assert_fail(condition, filename, line, func) {
+ condition >>>= 0;
+ filename >>>= 0;
+ func >>>= 0;
+ abort(`Assertion failed: ${UTF8ToString(condition)}, at: ` + [ filename ? UTF8ToString(filename) : "unknown filename", line, func ? UTF8ToString(func) : "unknown function" ]);
+}
 
-var ___emscripten_init_main_thread_js = tb => {
+function ___call_sighandler(fp, sig) {
+ fp >>>= 0;
+ return getWasmTableEntry(fp)(sig);
+}
+
+function ___emscripten_init_main_thread_js(tb) {
+ tb >>>= 0;
  __emscripten_thread_init(tb, /*is_main=*/ !ENVIRONMENT_IS_WORKER, /*is_runtime=*/ 1, /*can_block=*/ !ENVIRONMENT_IS_WEB, /*default_stacksize=*/ 5242880, /*start_profiling=*/ false);
  PThread.threadInitTLS();
-};
+}
 
-var ___emscripten_thread_cleanup = thread => {
+function ___emscripten_thread_cleanup(thread) {
+ thread >>>= 0;
  if (!ENVIRONMENT_IS_PTHREAD) cleanupThread(thread); else postMessage({
   "cmd": "cleanupThread",
   "thread": thread
  });
-};
+}
 
 function pthreadCreateProxied(pthread_ptr, attr, startRoutine, arg) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(2, 0, 1, pthread_ptr, attr, startRoutine, arg);
  return ___pthread_create_js(pthread_ptr, attr, startRoutine, arg);
 }
 
-var ___pthread_create_js = (pthread_ptr, attr, startRoutine, arg) => {
+function ___pthread_create_js(pthread_ptr, attr, startRoutine, arg) {
+ pthread_ptr >>>= 0;
+ attr >>>= 0;
+ startRoutine >>>= 0;
+ arg >>>= 0;
  if (typeof SharedArrayBuffer == "undefined") {
   err("Current environment does not support SharedArrayBuffer, pthreads are not available!");
   return 6;
@@ -1213,7 +1230,7 @@ var ___pthread_create_js = (pthread_ptr, attr, startRoutine, arg) => {
   return 0;
  }
  return spawnThread(threadParams);
-};
+}
 
 var PATH = {
  isAbs: path => path.charAt(0) === "/",
@@ -1279,7 +1296,7 @@ var initRandomFill = () => {
  if (typeof crypto == "object" && typeof crypto["getRandomValues"] == "function") {
   return view => (view.set(crypto.getRandomValues(new Uint8Array(view.byteLength))), 
   view);
- } else  abort("initRandomDevice");
+ } else abort("initRandomDevice");
 };
 
 var randomFill = view => (randomFill = initRandomFill())(view);
@@ -1355,6 +1372,7 @@ var lengthBytesUTF8 = str => {
 };
 
 var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
+ outIdx >>>= 0;
  if (!(maxBytesToWrite > 0)) return 0;
  var startIdx = outIdx;
  var endIdx = outIdx + maxBytesToWrite - 1;
@@ -1366,25 +1384,25 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
   }
   if (u <= 127) {
    if (outIdx >= endIdx) break;
-   heap[outIdx++] = u;
+   heap[outIdx++ >>> 0] = u;
   } else if (u <= 2047) {
    if (outIdx + 1 >= endIdx) break;
-   heap[outIdx++] = 192 | (u >> 6);
-   heap[outIdx++] = 128 | (u & 63);
+   heap[outIdx++ >>> 0] = 192 | (u >> 6);
+   heap[outIdx++ >>> 0] = 128 | (u & 63);
   } else if (u <= 65535) {
    if (outIdx + 2 >= endIdx) break;
-   heap[outIdx++] = 224 | (u >> 12);
-   heap[outIdx++] = 128 | ((u >> 6) & 63);
-   heap[outIdx++] = 128 | (u & 63);
+   heap[outIdx++ >>> 0] = 224 | (u >> 12);
+   heap[outIdx++ >>> 0] = 128 | ((u >> 6) & 63);
+   heap[outIdx++ >>> 0] = 128 | (u & 63);
   } else {
    if (outIdx + 3 >= endIdx) break;
-   heap[outIdx++] = 240 | (u >> 18);
-   heap[outIdx++] = 128 | ((u >> 12) & 63);
-   heap[outIdx++] = 128 | ((u >> 6) & 63);
-   heap[outIdx++] = 128 | (u & 63);
+   heap[outIdx++ >>> 0] = 240 | (u >> 18);
+   heap[outIdx++ >>> 0] = 128 | ((u >> 12) & 63);
+   heap[outIdx++ >>> 0] = 128 | ((u >> 6) & 63);
+   heap[outIdx++ >>> 0] = 128 | (u & 63);
   }
  }
- heap[outIdx] = 0;
+ heap[outIdx >>> 0] = 0;
  return outIdx - startIdx;
 };
 
@@ -1834,7 +1852,7 @@ var MEMFS = {
     if (!ptr) {
      throw new FS.ErrnoError(48);
     }
-    GROWABLE_HEAP_I8().set(contents, ptr);
+    GROWABLE_HEAP_I8().set(contents, ptr >>> 0);
    }
    return {
     ptr: ptr,
@@ -2496,7 +2514,7 @@ var FS = {
   if (FS.isLink(node.mode)) {
    return 32;
   } else if (FS.isDir(node.mode)) {
-   if (FS.flagsToPermissionString(flags) !== "r" ||  (flags & 512)) {
+   if (FS.flagsToPermissionString(flags) !== "r" || (flags & 512)) {
     return 31;
    }
   }
@@ -3666,25 +3684,25 @@ var SYSCALLS = {
  },
  doStat(func, path, buf) {
   var stat = func(path);
-  GROWABLE_HEAP_I32()[((buf) >> 2)] = stat.dev;
-  GROWABLE_HEAP_I32()[(((buf) + (4)) >> 2)] = stat.mode;
-  GROWABLE_HEAP_U32()[(((buf) + (8)) >> 2)] = stat.nlink;
-  GROWABLE_HEAP_I32()[(((buf) + (12)) >> 2)] = stat.uid;
-  GROWABLE_HEAP_I32()[(((buf) + (16)) >> 2)] = stat.gid;
-  GROWABLE_HEAP_I32()[(((buf) + (20)) >> 2)] = stat.rdev;
-  HEAP64[(((buf) + (24)) >> 3)] = BigInt(stat.size);
-  GROWABLE_HEAP_I32()[(((buf) + (32)) >> 2)] = 4096;
-  GROWABLE_HEAP_I32()[(((buf) + (36)) >> 2)] = stat.blocks;
+  GROWABLE_HEAP_I32()[((buf) >>> 2) >>> 0] = stat.dev;
+  GROWABLE_HEAP_I32()[(((buf) + (4)) >>> 2) >>> 0] = stat.mode;
+  GROWABLE_HEAP_U32()[(((buf) + (8)) >>> 2) >>> 0] = stat.nlink;
+  GROWABLE_HEAP_I32()[(((buf) + (12)) >>> 2) >>> 0] = stat.uid;
+  GROWABLE_HEAP_I32()[(((buf) + (16)) >>> 2) >>> 0] = stat.gid;
+  GROWABLE_HEAP_I32()[(((buf) + (20)) >>> 2) >>> 0] = stat.rdev;
+  HEAP64[(((buf) + (24)) >>> 3)] = BigInt(stat.size);
+  GROWABLE_HEAP_I32()[(((buf) + (32)) >>> 2) >>> 0] = 4096;
+  GROWABLE_HEAP_I32()[(((buf) + (36)) >>> 2) >>> 0] = stat.blocks;
   var atime = stat.atime.getTime();
   var mtime = stat.mtime.getTime();
   var ctime = stat.ctime.getTime();
-  HEAP64[(((buf) + (40)) >> 3)] = BigInt(Math.floor(atime / 1e3));
-  GROWABLE_HEAP_U32()[(((buf) + (48)) >> 2)] = (atime % 1e3) * 1e3;
-  HEAP64[(((buf) + (56)) >> 3)] = BigInt(Math.floor(mtime / 1e3));
-  GROWABLE_HEAP_U32()[(((buf) + (64)) >> 2)] = (mtime % 1e3) * 1e3;
-  HEAP64[(((buf) + (72)) >> 3)] = BigInt(Math.floor(ctime / 1e3));
-  GROWABLE_HEAP_U32()[(((buf) + (80)) >> 2)] = (ctime % 1e3) * 1e3;
-  HEAP64[(((buf) + (88)) >> 3)] = BigInt(stat.ino);
+  HEAP64[(((buf) + (40)) >>> 3)] = BigInt(Math.floor(atime / 1e3));
+  GROWABLE_HEAP_U32()[(((buf) + (48)) >>> 2) >>> 0] = (atime % 1e3) * 1e3;
+  HEAP64[(((buf) + (56)) >>> 3)] = BigInt(Math.floor(mtime / 1e3));
+  GROWABLE_HEAP_U32()[(((buf) + (64)) >>> 2) >>> 0] = (mtime % 1e3) * 1e3;
+  HEAP64[(((buf) + (72)) >>> 3)] = BigInt(Math.floor(ctime / 1e3));
+  GROWABLE_HEAP_U32()[(((buf) + (80)) >>> 2) >>> 0] = (ctime % 1e3) * 1e3;
+  HEAP64[(((buf) + (88)) >>> 3)] = BigInt(stat.ino);
   return 0;
  },
  doMsync(addr, stream, len, flags, offset) {
@@ -3699,7 +3717,7 @@ var SYSCALLS = {
  },
  varargs: undefined,
  get() {
-  var ret = GROWABLE_HEAP_I32()[((+SYSCALLS.varargs) >> 2)];
+  var ret = GROWABLE_HEAP_I32()[((+SYSCALLS.varargs) >>> 2) >>> 0];
   SYSCALLS.varargs += 4;
   return ret;
  },
@@ -3718,6 +3736,7 @@ var SYSCALLS = {
 
 function ___syscall_chdir(path) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(3, 0, 1, path);
+ path >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   FS.chdir(path);
@@ -3730,6 +3749,7 @@ function ___syscall_chdir(path) {
 
 function ___syscall_chmod(path, mode) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(4, 0, 1, path, mode);
+ path >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   FS.chmod(path, mode);
@@ -3839,7 +3859,7 @@ var SOCKFS = {
     if (ws._socket) {
      addr = ws._socket.remoteAddress;
      port = ws._socket.remotePort;
-    } else  {
+    } else {
      var result = /ws[s]?:\/\/([^:]+):(\d+)/.exec(ws.url);
      if (!result) {
       throw new Error("WebSocket URL must be in the format ws(s)://address:port");
@@ -3982,11 +4002,11 @@ var SOCKFS = {
     return sock.pending.length ? (64 | 1) : 0;
    }
    var mask = 0;
-   var dest = sock.type === 1 ?  SOCKFS.websocket_sock_ops.getPeer(sock, sock.daddr, sock.dport) : null;
-   if (sock.recv_queue.length || !dest ||  (dest && dest.socket.readyState === dest.socket.CLOSING) || (dest && dest.socket.readyState === dest.socket.CLOSED)) {
+   var dest = sock.type === 1 ? SOCKFS.websocket_sock_ops.getPeer(sock, sock.daddr, sock.dport) : null;
+   if (sock.recv_queue.length || !dest || (dest && dest.socket.readyState === dest.socket.CLOSING) || (dest && dest.socket.readyState === dest.socket.CLOSED)) {
     mask |= (64 | 1);
    }
-   if (!dest ||  (dest && dest.socket.readyState === dest.socket.OPEN)) {
+   if (!dest || (dest && dest.socket.readyState === dest.socket.OPEN)) {
     mask |= 4;
    }
    if ((dest && dest.socket.readyState === dest.socket.CLOSING) || (dest && dest.socket.readyState === dest.socket.CLOSED)) {
@@ -4001,7 +4021,7 @@ var SOCKFS = {
     if (sock.recv_queue.length) {
      bytes = sock.recv_queue[0].data.length;
     }
-    GROWABLE_HEAP_I32()[((arg) >> 2)] = bytes;
+    GROWABLE_HEAP_I32()[((arg) >>> 2) >>> 0] = bytes;
     return 0;
 
    default:
@@ -4261,8 +4281,8 @@ var inetNtop6 = ints => {
 };
 
 var readSockaddr = (sa, salen) => {
- var family = GROWABLE_HEAP_I16()[((sa) >> 1)];
- var port = _ntohs(GROWABLE_HEAP_U16()[(((sa) + (2)) >> 1)]);
+ var family = GROWABLE_HEAP_I16()[((sa) >>> 1) >>> 0];
+ var port = _ntohs(GROWABLE_HEAP_U16()[(((sa) + (2)) >>> 1) >>> 0]);
  var addr;
  switch (family) {
  case 2:
@@ -4271,7 +4291,7 @@ var readSockaddr = (sa, salen) => {
     errno: 28
    };
   }
-  addr = GROWABLE_HEAP_I32()[(((sa) + (4)) >> 2)];
+  addr = GROWABLE_HEAP_I32()[(((sa) + (4)) >>> 2) >>> 0];
   addr = inetNtop4(addr);
   break;
 
@@ -4281,7 +4301,7 @@ var readSockaddr = (sa, salen) => {
     errno: 28
    };
   }
-  addr = [ GROWABLE_HEAP_I32()[(((sa) + (8)) >> 2)], GROWABLE_HEAP_I32()[(((sa) + (12)) >> 2)], GROWABLE_HEAP_I32()[(((sa) + (16)) >> 2)], GROWABLE_HEAP_I32()[(((sa) + (20)) >> 2)] ];
+  addr = [ GROWABLE_HEAP_I32()[(((sa) + (8)) >>> 2) >>> 0], GROWABLE_HEAP_I32()[(((sa) + (12)) >>> 2) >>> 0], GROWABLE_HEAP_I32()[(((sa) + (16)) >>> 2) >>> 0], GROWABLE_HEAP_I32()[(((sa) + (20)) >>> 2) >>> 0] ];
   addr = inetNtop6(addr);
   break;
 
@@ -4322,7 +4342,7 @@ var inetPton6 = str => {
  }
  if (str.startsWith("::")) {
   str = str.replace("::", "Z:");
- } else  {
+ } else {
   str = str.replace("::", ":Z:");
  }
  if (str.indexOf(".") > 0) {
@@ -4398,6 +4418,8 @@ var DNS = {
 
 function ___syscall_connect(fd, addr, addrlen, d1, d2, d3) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(5, 0, 1, fd, addr, addrlen, d1, d2, d3);
+ addr >>>= 0;
+ addrlen >>>= 0;
  try {
   var sock = getSocketFromFD(fd);
   var info = getSocketAddress(addr, addrlen);
@@ -4411,6 +4433,7 @@ function ___syscall_connect(fd, addr, addrlen, d1, d2, d3) {
 
 function ___syscall_faccessat(dirfd, path, amode, flags) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(6, 0, 1, dirfd, path, amode, flags);
+ path >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   path = SYSCALLS.calculateAt(dirfd, path);
@@ -4456,6 +4479,7 @@ function ___syscall_fchmod(fd, mode) {
 
 function ___syscall_fcntl64(fd, cmd, varargs) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(9, 0, 1, fd, cmd, varargs);
+ varargs >>>= 0;
  SYSCALLS.varargs = varargs;
  try {
   var stream = SYSCALLS.getStreamFromFD(fd);
@@ -4492,7 +4516,7 @@ function ___syscall_fcntl64(fd, cmd, varargs) {
    {
     var arg = SYSCALLS.getp();
     var offset = 0;
-    GROWABLE_HEAP_I16()[(((arg) + (offset)) >> 1)] = 2;
+    GROWABLE_HEAP_I16()[(((arg) + (offset)) >>> 1) >>> 0] = 2;
     return 0;
    }
 
@@ -4509,6 +4533,7 @@ function ___syscall_fcntl64(fd, cmd, varargs) {
 
 function ___syscall_fstat64(fd, buf) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(10, 0, 1, fd, buf);
+ buf >>>= 0;
  try {
   var stream = SYSCALLS.getStreamFromFD(fd);
   return SYSCALLS.doStat(FS.stat, stream.path, buf);
@@ -4520,18 +4545,21 @@ function ___syscall_fstat64(fd, buf) {
 
 function ___syscall_statfs64(path, size, buf) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(12, 0, 1, path, size, buf);
+ path >>>= 0;
+ size >>>= 0;
+ buf >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
-  GROWABLE_HEAP_I32()[(((buf) + (4)) >> 2)] = 4096;
-  GROWABLE_HEAP_I32()[(((buf) + (40)) >> 2)] = 4096;
-  GROWABLE_HEAP_I32()[(((buf) + (8)) >> 2)] = 1e6;
-  GROWABLE_HEAP_I32()[(((buf) + (12)) >> 2)] = 5e5;
-  GROWABLE_HEAP_I32()[(((buf) + (16)) >> 2)] = 5e5;
-  GROWABLE_HEAP_I32()[(((buf) + (20)) >> 2)] = FS.nextInode;
-  GROWABLE_HEAP_I32()[(((buf) + (24)) >> 2)] = 1e6;
-  GROWABLE_HEAP_I32()[(((buf) + (28)) >> 2)] = 42;
-  GROWABLE_HEAP_I32()[(((buf) + (44)) >> 2)] = 2;
-  GROWABLE_HEAP_I32()[(((buf) + (36)) >> 2)] = 255;
+  GROWABLE_HEAP_I32()[(((buf) + (4)) >>> 2) >>> 0] = 4096;
+  GROWABLE_HEAP_I32()[(((buf) + (40)) >>> 2) >>> 0] = 4096;
+  GROWABLE_HEAP_I32()[(((buf) + (8)) >>> 2) >>> 0] = 1e6;
+  GROWABLE_HEAP_I32()[(((buf) + (12)) >>> 2) >>> 0] = 5e5;
+  GROWABLE_HEAP_I32()[(((buf) + (16)) >>> 2) >>> 0] = 5e5;
+  GROWABLE_HEAP_I32()[(((buf) + (20)) >>> 2) >>> 0] = FS.nextInode;
+  GROWABLE_HEAP_I32()[(((buf) + (24)) >>> 2) >>> 0] = 1e6;
+  GROWABLE_HEAP_I32()[(((buf) + (28)) >>> 2) >>> 0] = 42;
+  GROWABLE_HEAP_I32()[(((buf) + (44)) >>> 2) >>> 0] = 2;
+  GROWABLE_HEAP_I32()[(((buf) + (36)) >>> 2) >>> 0] = 255;
   return 0;
  } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
@@ -4541,6 +4569,8 @@ function ___syscall_statfs64(path, size, buf) {
 
 function ___syscall_fstatfs64(fd, size, buf) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(11, 0, 1, fd, size, buf);
+ size >>>= 0;
+ buf >>>= 0;
  try {
   var stream = SYSCALLS.getStreamFromFD(fd);
   return ___syscall_statfs64(0, size, buf);
@@ -4567,6 +4597,8 @@ var stringToUTF8 = (str, outPtr, maxBytesToWrite) => stringToUTF8Array(str, GROW
 
 function ___syscall_getcwd(buf, size) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(14, 0, 1, buf, size);
+ buf >>>= 0;
+ size >>>= 0;
  try {
   if (size === 0) return -28;
   var cwd = FS.cwd();
@@ -4582,6 +4614,8 @@ function ___syscall_getcwd(buf, size) {
 
 function ___syscall_getdents64(fd, dirp, count) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(15, 0, 1, fd, dirp, count);
+ dirp >>>= 0;
+ count >>>= 0;
  try {
   var stream = SYSCALLS.getStreamFromFD(fd);
   stream.getdents ||= FS.readdir(stream.path);
@@ -4605,12 +4639,12 @@ function ___syscall_getdents64(fd, dirp, count) {
    } else {
     var child = FS.lookupNode(stream.node, name);
     id = child.id;
-    type = FS.isChrdev(child.mode) ? 2 :  FS.isDir(child.mode) ? 4 :  FS.isLink(child.mode) ? 10 :  8;
+    type = FS.isChrdev(child.mode) ? 2 : FS.isDir(child.mode) ? 4 : FS.isLink(child.mode) ? 10 : 8;
    }
-   HEAP64[((dirp + pos) >> 3)] = BigInt(id);
-   HEAP64[(((dirp + pos) + (8)) >> 3)] = BigInt((idx + 1) * struct_size);
-   GROWABLE_HEAP_I16()[(((dirp + pos) + (16)) >> 1)] = 280;
-   GROWABLE_HEAP_I8()[(dirp + pos) + (18)] = type;
+   HEAP64[((dirp + pos) >>> 3)] = BigInt(id);
+   HEAP64[(((dirp + pos) + (8)) >>> 3)] = BigInt((idx + 1) * struct_size);
+   GROWABLE_HEAP_I16()[(((dirp + pos) + (16)) >>> 1) >>> 0] = 280;
+   GROWABLE_HEAP_I8()[(dirp + pos) + (18) >>> 0] = type;
    stringToUTF8(name, dirp + pos + 19, 256);
    pos += struct_size;
    idx += 1;
@@ -4625,6 +4659,7 @@ function ___syscall_getdents64(fd, dirp, count) {
 
 function ___syscall_ioctl(fd, op, varargs) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(16, 0, 1, fd, op, varargs);
+ varargs >>>= 0;
  SYSCALLS.varargs = varargs;
  try {
   var stream = SYSCALLS.getStreamFromFD(fd);
@@ -4641,12 +4676,12 @@ function ___syscall_ioctl(fd, op, varargs) {
     if (stream.tty.ops.ioctl_tcgets) {
      var termios = stream.tty.ops.ioctl_tcgets(stream);
      var argp = SYSCALLS.getp();
-     GROWABLE_HEAP_I32()[((argp) >> 2)] = termios.c_iflag || 0;
-     GROWABLE_HEAP_I32()[(((argp) + (4)) >> 2)] = termios.c_oflag || 0;
-     GROWABLE_HEAP_I32()[(((argp) + (8)) >> 2)] = termios.c_cflag || 0;
-     GROWABLE_HEAP_I32()[(((argp) + (12)) >> 2)] = termios.c_lflag || 0;
+     GROWABLE_HEAP_I32()[((argp) >>> 2) >>> 0] = termios.c_iflag || 0;
+     GROWABLE_HEAP_I32()[(((argp) + (4)) >>> 2) >>> 0] = termios.c_oflag || 0;
+     GROWABLE_HEAP_I32()[(((argp) + (8)) >>> 2) >>> 0] = termios.c_cflag || 0;
+     GROWABLE_HEAP_I32()[(((argp) + (12)) >>> 2) >>> 0] = termios.c_lflag || 0;
      for (var i = 0; i < 32; i++) {
-      GROWABLE_HEAP_I8()[(argp + i) + (17)] = termios.c_cc[i] || 0;
+      GROWABLE_HEAP_I8()[(argp + i) + (17) >>> 0] = termios.c_cc[i] || 0;
      }
      return 0;
     }
@@ -4668,13 +4703,13 @@ function ___syscall_ioctl(fd, op, varargs) {
     if (!stream.tty) return -59;
     if (stream.tty.ops.ioctl_tcsets) {
      var argp = SYSCALLS.getp();
-     var c_iflag = GROWABLE_HEAP_I32()[((argp) >> 2)];
-     var c_oflag = GROWABLE_HEAP_I32()[(((argp) + (4)) >> 2)];
-     var c_cflag = GROWABLE_HEAP_I32()[(((argp) + (8)) >> 2)];
-     var c_lflag = GROWABLE_HEAP_I32()[(((argp) + (12)) >> 2)];
+     var c_iflag = GROWABLE_HEAP_I32()[((argp) >>> 2) >>> 0];
+     var c_oflag = GROWABLE_HEAP_I32()[(((argp) + (4)) >>> 2) >>> 0];
+     var c_cflag = GROWABLE_HEAP_I32()[(((argp) + (8)) >>> 2) >>> 0];
+     var c_lflag = GROWABLE_HEAP_I32()[(((argp) + (12)) >>> 2) >>> 0];
      var c_cc = [];
      for (var i = 0; i < 32; i++) {
-      c_cc.push(GROWABLE_HEAP_I8()[(argp + i) + (17)]);
+      c_cc.push(GROWABLE_HEAP_I8()[(argp + i) + (17) >>> 0]);
      }
      return stream.tty.ops.ioctl_tcsets(stream.tty, op, {
       c_iflag: c_iflag,
@@ -4691,7 +4726,7 @@ function ___syscall_ioctl(fd, op, varargs) {
    {
     if (!stream.tty) return -59;
     var argp = SYSCALLS.getp();
-    GROWABLE_HEAP_I32()[((argp) >> 2)] = 0;
+    GROWABLE_HEAP_I32()[((argp) >>> 2) >>> 0] = 0;
     return 0;
    }
 
@@ -4713,8 +4748,8 @@ function ___syscall_ioctl(fd, op, varargs) {
     if (stream.tty.ops.ioctl_tiocgwinsz) {
      var winsize = stream.tty.ops.ioctl_tiocgwinsz(stream.tty);
      var argp = SYSCALLS.getp();
-     GROWABLE_HEAP_I16()[((argp) >> 1)] = winsize[0];
-     GROWABLE_HEAP_I16()[(((argp) + (2)) >> 1)] = winsize[1];
+     GROWABLE_HEAP_I16()[((argp) >>> 1) >>> 0] = winsize[0];
+     GROWABLE_HEAP_I16()[(((argp) + (2)) >>> 1) >>> 0] = winsize[1];
     }
     return 0;
    }
@@ -4734,7 +4769,7 @@ function ___syscall_ioctl(fd, op, varargs) {
   default:
    return -28;
   }
- }  catch (e) {
+ } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
   return -e.errno;
  }
@@ -4742,6 +4777,8 @@ function ___syscall_ioctl(fd, op, varargs) {
 
 function ___syscall_lstat64(path, buf) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(17, 0, 1, path, buf);
+ path >>>= 0;
+ buf >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   return SYSCALLS.doStat(FS.lstat, path, buf);
@@ -4753,6 +4790,7 @@ function ___syscall_lstat64(path, buf) {
 
 function ___syscall_mkdirat(dirfd, path, mode) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(18, 0, 1, dirfd, path, mode);
+ path >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   path = SYSCALLS.calculateAt(dirfd, path);
@@ -4768,6 +4806,7 @@ function ___syscall_mkdirat(dirfd, path, mode) {
 
 function ___syscall_mknodat(dirfd, path, mode, dev) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(19, 0, 1, dirfd, path, mode, dev);
+ path >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   path = SYSCALLS.calculateAt(dirfd, path);
@@ -4792,6 +4831,8 @@ function ___syscall_mknodat(dirfd, path, mode, dev) {
 
 function ___syscall_newfstatat(dirfd, path, buf, flags) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(20, 0, 1, dirfd, path, buf, flags);
+ path >>>= 0;
+ buf >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   var nofollow = flags & 256;
@@ -4807,6 +4848,8 @@ function ___syscall_newfstatat(dirfd, path, buf, flags) {
 
 function ___syscall_openat(dirfd, path, flags, varargs) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(21, 0, 1, dirfd, path, flags, varargs);
+ path >>>= 0;
+ varargs >>>= 0;
  SYSCALLS.varargs = varargs;
  try {
   path = SYSCALLS.getStr(path);
@@ -4821,15 +4864,18 @@ function ___syscall_openat(dirfd, path, flags, varargs) {
 
 function ___syscall_readlinkat(dirfd, path, buf, bufsize) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(22, 0, 1, dirfd, path, buf, bufsize);
+ path >>>= 0;
+ buf >>>= 0;
+ bufsize >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   path = SYSCALLS.calculateAt(dirfd, path);
   if (bufsize <= 0) return -28;
   var ret = FS.readlink(path);
   var len = Math.min(bufsize, lengthBytesUTF8(ret));
-  var endChar = GROWABLE_HEAP_I8()[buf + len];
+  var endChar = GROWABLE_HEAP_I8()[buf + len >>> 0];
   stringToUTF8(ret, buf, bufsize + 1);
-  GROWABLE_HEAP_I8()[buf + len] = endChar;
+  GROWABLE_HEAP_I8()[buf + len >>> 0] = endChar;
   return len;
  } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
@@ -4839,6 +4885,8 @@ function ___syscall_readlinkat(dirfd, path, buf, bufsize) {
 
 function ___syscall_renameat(olddirfd, oldpath, newdirfd, newpath) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(23, 0, 1, olddirfd, oldpath, newdirfd, newpath);
+ oldpath >>>= 0;
+ newpath >>>= 0;
  try {
   oldpath = SYSCALLS.getStr(oldpath);
   newpath = SYSCALLS.getStr(newpath);
@@ -4854,6 +4902,7 @@ function ___syscall_renameat(olddirfd, oldpath, newdirfd, newpath) {
 
 function ___syscall_rmdir(path) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(24, 0, 1, path);
+ path >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   FS.rmdir(path);
@@ -4866,6 +4915,10 @@ function ___syscall_rmdir(path) {
 
 function ___syscall_sendto(fd, message, length, flags, addr, addr_len) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(25, 0, 1, fd, message, length, flags, addr, addr_len);
+ message >>>= 0;
+ length >>>= 0;
+ addr >>>= 0;
+ addr_len >>>= 0;
  try {
   var sock = getSocketFromFD(fd);
   var dest = getSocketAddress(addr, addr_len, true);
@@ -4892,6 +4945,8 @@ function ___syscall_socket(domain, type, protocol) {
 
 function ___syscall_stat64(path, buf) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(27, 0, 1, path, buf);
+ path >>>= 0;
+ buf >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   return SYSCALLS.doStat(FS.stat, path, buf);
@@ -4903,6 +4958,8 @@ function ___syscall_stat64(path, buf) {
 
 function ___syscall_symlink(target, linkpath) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(28, 0, 1, target, linkpath);
+ target >>>= 0;
+ linkpath >>>= 0;
  try {
   target = SYSCALLS.getStr(target);
   linkpath = SYSCALLS.getStr(linkpath);
@@ -4916,6 +4973,7 @@ function ___syscall_symlink(target, linkpath) {
 
 function ___syscall_unlinkat(dirfd, path, flags) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(29, 0, 1, dirfd, path, flags);
+ path >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   path = SYSCALLS.calculateAt(dirfd, path);
@@ -4933,10 +4991,12 @@ function ___syscall_unlinkat(dirfd, path, flags) {
  }
 }
 
-var readI53FromI64 = ptr => GROWABLE_HEAP_U32()[((ptr) >> 2)] + GROWABLE_HEAP_I32()[(((ptr) + (4)) >> 2)] * 4294967296;
+var readI53FromI64 = ptr => GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0] + GROWABLE_HEAP_I32()[(((ptr) + (4)) >>> 2) >>> 0] * 4294967296;
 
 function ___syscall_utimensat(dirfd, path, times, flags) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(30, 0, 1, dirfd, path, times, flags);
+ path >>>= 0;
+ times >>>= 0;
  try {
   path = SYSCALLS.getStr(path);
   path = SYSCALLS.calculateAt(dirfd, path, true);
@@ -4945,11 +5005,11 @@ function ___syscall_utimensat(dirfd, path, times, flags) {
    var mtime = atime;
   } else {
    var seconds = readI53FromI64(times);
-   var nanoseconds = GROWABLE_HEAP_I32()[(((times) + (8)) >> 2)];
+   var nanoseconds = GROWABLE_HEAP_I32()[(((times) + (8)) >>> 2) >>> 0];
    atime = (seconds * 1e3) + (nanoseconds / (1e3 * 1e3));
    times += 16;
    seconds = readI53FromI64(times);
-   nanoseconds = GROWABLE_HEAP_I32()[(((times) + (8)) >> 2)];
+   nanoseconds = GROWABLE_HEAP_I32()[(((times) + (8)) >>> 2) >>> 0];
    mtime = (seconds * 1e3) + (nanoseconds / (1e3 * 1e3));
   }
   FS.utime(path, atime, mtime);
@@ -4989,14 +5049,15 @@ var callUserCallback = func => {
  }
 };
 
-var __emscripten_thread_mailbox_await = pthread_ptr => {
+function __emscripten_thread_mailbox_await(pthread_ptr) {
+ pthread_ptr >>>= 0;
  if (typeof Atomics.waitAsync === "function") {
-  var wait = Atomics.waitAsync(GROWABLE_HEAP_I32(), ((pthread_ptr) >> 2), pthread_ptr);
+  var wait = Atomics.waitAsync(GROWABLE_HEAP_I32(), ((pthread_ptr) >>> 2), pthread_ptr);
   wait.value.then(checkMailbox);
   var waitingAsync = pthread_ptr + 128;
-  Atomics.store(GROWABLE_HEAP_I32(), ((waitingAsync) >> 2), 1);
+  Atomics.store(GROWABLE_HEAP_I32(), ((waitingAsync) >>> 2), 1);
  }
-};
+}
 
 Module["__emscripten_thread_mailbox_await"] = __emscripten_thread_mailbox_await;
 
@@ -5010,7 +5071,10 @@ var checkMailbox = () => {
 
 Module["checkMailbox"] = checkMailbox;
 
-var __emscripten_notify_mailbox_postmessage = (targetThreadId, currThreadId, mainThreadId) => {
+function __emscripten_notify_mailbox_postmessage(targetThreadId, currThreadId, mainThreadId) {
+ targetThreadId >>>= 0;
+ currThreadId >>>= 0;
+ mainThreadId >>>= 0;
  if (targetThreadId == currThreadId) {
   setTimeout(checkMailbox);
  } else if (ENVIRONMENT_IS_PTHREAD) {
@@ -5027,7 +5091,7 @@ var __emscripten_notify_mailbox_postmessage = (targetThreadId, currThreadId, mai
    "cmd": "checkMailbox"
   });
  }
-};
+}
 
 var webgl_enable_ANGLE_instanced_arrays = ctx => {
  var ext = ctx.getExtension("ANGLE_instanced_arrays");
@@ -5058,14 +5122,14 @@ var webgl_enable_WEBGL_draw_buffers = ctx => {
  }
 };
 
-var webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance = ctx =>  !!(ctx.dibvbi = ctx.getExtension("WEBGL_draw_instanced_base_vertex_base_instance"));
+var webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance = ctx => !!(ctx.dibvbi = ctx.getExtension("WEBGL_draw_instanced_base_vertex_base_instance"));
 
 var webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance = ctx => !!(ctx.mdibvbi = ctx.getExtension("WEBGL_multi_draw_instanced_base_vertex_base_instance"));
 
 var webgl_enable_WEBGL_multi_draw = ctx => !!(ctx.multiDrawWebgl = ctx.getExtension("WEBGL_multi_draw"));
 
 var getEmscriptenSupportedExtensions = ctx => {
- var supportedExtensions = [  "ANGLE_instanced_arrays", "EXT_blend_minmax", "EXT_disjoint_timer_query", "EXT_frag_depth", "EXT_shader_texture_lod", "EXT_sRGB", "OES_element_index_uint", "OES_fbo_render_mipmap", "OES_standard_derivatives", "OES_texture_float", "OES_texture_half_float", "OES_texture_half_float_linear", "OES_vertex_array_object", "WEBGL_color_buffer_float", "WEBGL_depth_texture", "WEBGL_draw_buffers",  "EXT_color_buffer_float", "EXT_conservative_depth", "EXT_disjoint_timer_query_webgl2", "EXT_texture_norm16", "NV_shader_noperspective_interpolation", "WEBGL_clip_cull_distance",  "EXT_color_buffer_half_float", "EXT_depth_clamp", "EXT_float_blend", "EXT_texture_compression_bptc", "EXT_texture_compression_rgtc", "EXT_texture_filter_anisotropic", "KHR_parallel_shader_compile", "OES_texture_float_linear", "WEBGL_blend_func_extended", "WEBGL_compressed_texture_astc", "WEBGL_compressed_texture_etc", "WEBGL_compressed_texture_etc1", "WEBGL_compressed_texture_s3tc", "WEBGL_compressed_texture_s3tc_srgb", "WEBGL_debug_renderer_info", "WEBGL_debug_shaders", "WEBGL_lose_context", "WEBGL_multi_draw" ];
+ var supportedExtensions = [ "ANGLE_instanced_arrays", "EXT_blend_minmax", "EXT_disjoint_timer_query", "EXT_frag_depth", "EXT_shader_texture_lod", "EXT_sRGB", "OES_element_index_uint", "OES_fbo_render_mipmap", "OES_standard_derivatives", "OES_texture_float", "OES_texture_half_float", "OES_texture_half_float_linear", "OES_vertex_array_object", "WEBGL_color_buffer_float", "WEBGL_depth_texture", "WEBGL_draw_buffers", "EXT_color_buffer_float", "EXT_conservative_depth", "EXT_disjoint_timer_query_webgl2", "EXT_texture_norm16", "NV_shader_noperspective_interpolation", "WEBGL_clip_cull_distance", "EXT_color_buffer_half_float", "EXT_depth_clamp", "EXT_float_blend", "EXT_texture_compression_bptc", "EXT_texture_compression_rgtc", "EXT_texture_filter_anisotropic", "KHR_parallel_shader_compile", "OES_texture_float_linear", "WEBGL_blend_func_extended", "WEBGL_compressed_texture_astc", "WEBGL_compressed_texture_etc", "WEBGL_compressed_texture_etc1", "WEBGL_compressed_texture_s3tc", "WEBGL_compressed_texture_s3tc_srgb", "WEBGL_debug_renderer_info", "WEBGL_debug_shaders", "WEBGL_lose_context", "WEBGL_multi_draw" ];
  return (ctx.getSupportedExtensions() || []).filter(ext => supportedExtensions.includes(ext));
 };
 
@@ -5109,14 +5173,14 @@ var GL = {
    } else {
     GL.recordError(1282);
    }
-   GROWABLE_HEAP_I32()[(((buffers) + (i * 4)) >> 2)] = id;
+   GROWABLE_HEAP_I32()[(((buffers) + (i * 4)) >>> 2) >>> 0] = id;
   }
  },
  getSource: (shader, count, string, length) => {
   var source = "";
   for (var i = 0; i < count; ++i) {
-   var len = length ? GROWABLE_HEAP_U32()[(((length) + (i * 4)) >> 2)] : undefined;
-   source += UTF8ToString(GROWABLE_HEAP_U32()[(((string) + (i * 4)) >> 2)], len);
+   var len = length ? GROWABLE_HEAP_U32()[(((length) + (i * 4)) >>> 2) >>> 0] : undefined;
+   source += UTF8ToString(GROWABLE_HEAP_U32()[(((string) + (i * 4)) >>> 2) >>> 0], len);
   }
   return source;
  },
@@ -5288,7 +5352,7 @@ var GL = {
  },
  /*GL_SCISSOR_TEST*/ registerContext: (ctx, webGLContextAttributes) => {
   var handle = _malloc(8);
-  GROWABLE_HEAP_U32()[(((handle) + (4)) >> 2)] = _pthread_self();
+  GROWABLE_HEAP_U32()[(((handle) + (4)) >>> 2) >>> 0] = _pthread_self();
   var context = {
    handle: handle,
    attributes: webGLContextAttributes,
@@ -5354,15 +5418,18 @@ var __emscripten_proxied_gl_context_activated_from_main_browser_thread = context
 
 var proxiedJSCallArgs = [];
 
-var __emscripten_receive_on_main_thread_js = (funcIndex, emAsmAddr, callingThread, numCallArgs, args) => {
+function __emscripten_receive_on_main_thread_js(funcIndex, emAsmAddr, callingThread, numCallArgs, args) {
+ emAsmAddr >>>= 0;
+ callingThread >>>= 0;
+ args >>>= 0;
  numCallArgs /= 2;
  proxiedJSCallArgs.length = numCallArgs;
- var b = ((args) >> 3);
+ var b = ((args) >>> 3);
  for (var i = 0; i < numCallArgs; i++) {
   if (HEAP64[b + 2 * i]) {
    proxiedJSCallArgs[i] = HEAP64[b + 2 * i + 1];
   } else {
-   proxiedJSCallArgs[i] = GROWABLE_HEAP_F64()[b + 2 * i + 1];
+   proxiedJSCallArgs[i] = GROWABLE_HEAP_F64()[b + 2 * i + 1 >>> 0];
   }
  }
  var func = emAsmAddr ? ASM_CONSTS[emAsmAddr] : proxiedFunctionTable[funcIndex];
@@ -5370,7 +5437,7 @@ var __emscripten_receive_on_main_thread_js = (funcIndex, emAsmAddr, callingThrea
  var rtn = func(...proxiedJSCallArgs);
  PThread.currentProxiedOperationCallerThread = 0;
  return rtn;
-};
+}
 
 function __emscripten_runtime_keepalive_clear() {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(31, 0, 1);
@@ -5378,21 +5445,24 @@ function __emscripten_runtime_keepalive_clear() {
  runtimeKeepaliveCounter = 0;
 }
 
-var __emscripten_thread_set_strongref = thread => {};
+function __emscripten_thread_set_strongref(thread) {
+ thread >>>= 0;
+}
 
 function __gmtime_js(time, tmPtr) {
  time = bigintToI53Checked(time);
+ tmPtr >>>= 0;
  var date = new Date(time * 1e3);
- GROWABLE_HEAP_I32()[((tmPtr) >> 2)] = date.getUTCSeconds();
- GROWABLE_HEAP_I32()[(((tmPtr) + (4)) >> 2)] = date.getUTCMinutes();
- GROWABLE_HEAP_I32()[(((tmPtr) + (8)) >> 2)] = date.getUTCHours();
- GROWABLE_HEAP_I32()[(((tmPtr) + (12)) >> 2)] = date.getUTCDate();
- GROWABLE_HEAP_I32()[(((tmPtr) + (16)) >> 2)] = date.getUTCMonth();
- GROWABLE_HEAP_I32()[(((tmPtr) + (20)) >> 2)] = date.getUTCFullYear() - 1900;
- GROWABLE_HEAP_I32()[(((tmPtr) + (24)) >> 2)] = date.getUTCDay();
+ GROWABLE_HEAP_I32()[((tmPtr) >>> 2) >>> 0] = date.getUTCSeconds();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (4)) >>> 2) >>> 0] = date.getUTCMinutes();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (8)) >>> 2) >>> 0] = date.getUTCHours();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (12)) >>> 2) >>> 0] = date.getUTCDate();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (16)) >>> 2) >>> 0] = date.getUTCMonth();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (20)) >>> 2) >>> 0] = date.getUTCFullYear() - 1900;
+ GROWABLE_HEAP_I32()[(((tmPtr) + (24)) >>> 2) >>> 0] = date.getUTCDay();
  var start = Date.UTC(date.getUTCFullYear(), 0, 1, 0, 0, 0, 0);
  var yday = ((date.getTime() - start) / (1e3 * 60 * 60 * 24)) | 0;
- GROWABLE_HEAP_I32()[(((tmPtr) + (28)) >> 2)] = yday;
+ GROWABLE_HEAP_I32()[(((tmPtr) + (28)) >>> 2) >>> 0] = yday;
 }
 
 var isLeapYear = year => year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
@@ -5410,34 +5480,38 @@ var ydayFromDate = date => {
 
 function __localtime_js(time, tmPtr) {
  time = bigintToI53Checked(time);
+ tmPtr >>>= 0;
  var date = new Date(time * 1e3);
- GROWABLE_HEAP_I32()[((tmPtr) >> 2)] = date.getSeconds();
- GROWABLE_HEAP_I32()[(((tmPtr) + (4)) >> 2)] = date.getMinutes();
- GROWABLE_HEAP_I32()[(((tmPtr) + (8)) >> 2)] = date.getHours();
- GROWABLE_HEAP_I32()[(((tmPtr) + (12)) >> 2)] = date.getDate();
- GROWABLE_HEAP_I32()[(((tmPtr) + (16)) >> 2)] = date.getMonth();
- GROWABLE_HEAP_I32()[(((tmPtr) + (20)) >> 2)] = date.getFullYear() - 1900;
- GROWABLE_HEAP_I32()[(((tmPtr) + (24)) >> 2)] = date.getDay();
+ GROWABLE_HEAP_I32()[((tmPtr) >>> 2) >>> 0] = date.getSeconds();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (4)) >>> 2) >>> 0] = date.getMinutes();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (8)) >>> 2) >>> 0] = date.getHours();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (12)) >>> 2) >>> 0] = date.getDate();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (16)) >>> 2) >>> 0] = date.getMonth();
+ GROWABLE_HEAP_I32()[(((tmPtr) + (20)) >>> 2) >>> 0] = date.getFullYear() - 1900;
+ GROWABLE_HEAP_I32()[(((tmPtr) + (24)) >>> 2) >>> 0] = date.getDay();
  var yday = ydayFromDate(date) | 0;
- GROWABLE_HEAP_I32()[(((tmPtr) + (28)) >> 2)] = yday;
- GROWABLE_HEAP_I32()[(((tmPtr) + (36)) >> 2)] = -(date.getTimezoneOffset() * 60);
+ GROWABLE_HEAP_I32()[(((tmPtr) + (28)) >>> 2) >>> 0] = yday;
+ GROWABLE_HEAP_I32()[(((tmPtr) + (36)) >>> 2) >>> 0] = -(date.getTimezoneOffset() * 60);
  var start = new Date(date.getFullYear(), 0, 1);
  var summerOffset = new Date(date.getFullYear(), 6, 1).getTimezoneOffset();
  var winterOffset = start.getTimezoneOffset();
  var dst = (summerOffset != winterOffset && date.getTimezoneOffset() == Math.min(winterOffset, summerOffset)) | 0;
- GROWABLE_HEAP_I32()[(((tmPtr) + (32)) >> 2)] = dst;
+ GROWABLE_HEAP_I32()[(((tmPtr) + (32)) >>> 2) >>> 0] = dst;
 }
 
 function __mmap_js(len, prot, flags, fd, offset, allocated, addr) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(32, 0, 1, len, prot, flags, fd, offset, allocated, addr);
+ len >>>= 0;
  offset = bigintToI53Checked(offset);
+ allocated >>>= 0;
+ addr >>>= 0;
  try {
   if (isNaN(offset)) return 61;
   var stream = SYSCALLS.getStreamFromFD(fd);
   var res = FS.mmap(stream, len, offset, prot, flags);
   var ptr = res.ptr;
-  GROWABLE_HEAP_I32()[((allocated) >> 2)] = res.allocated;
-  GROWABLE_HEAP_U32()[((addr) >> 2)] = ptr;
+  GROWABLE_HEAP_I32()[((allocated) >>> 2) >>> 0] = res.allocated;
+  GROWABLE_HEAP_U32()[((addr) >>> 2) >>> 0] = ptr;
   return 0;
  } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
@@ -5447,6 +5521,8 @@ function __mmap_js(len, prot, flags, fd, offset, allocated, addr) {
 
 function __msync_js(addr, len, prot, flags, fd, offset) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(33, 0, 1, addr, len, prot, flags, fd, offset);
+ addr >>>= 0;
+ len >>>= 0;
  offset = bigintToI53Checked(offset);
  try {
   if (isNaN(offset)) return 61;
@@ -5460,6 +5536,8 @@ function __msync_js(addr, len, prot, flags, fd, offset) {
 
 function __munmap_js(addr, len, prot, flags, fd, offset) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(34, 0, 1, addr, len, prot, flags, fd, offset);
+ addr >>>= 0;
+ len >>>= 0;
  offset = bigintToI53Checked(offset);
  try {
   var stream = SYSCALLS.getStreamFromFD(fd);
@@ -5472,15 +5550,19 @@ function __munmap_js(addr, len, prot, flags, fd, offset) {
  }
 }
 
-var __tzset_js = (timezone, daylight, std_name, dst_name) => {
+function __tzset_js(timezone, daylight, std_name, dst_name) {
+ timezone >>>= 0;
+ daylight >>>= 0;
+ std_name >>>= 0;
+ dst_name >>>= 0;
  var currentYear = (new Date).getFullYear();
  var winter = new Date(currentYear, 0, 1);
  var summer = new Date(currentYear, 6, 1);
  var winterOffset = winter.getTimezoneOffset();
  var summerOffset = summer.getTimezoneOffset();
  var stdTimezoneOffset = Math.max(winterOffset, summerOffset);
- GROWABLE_HEAP_U32()[((timezone) >> 2)] = stdTimezoneOffset * 60;
- GROWABLE_HEAP_I32()[((daylight) >> 2)] = Number(winterOffset != summerOffset);
+ GROWABLE_HEAP_U32()[((timezone) >>> 2) >>> 0] = stdTimezoneOffset * 60;
+ GROWABLE_HEAP_I32()[((daylight) >>> 2) >>> 0] = Number(winterOffset != summerOffset);
  function extractZone(date) {
   var match = date.toTimeString().match(/\(([A-Za-z ]+)\)$/);
   return match ? match[1] : "GMT";
@@ -5494,7 +5576,7 @@ var __tzset_js = (timezone, daylight, std_name, dst_name) => {
   stringToUTF8(winterName, dst_name, 7);
   stringToUTF8(summerName, std_name, 7);
  }
-};
+}
 
 var _abort = () => {
  abort("");
@@ -5505,11 +5587,11 @@ var readEmAsmArgsArray = [];
 var readEmAsmArgs = (sigPtr, buf) => {
  readEmAsmArgsArray.length = 0;
  var ch;
- while (ch = GROWABLE_HEAP_U8()[sigPtr++]) {
+ while (ch = GROWABLE_HEAP_U8()[sigPtr++ >>> 0]) {
   var wide = (ch != 105);
   wide &= (ch != 112);
   buf += wide && (buf % 8) ? 4 : 0;
-  readEmAsmArgsArray.push( ch == 112 ? GROWABLE_HEAP_U32()[((buf) >> 2)] : ch == 106 ? HEAP64[((buf) >> 3)] : ch == 105 ? GROWABLE_HEAP_I32()[((buf) >> 2)] : GROWABLE_HEAP_F64()[((buf) >> 3)]);
+  readEmAsmArgsArray.push(ch == 112 ? GROWABLE_HEAP_U32()[((buf) >>> 2) >>> 0] : ch == 106 ? HEAP64[((buf) >>> 3)] : ch == 105 ? GROWABLE_HEAP_I32()[((buf) >>> 2) >>> 0] : GROWABLE_HEAP_F64()[((buf) >>> 3) >>> 0]);
   buf += wide ? 8 : 4;
  }
  return readEmAsmArgsArray;
@@ -5523,18 +5605,38 @@ var runMainThreadEmAsm = (emAsmAddr, sigPtr, argbuf, sync) => {
  return ASM_CONSTS[emAsmAddr](...args);
 };
 
-var _emscripten_asm_const_async_on_main_thread = (emAsmAddr, sigPtr, argbuf) => runMainThreadEmAsm(emAsmAddr, sigPtr, argbuf, 0);
+function _emscripten_asm_const_async_on_main_thread(emAsmAddr, sigPtr, argbuf) {
+ emAsmAddr >>>= 0;
+ sigPtr >>>= 0;
+ argbuf >>>= 0;
+ return runMainThreadEmAsm(emAsmAddr, sigPtr, argbuf, 0);
+}
 
 var runEmAsmFunction = (code, sigPtr, argbuf) => {
  var args = readEmAsmArgs(sigPtr, argbuf);
  return ASM_CONSTS[code](...args);
 };
 
-var _emscripten_asm_const_double = (code, sigPtr, argbuf) => runEmAsmFunction(code, sigPtr, argbuf);
+function _emscripten_asm_const_double(code, sigPtr, argbuf) {
+ code >>>= 0;
+ sigPtr >>>= 0;
+ argbuf >>>= 0;
+ return runEmAsmFunction(code, sigPtr, argbuf);
+}
 
-var _emscripten_asm_const_int = (code, sigPtr, argbuf) => runEmAsmFunction(code, sigPtr, argbuf);
+function _emscripten_asm_const_int(code, sigPtr, argbuf) {
+ code >>>= 0;
+ sigPtr >>>= 0;
+ argbuf >>>= 0;
+ return runEmAsmFunction(code, sigPtr, argbuf);
+}
 
-var _emscripten_asm_const_ptr = (code, sigPtr, argbuf) => runEmAsmFunction(code, sigPtr, argbuf);
+function _emscripten_asm_const_ptr(code, sigPtr, argbuf) {
+ code >>>= 0;
+ sigPtr >>>= 0;
+ argbuf >>>= 0;
+ return runEmAsmFunction(code, sigPtr, argbuf);
+}
 
 var runtimeKeepalivePush = () => {
  runtimeKeepaliveCounter += 1;
@@ -5836,7 +5938,7 @@ var Browser = {
    audio.src = url;
    safeSetTimeout(() => {
     finish(audio);
-   },  1e4);
+   }, 1e4);
   };
   preloadPlugins.push(audioPlugin);
   function pointerLockChange() {
@@ -6116,18 +6218,18 @@ var Browser = {
  windowedHeight: 0,
  setFullscreenCanvasSize() {
   if (typeof SDL != "undefined") {
-   var flags = GROWABLE_HEAP_U32()[((SDL.screen) >> 2)];
+   var flags = GROWABLE_HEAP_U32()[((SDL.screen) >>> 2) >>> 0];
    flags = flags | 8388608;
-   GROWABLE_HEAP_I32()[((SDL.screen) >> 2)] = flags;
+   GROWABLE_HEAP_I32()[((SDL.screen) >>> 2) >>> 0] = flags;
   }
   Browser.updateCanvasDimensions(Module["canvas"]);
   Browser.updateResizeListeners();
  },
  setWindowedCanvasSize() {
   if (typeof SDL != "undefined") {
-   var flags = GROWABLE_HEAP_U32()[((SDL.screen) >> 2)];
+   var flags = GROWABLE_HEAP_U32()[((SDL.screen) >>> 2) >>> 0];
    flags = flags & ~8388608;
-   GROWABLE_HEAP_I32()[((SDL.screen) >> 2)] = flags;
+   GROWABLE_HEAP_I32()[((SDL.screen) >>> 2) >>> 0] = flags;
   }
   Browser.updateCanvasDimensions(Module["canvas"]);
   Browser.updateResizeListeners();
@@ -6186,7 +6288,10 @@ var _emscripten_check_blocking_allowed = () => {};
 
 var _emscripten_date_now = () => Date.now();
 
-var _emscripten_err = str => err(UTF8ToString(str));
+function _emscripten_err(str) {
+ str >>>= 0;
+ return err(UTF8ToString(str));
+}
 
 var _emscripten_exit_with_live_runtime = () => {
  runtimeKeepalivePush();
@@ -6201,9 +6306,11 @@ function _emscripten_force_exit(status) {
 
 Module["_emscripten_force_exit"] = _emscripten_force_exit;
 
-var getHeapMax = () =>  2147483648;
+var getHeapMax = () => 3221225472;
 
-var _emscripten_get_heap_max = () => getHeapMax();
+function _emscripten_get_heap_max() {
+ return getHeapMax();
+}
 
 var _emscripten_get_now_res = () => 1e3;
 
@@ -6213,6 +6320,7 @@ var _emscripten_glActiveTexture = _glActiveTexture;
 
 /** @suppress {duplicate } */ var _glAttachShader = (program, shader) => {
  GLctx.attachShader(GL.programs[program], GL.shaders[shader]);
+ GLctx.bxPrograms?.attach(GL.programs[program],GL.shaders[shader]);
 };
 
 var _emscripten_glAttachShader = _glAttachShader;
@@ -6238,9 +6346,11 @@ var _emscripten_glBindBuffer = _glBindBuffer;
 
 var _emscripten_glBindBufferBase = _glBindBufferBase;
 
-/** @suppress {duplicate } */ var _glBindBufferRange = (target, index, buffer, offset, ptrsize) => {
+/** @suppress {duplicate } */ function _glBindBufferRange(target, index, buffer, offset, ptrsize) {
+ offset >>>= 0;
+ ptrsize >>>= 0;
  GLctx.bindBufferRange(target, index, GL.buffers[buffer], offset, ptrsize);
-};
+}
 
 var _emscripten_glBindBufferRange = _glBindBufferRange;
 
@@ -6288,27 +6398,20 @@ var _emscripten_glBlendFuncSeparate = _glBlendFuncSeparate;
 
 var _emscripten_glBlitFramebuffer = _glBlitFramebuffer;
 
-/** @suppress {duplicate } */ var _glBufferData = (target, size, data, usage) => {
- if (GL.currentContext.version >= 2) {
-  if (data && size) {
-   GLctx.bufferData(target, GROWABLE_HEAP_U8(), usage, data, size);
-  } else {
-   GLctx.bufferData(target, size, usage);
-  }
-  return;
- }
- GLctx.bufferData(target, data ? GROWABLE_HEAP_U8().subarray(data, data + size) : size, usage);
-};
+/** @suppress {duplicate } */ function _glBufferData(target, size, data, usage) {
+ size >>>= 0;
+ data >>>= 0;
+ GLctx.bufferData(target, data ? GROWABLE_HEAP_U8().subarray(data >>> 0, data + size >>> 0) : size, usage);
+}
 
 var _emscripten_glBufferData = _glBufferData;
 
-/** @suppress {duplicate } */ var _glBufferSubData = (target, offset, size, data) => {
- if (GL.currentContext.version >= 2) {
-  size && GLctx.bufferSubData(target, offset, GROWABLE_HEAP_U8(), data, size);
-  return;
- }
- GLctx.bufferSubData(target, offset, GROWABLE_HEAP_U8().subarray(data, data + size));
-};
+/** @suppress {duplicate } */ function _glBufferSubData(target, offset, size, data) {
+ offset >>>= 0;
+ size >>>= 0;
+ data >>>= 0;
+ GLctx.bufferSubData(target, offset, GROWABLE_HEAP_U8().subarray(data >>> 0, data + size >>> 0));
+}
 
 var _emscripten_glBufferSubData = _glBufferSubData;
 
@@ -6320,9 +6423,10 @@ var _emscripten_glCheckFramebufferStatus = _glCheckFramebufferStatus;
 
 var _emscripten_glClear = _glClear;
 
-/** @suppress {duplicate } */ var _glClearBufferfv = (buffer, drawbuffer, value) => {
- GLctx.clearBufferfv(buffer, drawbuffer, GROWABLE_HEAP_F32(), ((value) >> 2));
-};
+/** @suppress {duplicate } */ function _glClearBufferfv(buffer, drawbuffer, value) {
+ value >>>= 0;
+ GLctx.clearBufferfv(buffer, drawbuffer, GROWABLE_HEAP_F32(), ((value) >>> 2));
+}
 
 var _emscripten_glClearBufferfv = _glClearBufferfv;
 
@@ -6350,41 +6454,47 @@ var _emscripten_glColorMask = _glColorMask;
 
 var _emscripten_glCompileShader = _glCompileShader;
 
-/** @suppress {duplicate } */ var _glCompressedTexImage2D = (target, level, internalFormat, width, height, border, imageSize, data) => {
+/** @suppress {duplicate } */ function _glCompressedTexImage2D(target, level, internalFormat, width, height, border, imageSize, data) {
+ data >>>= 0;
  if (GL.currentContext.version >= 2) {
   if (GLctx.currentPixelUnpackBufferBinding || !imageSize) {
    GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, imageSize, data);
    return;
   }
-  GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, GROWABLE_HEAP_U8(), data, imageSize);
-  return;
  }
- GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, data ? GROWABLE_HEAP_U8().subarray((data), data + imageSize) : null);
-};
+ GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, data ? GROWABLE_HEAP_U8().subarray((data) >>> 0, data + imageSize >>> 0) : null);
+}
 
 var _emscripten_glCompressedTexImage2D = _glCompressedTexImage2D;
 
-/** @suppress {duplicate } */ var _glCompressedTexImage3D = (target, level, internalFormat, width, height, depth, border, imageSize, data) => {
+/** @suppress {duplicate } */ function _glCompressedTexImage3D(target, level, internalFormat, width, height, depth, border, imageSize, data) {
+ data >>>= 0;
  if (GLctx.currentPixelUnpackBufferBinding) {
   GLctx.compressedTexImage3D(target, level, internalFormat, width, height, depth, border, imageSize, data);
  } else {
   GLctx.compressedTexImage3D(target, level, internalFormat, width, height, depth, border, GROWABLE_HEAP_U8(), data, imageSize);
  }
-};
+}
 
 var _emscripten_glCompressedTexImage3D = _glCompressedTexImage3D;
 
-/** @suppress {duplicate } */ var _glCompressedTexSubImage3D = (target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data) => {
+/** @suppress {duplicate } */ function _glCompressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data) {
+ data >>>= 0;
  if (GLctx.currentPixelUnpackBufferBinding) {
   GLctx.compressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data);
  } else {
   GLctx.compressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, GROWABLE_HEAP_U8(), data, imageSize);
  }
-};
+}
 
 var _emscripten_glCompressedTexSubImage3D = _glCompressedTexSubImage3D;
 
-/** @suppress {duplicate } */ var _glCopyBufferSubData = (x0, x1, x2, x3, x4) => GLctx.copyBufferSubData(x0, x1, x2, x3, x4);
+/** @suppress {duplicate } */ function _glCopyBufferSubData(x0, x1, x2, x3, x4) {
+ x2 >>>= 0;
+ x3 >>>= 0;
+ x4 >>>= 0;
+ return GLctx.copyBufferSubData(x0, x1, x2, x3, x4);
+}
 
 var _emscripten_glCopyBufferSubData = _glCopyBufferSubData;
 
@@ -6403,6 +6513,7 @@ var _emscripten_glCreateProgram = _glCreateProgram;
 /** @suppress {duplicate } */ var _glCreateShader = shaderType => {
  var id = GL.getNewId(GL.shaders);
  GL.shaders[id] = GLctx.createShader(shaderType);
+ if (GL.shaders[id]) GL.shaders[id].bxType = shaderType;
  return id;
 };
 
@@ -6412,9 +6523,10 @@ var _emscripten_glCreateShader = _glCreateShader;
 
 var _emscripten_glCullFace = _glCullFace;
 
-/** @suppress {duplicate } */ var _glDeleteBuffers = (n, buffers) => {
+/** @suppress {duplicate } */ function _glDeleteBuffers(n, buffers) {
+ buffers >>>= 0;
  for (var i = 0; i < n; i++) {
-  var id = GROWABLE_HEAP_I32()[(((buffers) + (i * 4)) >> 2)];
+  var id = GROWABLE_HEAP_I32()[(((buffers) + (i * 4)) >>> 2) >>> 0];
   var buffer = GL.buffers[id];
   if (!buffer) continue;
   GLctx.deleteBuffer(buffer);
@@ -6423,20 +6535,21 @@ var _emscripten_glCullFace = _glCullFace;
   if (id == GLctx.currentPixelPackBufferBinding) GLctx.currentPixelPackBufferBinding = 0;
   if (id == GLctx.currentPixelUnpackBufferBinding) GLctx.currentPixelUnpackBufferBinding = 0;
  }
-};
+}
 
 var _emscripten_glDeleteBuffers = _glDeleteBuffers;
 
-/** @suppress {duplicate } */ var _glDeleteFramebuffers = (n, framebuffers) => {
+/** @suppress {duplicate } */ function _glDeleteFramebuffers(n, framebuffers) {
+ framebuffers >>>= 0;
  for (var i = 0; i < n; ++i) {
-  var id = GROWABLE_HEAP_I32()[(((framebuffers) + (i * 4)) >> 2)];
+  var id = GROWABLE_HEAP_I32()[(((framebuffers) + (i * 4)) >>> 2) >>> 0];
   var framebuffer = GL.framebuffers[id];
   if (!framebuffer) continue;
   GLctx.deleteFramebuffer(framebuffer);
   framebuffer.name = 0;
   GL.framebuffers[id] = null;
  }
-};
+}
 
 var _emscripten_glDeleteFramebuffers = _glDeleteFramebuffers;
 
@@ -6454,28 +6567,30 @@ var _emscripten_glDeleteFramebuffers = _glDeleteFramebuffers;
 
 var _emscripten_glDeleteProgram = _glDeleteProgram;
 
-/** @suppress {duplicate } */ var _glDeleteQueries = (n, ids) => {
+/** @suppress {duplicate } */ function _glDeleteQueries(n, ids) {
+ ids >>>= 0;
  for (var i = 0; i < n; i++) {
-  var id = GROWABLE_HEAP_I32()[(((ids) + (i * 4)) >> 2)];
+  var id = GROWABLE_HEAP_I32()[(((ids) + (i * 4)) >>> 2) >>> 0];
   var query = GL.queries[id];
   if (!query) continue;
   GLctx.deleteQuery(query);
   GL.queries[id] = null;
  }
-};
+}
 
 var _emscripten_glDeleteQueries = _glDeleteQueries;
 
-/** @suppress {duplicate } */ var _glDeleteRenderbuffers = (n, renderbuffers) => {
+/** @suppress {duplicate } */ function _glDeleteRenderbuffers(n, renderbuffers) {
+ renderbuffers >>>= 0;
  for (var i = 0; i < n; i++) {
-  var id = GROWABLE_HEAP_I32()[(((renderbuffers) + (i * 4)) >> 2)];
+  var id = GROWABLE_HEAP_I32()[(((renderbuffers) + (i * 4)) >>> 2) >>> 0];
   var renderbuffer = GL.renderbuffers[id];
   if (!renderbuffer) continue;
   GLctx.deleteRenderbuffer(renderbuffer);
   renderbuffer.name = 0;
   GL.renderbuffers[id] = null;
  }
-};
+}
 
 var _emscripten_glDeleteRenderbuffers = _glDeleteRenderbuffers;
 
@@ -6492,7 +6607,8 @@ var _emscripten_glDeleteRenderbuffers = _glDeleteRenderbuffers;
 
 var _emscripten_glDeleteShader = _glDeleteShader;
 
-/** @suppress {duplicate } */ var _glDeleteSync = id => {
+/** @suppress {duplicate } */ function _glDeleteSync(id) {
+ id >>>= 0;
  if (!id) return;
  var sync = GL.syncs[id];
  if (!sync) {
@@ -6502,30 +6618,32 @@ var _emscripten_glDeleteShader = _glDeleteShader;
  GLctx.deleteSync(sync);
  sync.name = 0;
  GL.syncs[id] = null;
-};
+}
 
 var _emscripten_glDeleteSync = _glDeleteSync;
 
-/** @suppress {duplicate } */ var _glDeleteTextures = (n, textures) => {
+/** @suppress {duplicate } */ function _glDeleteTextures(n, textures) {
+ textures >>>= 0;
  for (var i = 0; i < n; i++) {
-  var id = GROWABLE_HEAP_I32()[(((textures) + (i * 4)) >> 2)];
+  var id = GROWABLE_HEAP_I32()[(((textures) + (i * 4)) >>> 2) >>> 0];
   var texture = GL.textures[id];
   if (!texture) continue;
   GLctx.deleteTexture(texture);
   texture.name = 0;
   GL.textures[id] = null;
  }
-};
+}
 
 var _emscripten_glDeleteTextures = _glDeleteTextures;
 
-/** @suppress {duplicate } */ var _glDeleteVertexArrays = (n, vaos) => {
+/** @suppress {duplicate } */ function _glDeleteVertexArrays(n, vaos) {
+ vaos >>>= 0;
  for (var i = 0; i < n; i++) {
-  var id = GROWABLE_HEAP_I32()[(((vaos) + (i * 4)) >> 2)];
+  var id = GROWABLE_HEAP_I32()[(((vaos) + (i * 4)) >>> 2) >>> 0];
   GLctx.deleteVertexArray(GL.vaos[id]);
   GL.vaos[id] = null;
  }
-};
+}
 
 var _emscripten_glDeleteVertexArrays = _glDeleteVertexArrays;
 
@@ -6563,25 +6681,28 @@ var _emscripten_glDrawArraysInstanced = _glDrawArraysInstanced;
 
 var tempFixedLengthArray = [];
 
-/** @suppress {duplicate } */ var _glDrawBuffers = (n, bufs) => {
+/** @suppress {duplicate } */ function _glDrawBuffers(n, bufs) {
+ bufs >>>= 0;
  var bufArray = tempFixedLengthArray[n];
  for (var i = 0; i < n; i++) {
-  bufArray[i] = GROWABLE_HEAP_I32()[(((bufs) + (i * 4)) >> 2)];
+  bufArray[i] = GROWABLE_HEAP_I32()[(((bufs) + (i * 4)) >>> 2) >>> 0];
  }
  GLctx.drawBuffers(bufArray);
-};
+}
 
 var _emscripten_glDrawBuffers = _glDrawBuffers;
 
-/** @suppress {duplicate } */ var _glDrawElements = (mode, count, type, indices) => {
+/** @suppress {duplicate } */ function _glDrawElements(mode, count, type, indices) {
+ indices >>>= 0;
  GLctx.drawElements(mode, count, type, indices);
-};
+}
 
 var _emscripten_glDrawElements = _glDrawElements;
 
-/** @suppress {duplicate } */ var _glDrawElementsInstanced = (mode, count, type, indices, primcount) => {
+/** @suppress {duplicate } */ function _glDrawElementsInstanced(mode, count, type, indices, primcount) {
+ indices >>>= 0;
  GLctx.drawElementsInstanced(mode, count, type, indices, primcount);
-};
+}
 
 var _emscripten_glDrawElementsInstanced = _glDrawElementsInstanced;
 
@@ -6599,7 +6720,7 @@ var _emscripten_glEnableVertexAttribArray = _glEnableVertexAttribArray;
 
 var _emscripten_glEndTransformFeedback = _glEndTransformFeedback;
 
-/** @suppress {duplicate } */ var _glFenceSync = (condition, flags) => {
+/** @suppress {duplicate } */ function _glFenceSync(condition, flags) {
  var sync = GLctx.fenceSync(condition, flags);
  if (sync) {
   var id = GL.getNewId(GL.syncs);
@@ -6608,7 +6729,7 @@ var _emscripten_glEndTransformFeedback = _glEndTransformFeedback;
   return id;
  }
  return 0;
-};
+}
 
 var _emscripten_glFenceSync = _glFenceSync;
 
@@ -6638,39 +6759,45 @@ var _emscripten_glFramebufferTextureLayer = _glFramebufferTextureLayer;
 
 var _emscripten_glFrontFace = _glFrontFace;
 
-/** @suppress {duplicate } */ var _glGenBuffers = (n, buffers) => {
+/** @suppress {duplicate } */ function _glGenBuffers(n, buffers) {
+ buffers >>>= 0;
  GL.genObject(n, buffers, "createBuffer", GL.buffers);
-};
+}
 
 var _emscripten_glGenBuffers = _glGenBuffers;
 
-/** @suppress {duplicate } */ var _glGenFramebuffers = (n, ids) => {
+/** @suppress {duplicate } */ function _glGenFramebuffers(n, ids) {
+ ids >>>= 0;
  GL.genObject(n, ids, "createFramebuffer", GL.framebuffers);
-};
+}
 
 var _emscripten_glGenFramebuffers = _glGenFramebuffers;
 
-/** @suppress {duplicate } */ var _glGenQueries = (n, ids) => {
+/** @suppress {duplicate } */ function _glGenQueries(n, ids) {
+ ids >>>= 0;
  GL.genObject(n, ids, "createQuery", GL.queries);
-};
+}
 
 var _emscripten_glGenQueries = _glGenQueries;
 
-/** @suppress {duplicate } */ var _glGenRenderbuffers = (n, renderbuffers) => {
+/** @suppress {duplicate } */ function _glGenRenderbuffers(n, renderbuffers) {
+ renderbuffers >>>= 0;
  GL.genObject(n, renderbuffers, "createRenderbuffer", GL.renderbuffers);
-};
+}
 
 var _emscripten_glGenRenderbuffers = _glGenRenderbuffers;
 
-/** @suppress {duplicate } */ var _glGenTextures = (n, textures) => {
+/** @suppress {duplicate } */ function _glGenTextures(n, textures) {
+ textures >>>= 0;
  GL.genObject(n, textures, "createTexture", GL.textures);
-};
+}
 
 var _emscripten_glGenTextures = _glGenTextures;
 
-/** @suppress {duplicate } */ var _glGenVertexArrays = (n, arrays) => {
+/** @suppress {duplicate } */ function _glGenVertexArrays(n, arrays) {
+ arrays >>>= 0;
  GL.genObject(n, arrays, "createVertexArray", GL.vaos);
-};
+}
 
 var _emscripten_glGenVertexArrays = _glGenVertexArrays;
 
@@ -6679,9 +6806,9 @@ var _emscripten_glGenVertexArrays = _glGenVertexArrays;
 var _emscripten_glGenerateMipmap = _glGenerateMipmap;
 
 var writeI53ToI64 = (ptr, num) => {
- GROWABLE_HEAP_U32()[((ptr) >> 2)] = num;
- var lower = GROWABLE_HEAP_U32()[((ptr) >> 2)];
- GROWABLE_HEAP_U32()[(((ptr) + (4)) >> 2)] = (num - lower) / 4294967296;
+ GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0] = num;
+ var lower = GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0];
+ GROWABLE_HEAP_U32()[(((ptr) + (4)) >>> 2) >>> 0] = (num - lower) / 4294967296;
 };
 
 var webglGetExtensions = function $webglGetExtensions() {
@@ -6786,15 +6913,15 @@ var emscriptenWebGLGet = (name_, p, type) => {
     for (var i = 0; i < result.length; ++i) {
      switch (type) {
      case 0:
-      GROWABLE_HEAP_I32()[(((p) + (i * 4)) >> 2)] = result[i];
+      GROWABLE_HEAP_I32()[(((p) + (i * 4)) >>> 2) >>> 0] = result[i];
       break;
 
      case 2:
-      GROWABLE_HEAP_F32()[(((p) + (i * 4)) >> 2)] = result[i];
+      GROWABLE_HEAP_F32()[(((p) + (i * 4)) >>> 2) >>> 0] = result[i];
       break;
 
      case 4:
-      GROWABLE_HEAP_I8()[(p) + (i)] = result[i] ? 1 : 0;
+      GROWABLE_HEAP_I8()[(p) + (i) >>> 0] = result[i] ? 1 : 0;
       break;
      }
     }
@@ -6822,43 +6949,53 @@ var emscriptenWebGLGet = (name_, p, type) => {
   break;
 
  case 0:
-  GROWABLE_HEAP_I32()[((p) >> 2)] = ret;
+  GROWABLE_HEAP_I32()[((p) >>> 2) >>> 0] = ret;
   break;
 
  case 2:
-  GROWABLE_HEAP_F32()[((p) >> 2)] = ret;
+  GROWABLE_HEAP_F32()[((p) >>> 2) >>> 0] = ret;
   break;
 
  case 4:
-  GROWABLE_HEAP_I8()[p] = ret ? 1 : 0;
+  GROWABLE_HEAP_I8()[p >>> 0] = ret ? 1 : 0;
   break;
  }
 };
 
-/** @suppress {duplicate } */ var _glGetFloatv = (name_, p) => emscriptenWebGLGet(name_, p, 2);
+/** @suppress {duplicate } */ function _glGetFloatv(name_, p) {
+ p >>>= 0;
+ return emscriptenWebGLGet(name_, p, 2);
+}
 
 var _emscripten_glGetFloatv = _glGetFloatv;
 
-/** @suppress {duplicate } */ var _glGetInteger64v = (name_, p) => {
+/** @suppress {duplicate } */ function _glGetInteger64v(name_, p) {
+ p >>>= 0;
  emscriptenWebGLGet(name_, p, 1);
-};
+}
 
 var _emscripten_glGetInteger64v = _glGetInteger64v;
 
-/** @suppress {duplicate } */ var _glGetIntegerv = (name_, p) => emscriptenWebGLGet(name_, p, 0);
+/** @suppress {duplicate } */ function _glGetIntegerv(name_, p) {
+ p >>>= 0;
+ return emscriptenWebGLGet(name_, p, 0);
+}
 
 var _emscripten_glGetIntegerv = _glGetIntegerv;
 
-/** @suppress {duplicate } */ var _glGetProgramInfoLog = (program, maxLength, length, infoLog) => {
+/** @suppress {duplicate } */ function _glGetProgramInfoLog(program, maxLength, length, infoLog) {
+ length >>>= 0;
+ infoLog >>>= 0;
  var log = GLctx.getProgramInfoLog(GL.programs[program]);
  if (log === null) log = "(unknown error)";
  var numBytesWrittenExclNull = (maxLength > 0 && infoLog) ? stringToUTF8(log, infoLog, maxLength) : 0;
- if (length) GROWABLE_HEAP_I32()[((length) >> 2)] = numBytesWrittenExclNull;
-};
+ if (length) GROWABLE_HEAP_I32()[((length) >>> 2) >>> 0] = numBytesWrittenExclNull;
+}
 
 var _emscripten_glGetProgramInfoLog = _glGetProgramInfoLog;
 
-/** @suppress {duplicate } */ var _glGetProgramiv = (program, pname, p) => {
+/** @suppress {duplicate } */ function _glGetProgramiv(program, pname, p) {
+ p >>>= 0;
  if (!p) {
   GL.recordError(1281);
   /* GL_INVALID_VALUE */ return;
@@ -6871,45 +7008,48 @@ var _emscripten_glGetProgramInfoLog = _glGetProgramInfoLog;
  if (pname == 35716) {
   var log = GLctx.getProgramInfoLog(program);
   if (log === null) log = "(unknown error)";
-  GROWABLE_HEAP_I32()[((p) >> 2)] = log.length + 1;
+  GROWABLE_HEAP_I32()[((p) >>> 2) >>> 0] = log.length + 1;
  } else if (pname == 35719) /* GL_ACTIVE_UNIFORM_MAX_LENGTH */ {
   if (!program.maxUniformLength) {
    for (var i = 0; i < GLctx.getProgramParameter(program, 35718); /*GL_ACTIVE_UNIFORMS*/ ++i) {
     program.maxUniformLength = Math.max(program.maxUniformLength, GLctx.getActiveUniform(program, i).name.length + 1);
    }
   }
-  GROWABLE_HEAP_I32()[((p) >> 2)] = program.maxUniformLength;
+  GROWABLE_HEAP_I32()[((p) >>> 2) >>> 0] = program.maxUniformLength;
  } else if (pname == 35722) /* GL_ACTIVE_ATTRIBUTE_MAX_LENGTH */ {
   if (!program.maxAttributeLength) {
    for (var i = 0; i < GLctx.getProgramParameter(program, 35721); /*GL_ACTIVE_ATTRIBUTES*/ ++i) {
     program.maxAttributeLength = Math.max(program.maxAttributeLength, GLctx.getActiveAttrib(program, i).name.length + 1);
    }
   }
-  GROWABLE_HEAP_I32()[((p) >> 2)] = program.maxAttributeLength;
+  GROWABLE_HEAP_I32()[((p) >>> 2) >>> 0] = program.maxAttributeLength;
  } else if (pname == 35381) /* GL_ACTIVE_UNIFORM_BLOCK_MAX_NAME_LENGTH */ {
   if (!program.maxUniformBlockNameLength) {
    for (var i = 0; i < GLctx.getProgramParameter(program, 35382); /*GL_ACTIVE_UNIFORM_BLOCKS*/ ++i) {
     program.maxUniformBlockNameLength = Math.max(program.maxUniformBlockNameLength, GLctx.getActiveUniformBlockName(program, i).length + 1);
    }
   }
-  GROWABLE_HEAP_I32()[((p) >> 2)] = program.maxUniformBlockNameLength;
+  GROWABLE_HEAP_I32()[((p) >>> 2) >>> 0] = program.maxUniformBlockNameLength;
  } else {
-  GROWABLE_HEAP_I32()[((p) >> 2)] = GLctx.getProgramParameter(program, pname);
+  GROWABLE_HEAP_I32()[((p) >>> 2) >>> 0] = GLctx.getProgramParameter(program, pname);
  }
-};
+}
 
 var _emscripten_glGetProgramiv = _glGetProgramiv;
 
-/** @suppress {duplicate } */ var _glGetShaderInfoLog = (shader, maxLength, length, infoLog) => {
+/** @suppress {duplicate } */ function _glGetShaderInfoLog(shader, maxLength, length, infoLog) {
+ length >>>= 0;
+ infoLog >>>= 0;
  var log = GLctx.getShaderInfoLog(GL.shaders[shader]);
  if (log === null) log = "(unknown error)";
  var numBytesWrittenExclNull = (maxLength > 0 && infoLog) ? stringToUTF8(log, infoLog, maxLength) : 0;
- if (length) GROWABLE_HEAP_I32()[((length) >> 2)] = numBytesWrittenExclNull;
-};
+ if (length) GROWABLE_HEAP_I32()[((length) >>> 2) >>> 0] = numBytesWrittenExclNull;
+}
 
 var _emscripten_glGetShaderInfoLog = _glGetShaderInfoLog;
 
-/** @suppress {duplicate } */ var _glGetShaderiv = (shader, pname, p) => {
+/** @suppress {duplicate } */ function _glGetShaderiv(shader, pname, p) {
+ p >>>= 0;
  if (!p) {
   GL.recordError(1281);
   /* GL_INVALID_VALUE */ return;
@@ -6918,15 +7058,15 @@ var _emscripten_glGetShaderInfoLog = _glGetShaderInfoLog;
   var log = GLctx.getShaderInfoLog(GL.shaders[shader]);
   if (log === null) log = "(unknown error)";
   var logLength = log ? log.length + 1 : 0;
-  GROWABLE_HEAP_I32()[((p) >> 2)] = logLength;
+  GROWABLE_HEAP_I32()[((p) >>> 2) >>> 0] = logLength;
  } else if (pname == 35720) {
   var source = GLctx.getShaderSource(GL.shaders[shader]);
   var sourceLength = source ? source.length + 1 : 0;
-  GROWABLE_HEAP_I32()[((p) >> 2)] = sourceLength;
+  GROWABLE_HEAP_I32()[((p) >>> 2) >>> 0] = sourceLength;
  } else {
-  GROWABLE_HEAP_I32()[((p) >> 2)] = GLctx.getShaderParameter(GL.shaders[shader], pname);
+  GROWABLE_HEAP_I32()[((p) >>> 2) >>> 0] = GLctx.getShaderParameter(GL.shaders[shader], pname);
  }
-};
+}
 
 var _emscripten_glGetShaderiv = _glGetShaderiv;
 
@@ -6937,7 +7077,7 @@ var stringToNewUTF8 = str => {
  return ret;
 };
 
-/** @suppress {duplicate } */ var _glGetString = name_ => {
+/** @suppress {duplicate } */ function _glGetString(name_) {
  var ret = GL.stringCache[name_];
  if (!ret) {
   switch (name_) {
@@ -6981,11 +7121,14 @@ var stringToNewUTF8 = str => {
   GL.stringCache[name_] = ret;
  }
  return ret;
-};
+}
 
 var _emscripten_glGetString = _glGetString;
 
-/** @suppress {duplicate } */ var _glGetSynciv = (sync, pname, bufSize, length, values) => {
+/** @suppress {duplicate } */ function _glGetSynciv(sync, pname, bufSize, length, values) {
+ sync >>>= 0;
+ length >>>= 0;
+ values >>>= 0;
  if (bufSize < 0) {
   GL.recordError(1281);
   /* GL_INVALID_VALUE */ return;
@@ -6996,21 +7139,24 @@ var _emscripten_glGetString = _glGetString;
  }
  var ret = GLctx.getSyncParameter(GL.syncs[sync], pname);
  if (ret !== null) {
-  GROWABLE_HEAP_I32()[((values) >> 2)] = ret;
-  if (length) GROWABLE_HEAP_I32()[((length) >> 2)] = 1;
+  GROWABLE_HEAP_I32()[((values) >>> 2) >>> 0] = ret;
+  if (length) GROWABLE_HEAP_I32()[((length) >>> 2) >>> 0] = 1;
  }
-};
+}
 
 var _emscripten_glGetSynciv = _glGetSynciv;
 
-/** @suppress {duplicate } */ var _glGetUniformBlockIndex = (program, uniformBlockName) => GLctx.getUniformBlockIndex(GL.programs[program], UTF8ToString(uniformBlockName));
+/** @suppress {duplicate } */ function _glGetUniformBlockIndex(program, uniformBlockName) {
+ uniformBlockName >>>= 0;
+ return GLctx.getUniformBlockIndex(GL.programs[program], UTF8ToString(uniformBlockName));
+}
 
 var _emscripten_glGetUniformBlockIndex = _glGetUniformBlockIndex;
 
 /** @noinline */ var webglGetLeftBracePos = name => name.slice(-1) == "]" && name.lastIndexOf("[");
 
 var webglPrepareUniformLocationsBeforeFirstUse = program => {
- var uniformLocsById = program.uniformLocsById,  uniformSizeAndIdsByName = program.uniformSizeAndIdsByName,  i, j;
+ var uniformLocsById = program.uniformLocsById, uniformSizeAndIdsByName = program.uniformSizeAndIdsByName, i, j;
  if (!uniformLocsById) {
   program.uniformLocsById = uniformLocsById = {};
   program.uniformArrayNamesById = {};
@@ -7031,7 +7177,8 @@ var webglPrepareUniformLocationsBeforeFirstUse = program => {
  }
 };
 
-/** @suppress {duplicate } */ var _glGetUniformLocation = (program, name) => {
+/** @suppress {duplicate } */ function _glGetUniformLocation(program, name) {
+ name >>>= 0;
  name = UTF8ToString(name);
  if (program = GL.programs[program]) {
   webglPrepareUniformLocationsBeforeFirstUse(program);
@@ -7054,13 +7201,24 @@ var webglPrepareUniformLocationsBeforeFirstUse = program => {
   GL.recordError(1281);
  }
  /* GL_INVALID_VALUE */ return -1;
-};
+}
 
 var _emscripten_glGetUniformLocation = _glGetUniformLocation;
 
 /** @suppress {duplicate } */ var _glLinkProgram = program => {
  program = GL.programs[program];
- GLctx.linkProgram(program);
+ var prepared = !program.bxCustom && GLctx.bxPrograms?.take(program);
+ if (prepared) {
+  prepared.name = program.name;
+  prepared.maxUniformLength = prepared.maxAttributeLength = prepared.maxUniformBlockNameLength = 0;
+  prepared.uniformIdCounter = 1;
+  GL.programs[program.name] = prepared;
+  GLctx.deleteProgram(program);
+  program = prepared;
+ } else {
+  GLctx.linkProgram(program);
+ }
+ program.bxCustom = true;
  program.uniformLocsById = 0;
  program.uniformSizeAndIdsByName = {};
 };
@@ -7121,19 +7279,16 @@ var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels, inter
  var heap = heapObjectForWebGLType(type);
  var sizePerPixel = colorChannelsInGlTextureFormat(format) * heap.BYTES_PER_ELEMENT;
  var bytes = computeUnpackAlignedImageSize(width, height, sizePerPixel, GL.unpackAlignment);
- return heap.subarray(toTypedArrayIndex(pixels, heap), toTypedArrayIndex(pixels + bytes, heap));
+ return heap.subarray(toTypedArrayIndex(pixels, heap) >>> 0, toTypedArrayIndex(pixels + bytes, heap) >>> 0);
 };
 
-/** @suppress {duplicate } */ var _glReadPixels = (x, y, width, height, format, type, pixels) => {
+/** @suppress {duplicate } */ function _glReadPixels(x, y, width, height, format, type, pixels) {
+ pixels >>>= 0;
  if (GL.currentContext.version >= 2) {
   if (GLctx.currentPixelPackBufferBinding) {
    GLctx.readPixels(x, y, width, height, format, type, pixels);
    return;
   }
-  var heap = heapObjectForWebGLType(type);
-  var target = toTypedArrayIndex(pixels, heap);
-  GLctx.readPixels(x, y, width, height, format, type, heap, target);
-  return;
  }
  var pixelData = emscriptenWebGLGetTexPixelData(type, format, width, height, pixels, format);
  if (!pixelData) {
@@ -7141,7 +7296,7 @@ var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels, inter
   /*GL_INVALID_ENUM*/ return;
  }
  GLctx.readPixels(x, y, width, height, format, type, pixelData);
-};
+}
 
 var _emscripten_glReadPixels = _glReadPixels;
 
@@ -7157,10 +7312,13 @@ var _emscripten_glRenderbufferStorageMultisample = _glRenderbufferStorageMultisa
 
 var _emscripten_glScissor = _glScissor;
 
-/** @suppress {duplicate } */ var _glShaderSource = (shader, count, string, length) => {
+/** @suppress {duplicate } */ function _glShaderSource(shader, count, string, length) {
+ string >>>= 0;
+ length >>>= 0;
  var source = GL.getSource(shader, count, string, length);
  GLctx.shaderSource(GL.shaders[shader], source);
-};
+ GLctx.bxPrograms?.source(GL.shaders[shader],source);
+}
 
 var _emscripten_glShaderSource = _glShaderSource;
 
@@ -7176,35 +7334,32 @@ var _emscripten_glStencilMask = _glStencilMask;
 
 var _emscripten_glStencilOp = _glStencilOp;
 
-/** @suppress {duplicate } */ var _glTexImage2D = (target, level, internalFormat, width, height, border, format, type, pixels) => {
+/** @suppress {duplicate } */ function _glTexImage2D(target, level, internalFormat, width, height, border, format, type, pixels) {
+ pixels >>>= 0;
  if (GL.currentContext.version >= 2) {
   if (GLctx.currentPixelUnpackBufferBinding) {
    GLctx.texImage2D(target, level, internalFormat, width, height, border, format, type, pixels);
    return;
   }
-  if (pixels) {
-   var heap = heapObjectForWebGLType(type);
-   var index = toTypedArrayIndex(pixels, heap);
-   GLctx.texImage2D(target, level, internalFormat, width, height, border, format, type, heap, index);
-   return;
-  }
  }
  var pixelData = pixels ? emscriptenWebGLGetTexPixelData(type, format, width, height, pixels, internalFormat) : null;
  GLctx.texImage2D(target, level, internalFormat, width, height, border, format, type, pixelData);
-};
+}
 
 var _emscripten_glTexImage2D = _glTexImage2D;
 
-/** @suppress {duplicate } */ var _glTexImage3D = (target, level, internalFormat, width, height, depth, border, format, type, pixels) => {
+/** @suppress {duplicate } */ function _glTexImage3D(target, level, internalFormat, width, height, depth, border, format, type, pixels) {
+ pixels >>>= 0;
  if (GLctx.currentPixelUnpackBufferBinding) {
   GLctx.texImage3D(target, level, internalFormat, width, height, depth, border, format, type, pixels);
  } else if (pixels) {
   var heap = heapObjectForWebGLType(type);
-  GLctx.texImage3D(target, level, internalFormat, width, height, depth, border, format, type, heap, toTypedArrayIndex(pixels, heap));
+  var pixelData = emscriptenWebGLGetTexPixelData(type, format, width, height * depth, pixels, internalFormat);
+  GLctx.texImage3D(target, level, internalFormat, width, height, depth, border, format, type, pixelData);
  } else {
   GLctx.texImage3D(target, level, internalFormat, width, height, depth, border, format, type, null);
  }
-};
+}
 
 var _emscripten_glTexImage3D = _glTexImage3D;
 
@@ -7220,25 +7375,22 @@ var _emscripten_glTexParameteri = _glTexParameteri;
 
 var _emscripten_glTexStorage2D = _glTexStorage2D;
 
-/** @suppress {duplicate } */ var _glTexSubImage2D = (target, level, xoffset, yoffset, width, height, format, type, pixels) => {
+/** @suppress {duplicate } */ function _glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels) {
+ pixels >>>= 0;
  if (GL.currentContext.version >= 2) {
   if (GLctx.currentPixelUnpackBufferBinding) {
    GLctx.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels);
    return;
   }
-  if (pixels) {
-   var heap = heapObjectForWebGLType(type);
-   GLctx.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type, heap, toTypedArrayIndex(pixels, heap));
-   return;
-  }
  }
  var pixelData = pixels ? emscriptenWebGLGetTexPixelData(type, format, width, height, pixels, 0) : null;
  GLctx.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixelData);
-};
+}
 
 var _emscripten_glTexSubImage2D = _glTexSubImage2D;
 
-/** @suppress {duplicate } */ var _glTexSubImage3D = (target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels) => {
+/** @suppress {duplicate } */ function _glTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels) {
+ pixels >>>= 0;
  if (GLctx.currentPixelUnpackBufferBinding) {
   GLctx.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
  } else if (pixels) {
@@ -7247,16 +7399,18 @@ var _emscripten_glTexSubImage2D = _glTexSubImage2D;
  } else {
   GLctx.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, null);
  }
-};
+}
 
 var _emscripten_glTexSubImage3D = _glTexSubImage3D;
 
-/** @suppress {duplicate } */ var _glTransformFeedbackVaryings = (program, count, varyings, bufferMode) => {
+/** @suppress {duplicate } */ function _glTransformFeedbackVaryings(program, count, varyings, bufferMode) {
+ varyings >>>= 0;
  program = GL.programs[program];
  var vars = [];
- for (var i = 0; i < count; i++) vars.push(UTF8ToString(GROWABLE_HEAP_I32()[(((varyings) + (i * 4)) >> 2)]));
+ for (var i = 0; i < count; i++) vars.push(UTF8ToString(GROWABLE_HEAP_I32()[(((varyings) + (i * 4)) >>> 2) >>> 0]));
+ program.bxCustom = true;
  GLctx.transformFeedbackVaryings(program, vars, bufferMode);
-};
+}
 
 var _emscripten_glTransformFeedbackVaryings = _glTransformFeedbackVaryings;
 
@@ -7287,21 +7441,18 @@ var _emscripten_glUniform1i = _glUniform1i;
 
 var miniTempWebGLIntBuffers = [];
 
-/** @suppress {duplicate } */ var _glUniform1iv = (location, count, value) => {
- if (GL.currentContext.version >= 2) {
-  count && GLctx.uniform1iv(webglGetUniformLocation(location), GROWABLE_HEAP_I32(), ((value) >> 2), count);
-  return;
- }
+/** @suppress {duplicate } */ function _glUniform1iv(location, count, value) {
+ value >>>= 0;
  if (count <= 288) {
   var view = miniTempWebGLIntBuffers[count - 1];
   for (var i = 0; i < count; ++i) {
-   view[i] = GROWABLE_HEAP_I32()[(((value) + (4 * i)) >> 2)];
+   view[i] = GROWABLE_HEAP_I32()[(((value) + (4 * i)) >>> 2) >>> 0];
   }
  } else {
-  var view = GROWABLE_HEAP_I32().subarray((((value) >> 2)), ((value + count * 4) >> 2));
+  var view = GROWABLE_HEAP_I32().subarray((((value) >>> 2)) >>> 0, ((value + count * 4) >>> 2) >>> 0);
  }
  GLctx.uniform1iv(webglGetUniformLocation(location), view);
-};
+}
 
 var _emscripten_glUniform1iv = _glUniform1iv;
 
@@ -7311,9 +7462,10 @@ var _emscripten_glUniform1iv = _glUniform1iv;
 
 var _emscripten_glUniform1ui = _glUniform1ui;
 
-/** @suppress {duplicate } */ var _glUniform1uiv = (location, count, value) => {
- count && GLctx.uniform1uiv(webglGetUniformLocation(location), GROWABLE_HEAP_U32(), ((value) >> 2), count);
-};
+/** @suppress {duplicate } */ function _glUniform1uiv(location, count, value) {
+ value >>>= 0;
+ count && GLctx.uniform1uiv(webglGetUniformLocation(location), GROWABLE_HEAP_U32(), ((value) >>> 2), count);
+}
 
 var _emscripten_glUniform1uiv = _glUniform1uiv;
 
@@ -7325,61 +7477,52 @@ var _emscripten_glUniform2f = _glUniform2f;
 
 var miniTempWebGLFloatBuffers = [];
 
-/** @suppress {duplicate } */ var _glUniform2fv = (location, count, value) => {
- if (GL.currentContext.version >= 2) {
-  count && GLctx.uniform2fv(webglGetUniformLocation(location), GROWABLE_HEAP_F32(), ((value) >> 2), count * 2);
-  return;
- }
+/** @suppress {duplicate } */ function _glUniform2fv(location, count, value) {
+ value >>>= 0;
  if (count <= 144) {
   var view = miniTempWebGLFloatBuffers[2 * count - 1];
   for (var i = 0; i < 2 * count; i += 2) {
-   view[i] = GROWABLE_HEAP_F32()[(((value) + (4 * i)) >> 2)];
-   view[i + 1] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 4)) >> 2)];
+   view[i] = GROWABLE_HEAP_F32()[(((value) + (4 * i)) >>> 2) >>> 0];
+   view[i + 1] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 4)) >>> 2) >>> 0];
   }
  } else {
-  var view = GROWABLE_HEAP_F32().subarray((((value) >> 2)), ((value + count * 8) >> 2));
+  var view = GROWABLE_HEAP_F32().subarray((((value) >>> 2)) >>> 0, ((value + count * 8) >>> 2) >>> 0);
  }
  GLctx.uniform2fv(webglGetUniformLocation(location), view);
-};
+}
 
 var _emscripten_glUniform2fv = _glUniform2fv;
 
-/** @suppress {duplicate } */ var _glUniform2iv = (location, count, value) => {
- if (GL.currentContext.version >= 2) {
-  count && GLctx.uniform2iv(webglGetUniformLocation(location), GROWABLE_HEAP_I32(), ((value) >> 2), count * 2);
-  return;
- }
+/** @suppress {duplicate } */ function _glUniform2iv(location, count, value) {
+ value >>>= 0;
  if (count <= 144) {
   var view = miniTempWebGLIntBuffers[2 * count - 1];
   for (var i = 0; i < 2 * count; i += 2) {
-   view[i] = GROWABLE_HEAP_I32()[(((value) + (4 * i)) >> 2)];
-   view[i + 1] = GROWABLE_HEAP_I32()[(((value) + (4 * i + 4)) >> 2)];
+   view[i] = GROWABLE_HEAP_I32()[(((value) + (4 * i)) >>> 2) >>> 0];
+   view[i + 1] = GROWABLE_HEAP_I32()[(((value) + (4 * i + 4)) >>> 2) >>> 0];
   }
  } else {
-  var view = GROWABLE_HEAP_I32().subarray((((value) >> 2)), ((value + count * 8) >> 2));
+  var view = GROWABLE_HEAP_I32().subarray((((value) >>> 2)) >>> 0, ((value + count * 8) >>> 2) >>> 0);
  }
  GLctx.uniform2iv(webglGetUniformLocation(location), view);
-};
+}
 
 var _emscripten_glUniform2iv = _glUniform2iv;
 
-/** @suppress {duplicate } */ var _glUniform3fv = (location, count, value) => {
- if (GL.currentContext.version >= 2) {
-  count && GLctx.uniform3fv(webglGetUniformLocation(location), GROWABLE_HEAP_F32(), ((value) >> 2), count * 3);
-  return;
- }
+/** @suppress {duplicate } */ function _glUniform3fv(location, count, value) {
+ value >>>= 0;
  if (count <= 96) {
   var view = miniTempWebGLFloatBuffers[3 * count - 1];
   for (var i = 0; i < 3 * count; i += 3) {
-   view[i] = GROWABLE_HEAP_F32()[(((value) + (4 * i)) >> 2)];
-   view[i + 1] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 4)) >> 2)];
-   view[i + 2] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 8)) >> 2)];
+   view[i] = GROWABLE_HEAP_F32()[(((value) + (4 * i)) >>> 2) >>> 0];
+   view[i + 1] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 4)) >>> 2) >>> 0];
+   view[i + 2] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 8)) >>> 2) >>> 0];
   }
  } else {
-  var view = GROWABLE_HEAP_F32().subarray((((value) >> 2)), ((value + count * 12) >> 2));
+  var view = GROWABLE_HEAP_F32().subarray((((value) >>> 2)) >>> 0, ((value + count * 12) >>> 2) >>> 0);
  }
  GLctx.uniform3fv(webglGetUniformLocation(location), view);
-};
+}
 
 var _emscripten_glUniform3fv = _glUniform3fv;
 
@@ -7389,27 +7532,24 @@ var _emscripten_glUniform3fv = _glUniform3fv;
 
 var _emscripten_glUniform4f = _glUniform4f;
 
-/** @suppress {duplicate } */ var _glUniform4fv = (location, count, value) => {
- if (GL.currentContext.version >= 2) {
-  count && GLctx.uniform4fv(webglGetUniformLocation(location), GROWABLE_HEAP_F32(), ((value) >> 2), count * 4);
-  return;
- }
+/** @suppress {duplicate } */ function _glUniform4fv(location, count, value) {
+ value >>>= 0;
  if (count <= 72) {
   var view = miniTempWebGLFloatBuffers[4 * count - 1];
   var heap = GROWABLE_HEAP_F32();
-  value = ((value) >> 2);
+  value = ((value) >>> 2);
   for (var i = 0; i < 4 * count; i += 4) {
    var dst = value + i;
-   view[i] = heap[dst];
-   view[i + 1] = heap[dst + 1];
-   view[i + 2] = heap[dst + 2];
-   view[i + 3] = heap[dst + 3];
+   view[i] = heap[dst >>> 0];
+   view[i + 1] = heap[dst + 1 >>> 0];
+   view[i + 2] = heap[dst + 2 >>> 0];
+   view[i + 3] = heap[dst + 3 >>> 0];
   }
  } else {
-  var view = GROWABLE_HEAP_F32().subarray((((value) >> 2)), ((value + count * 16) >> 2));
+  var view = GROWABLE_HEAP_F32().subarray((((value) >>> 2)) >>> 0, ((value + count * 16) >>> 2) >>> 0);
  }
  GLctx.uniform4fv(webglGetUniformLocation(location), view);
-};
+}
 
 var _emscripten_glUniform4fv = _glUniform4fv;
 
@@ -7420,65 +7560,59 @@ var _emscripten_glUniform4fv = _glUniform4fv;
 
 var _emscripten_glUniformBlockBinding = _glUniformBlockBinding;
 
-/** @suppress {duplicate } */ var _glUniformMatrix3fv = (location, count, transpose, value) => {
- if (GL.currentContext.version >= 2) {
-  count && GLctx.uniformMatrix3fv(webglGetUniformLocation(location), !!transpose, GROWABLE_HEAP_F32(), ((value) >> 2), count * 9);
-  return;
- }
+/** @suppress {duplicate } */ function _glUniformMatrix3fv(location, count, transpose, value) {
+ value >>>= 0;
  if (count <= 32) {
   var view = miniTempWebGLFloatBuffers[9 * count - 1];
   for (var i = 0; i < 9 * count; i += 9) {
-   view[i] = GROWABLE_HEAP_F32()[(((value) + (4 * i)) >> 2)];
-   view[i + 1] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 4)) >> 2)];
-   view[i + 2] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 8)) >> 2)];
-   view[i + 3] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 12)) >> 2)];
-   view[i + 4] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 16)) >> 2)];
-   view[i + 5] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 20)) >> 2)];
-   view[i + 6] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 24)) >> 2)];
-   view[i + 7] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 28)) >> 2)];
-   view[i + 8] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 32)) >> 2)];
+   view[i] = GROWABLE_HEAP_F32()[(((value) + (4 * i)) >>> 2) >>> 0];
+   view[i + 1] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 4)) >>> 2) >>> 0];
+   view[i + 2] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 8)) >>> 2) >>> 0];
+   view[i + 3] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 12)) >>> 2) >>> 0];
+   view[i + 4] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 16)) >>> 2) >>> 0];
+   view[i + 5] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 20)) >>> 2) >>> 0];
+   view[i + 6] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 24)) >>> 2) >>> 0];
+   view[i + 7] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 28)) >>> 2) >>> 0];
+   view[i + 8] = GROWABLE_HEAP_F32()[(((value) + (4 * i + 32)) >>> 2) >>> 0];
   }
  } else {
-  var view = GROWABLE_HEAP_F32().subarray((((value) >> 2)), ((value + count * 36) >> 2));
+  var view = GROWABLE_HEAP_F32().subarray((((value) >>> 2)) >>> 0, ((value + count * 36) >>> 2) >>> 0);
  }
  GLctx.uniformMatrix3fv(webglGetUniformLocation(location), !!transpose, view);
-};
+}
 
 var _emscripten_glUniformMatrix3fv = _glUniformMatrix3fv;
 
-/** @suppress {duplicate } */ var _glUniformMatrix4fv = (location, count, transpose, value) => {
- if (GL.currentContext.version >= 2) {
-  count && GLctx.uniformMatrix4fv(webglGetUniformLocation(location), !!transpose, GROWABLE_HEAP_F32(), ((value) >> 2), count * 16);
-  return;
- }
+/** @suppress {duplicate } */ function _glUniformMatrix4fv(location, count, transpose, value) {
+ value >>>= 0;
  if (count <= 18) {
   var view = miniTempWebGLFloatBuffers[16 * count - 1];
   var heap = GROWABLE_HEAP_F32();
-  value = ((value) >> 2);
+  value = ((value) >>> 2);
   for (var i = 0; i < 16 * count; i += 16) {
    var dst = value + i;
-   view[i] = heap[dst];
-   view[i + 1] = heap[dst + 1];
-   view[i + 2] = heap[dst + 2];
-   view[i + 3] = heap[dst + 3];
-   view[i + 4] = heap[dst + 4];
-   view[i + 5] = heap[dst + 5];
-   view[i + 6] = heap[dst + 6];
-   view[i + 7] = heap[dst + 7];
-   view[i + 8] = heap[dst + 8];
-   view[i + 9] = heap[dst + 9];
-   view[i + 10] = heap[dst + 10];
-   view[i + 11] = heap[dst + 11];
-   view[i + 12] = heap[dst + 12];
-   view[i + 13] = heap[dst + 13];
-   view[i + 14] = heap[dst + 14];
-   view[i + 15] = heap[dst + 15];
+   view[i] = heap[dst >>> 0];
+   view[i + 1] = heap[dst + 1 >>> 0];
+   view[i + 2] = heap[dst + 2 >>> 0];
+   view[i + 3] = heap[dst + 3 >>> 0];
+   view[i + 4] = heap[dst + 4 >>> 0];
+   view[i + 5] = heap[dst + 5 >>> 0];
+   view[i + 6] = heap[dst + 6 >>> 0];
+   view[i + 7] = heap[dst + 7 >>> 0];
+   view[i + 8] = heap[dst + 8 >>> 0];
+   view[i + 9] = heap[dst + 9 >>> 0];
+   view[i + 10] = heap[dst + 10 >>> 0];
+   view[i + 11] = heap[dst + 11 >>> 0];
+   view[i + 12] = heap[dst + 12 >>> 0];
+   view[i + 13] = heap[dst + 13 >>> 0];
+   view[i + 14] = heap[dst + 14 >>> 0];
+   view[i + 15] = heap[dst + 15 >>> 0];
   }
  } else {
-  var view = GROWABLE_HEAP_F32().subarray((((value) >> 2)), ((value + count * 64) >> 2));
+  var view = GROWABLE_HEAP_F32().subarray((((value) >>> 2)) >>> 0, ((value + count * 64) >>> 2) >>> 0);
  }
  GLctx.uniformMatrix4fv(webglGetUniformLocation(location), !!transpose, view);
-};
+}
 
 var _emscripten_glUniformMatrix4fv = _glUniformMatrix4fv;
 
@@ -7504,15 +7638,17 @@ var _emscripten_glVertexAttribDivisor = _glVertexAttribDivisor;
 
 var _emscripten_glVertexAttribI4ui = _glVertexAttribI4ui;
 
-/** @suppress {duplicate } */ var _glVertexAttribIPointer = (index, size, type, stride, ptr) => {
+/** @suppress {duplicate } */ function _glVertexAttribIPointer(index, size, type, stride, ptr) {
+ ptr >>>= 0;
  GLctx.vertexAttribIPointer(index, size, type, stride, ptr);
-};
+}
 
 var _emscripten_glVertexAttribIPointer = _glVertexAttribIPointer;
 
-/** @suppress {duplicate } */ var _glVertexAttribPointer = (index, size, type, normalized, stride, ptr) => {
+/** @suppress {duplicate } */ function _glVertexAttribPointer(index, size, type, normalized, stride, ptr) {
+ ptr >>>= 0;
  GLctx.vertexAttribPointer(index, size, type, !!normalized, stride, ptr);
-};
+}
 
 var _emscripten_glVertexAttribPointer = _glVertexAttribPointer;
 
@@ -7534,9 +7670,9 @@ var growMemory = size => {
  } /*success*/ catch (e) {}
 };
 
-var _emscripten_resize_heap = requestedSize => {
- var oldSize = GROWABLE_HEAP_U8().length;
+function _emscripten_resize_heap(requestedSize) {
  requestedSize >>>= 0;
+ var oldSize = GROWABLE_HEAP_U8().length;
  if (requestedSize <= oldSize) {
   return false;
  }
@@ -7555,7 +7691,7 @@ var _emscripten_resize_heap = requestedSize => {
   }
  }
  return false;
-};
+}
 
 var JSEvents = {
  removeAllEventListeners() {
@@ -7675,7 +7811,7 @@ var JSEvents = {
   return target?.nodeName || "";
  },
  fullscreenEnabled() {
-  return document.fullscreenEnabled ||  document.webkitFullscreenEnabled;
+  return document.fullscreenEnabled || document.webkitFullscreenEnabled;
  }
 };
 
@@ -7717,22 +7853,28 @@ function setCanvasElementSizeMainThread(target, width, height) {
  return setCanvasElementSizeCallingThread(target, width, height);
 }
 
-var _emscripten_set_canvas_element_size = (target, width, height) => {
+function _emscripten_set_canvas_element_size(target, width, height) {
+ target >>>= 0;
  var canvas = findCanvasEventTarget(target);
  if (canvas) {
   return setCanvasElementSizeCallingThread(target, width, height);
  }
  return setCanvasElementSizeMainThread(target, width, height);
-};
+}
 
-var _emscripten_set_main_loop = (func, fps, simulateInfiniteLoop) => {
+function _emscripten_set_main_loop(func, fps, simulateInfiniteLoop) {
+ func >>>= 0;
  var browserIterationFunc = getWasmTableEntry(func);
  setMainLoop(browserIterationFunc, fps, simulateInfiniteLoop);
+}
+
+var _emscripten_set_timeout = function(cb, msecs, userData) {
+ cb >>>= 0;
+ userData >>>= 0;
+ return safeSetTimeout(() => getWasmTableEntry(cb)(userData), msecs);
 };
 
-var _emscripten_set_timeout = (cb, msecs, userData) => safeSetTimeout(() => getWasmTableEntry(cb)(userData), msecs);
-
-var _emscripten_supports_offscreencanvas = () =>  0;
+var _emscripten_supports_offscreencanvas = () => 0;
 
 var _emscripten_unwind_to_js_event_loop = () => {
  throw "unwind";
@@ -7740,6 +7882,7 @@ var _emscripten_unwind_to_js_event_loop = () => {
 
 function _emscripten_webgl_destroy_context(contextHandle) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(37, 0, 1, contextHandle);
+ contextHandle >>>= 0;
  if (GL.currentContext == contextHandle) GL.currentContext = 0;
  GL.deleteContext(contextHandle);
 }
@@ -7765,31 +7908,33 @@ function _emscripten_webgl_create_context_proxied(target, attributes) {
 
 var webglPowerPreferences = [ "default", "low-power", "high-performance" ];
 
-var _emscripten_webgl_do_create_context = (target, attributes) => {
- var a = ((attributes) >> 2);
- var powerPreference = GROWABLE_HEAP_I32()[a + (24 >> 2)];
+function _emscripten_webgl_do_create_context(target, attributes) {
+ target >>>= 0;
+ attributes >>>= 0;
+ var a = ((attributes) >>> 2);
+ var powerPreference = GROWABLE_HEAP_I32()[a + (24 >> 2) >>> 0];
  var contextAttributes = {
-  "alpha": !!GROWABLE_HEAP_I32()[a + (0 >> 2)],
-  "depth": !!GROWABLE_HEAP_I32()[a + (4 >> 2)],
-  "stencil": !!GROWABLE_HEAP_I32()[a + (8 >> 2)],
-  "antialias": !!GROWABLE_HEAP_I32()[a + (12 >> 2)],
-  "premultipliedAlpha": !!GROWABLE_HEAP_I32()[a + (16 >> 2)],
-  "preserveDrawingBuffer": !!GROWABLE_HEAP_I32()[a + (20 >> 2)],
+  "alpha": !!GROWABLE_HEAP_I32()[a + (0 >> 2) >>> 0],
+  "depth": !!GROWABLE_HEAP_I32()[a + (4 >> 2) >>> 0],
+  "stencil": !!GROWABLE_HEAP_I32()[a + (8 >> 2) >>> 0],
+  "antialias": !!GROWABLE_HEAP_I32()[a + (12 >> 2) >>> 0],
+  "premultipliedAlpha": !!GROWABLE_HEAP_I32()[a + (16 >> 2) >>> 0],
+  "preserveDrawingBuffer": !!GROWABLE_HEAP_I32()[a + (20 >> 2) >>> 0],
   "powerPreference": webglPowerPreferences[powerPreference],
-  "failIfMajorPerformanceCaveat": !!GROWABLE_HEAP_I32()[a + (28 >> 2)],
-  majorVersion: GROWABLE_HEAP_I32()[a + (32 >> 2)],
-  minorVersion: GROWABLE_HEAP_I32()[a + (36 >> 2)],
-  enableExtensionsByDefault: GROWABLE_HEAP_I32()[a + (40 >> 2)],
-  explicitSwapControl: GROWABLE_HEAP_I32()[a + (44 >> 2)],
-  proxyContextToMainThread: GROWABLE_HEAP_I32()[a + (48 >> 2)],
-  renderViaOffscreenBackBuffer: GROWABLE_HEAP_I32()[a + (52 >> 2)]
+  "failIfMajorPerformanceCaveat": !!GROWABLE_HEAP_I32()[a + (28 >> 2) >>> 0],
+  majorVersion: GROWABLE_HEAP_I32()[a + (32 >> 2) >>> 0],
+  minorVersion: GROWABLE_HEAP_I32()[a + (36 >> 2) >>> 0],
+  enableExtensionsByDefault: GROWABLE_HEAP_I32()[a + (40 >> 2) >>> 0],
+  explicitSwapControl: GROWABLE_HEAP_I32()[a + (44 >> 2) >>> 0],
+  proxyContextToMainThread: GROWABLE_HEAP_I32()[a + (48 >> 2) >>> 0],
+  renderViaOffscreenBackBuffer: GROWABLE_HEAP_I32()[a + (52 >> 2) >>> 0]
  };
  var canvas = findCanvasEventTarget(target);
  if (ENVIRONMENT_IS_PTHREAD) {
   if (contextAttributes.proxyContextToMainThread === 2 || (!canvas && contextAttributes.proxyContextToMainThread === 1)) {
    if (!_emscripten_supports_offscreencanvas()) {
-    GROWABLE_HEAP_I32()[(((attributes) + (52)) >> 2)] = 1;
-    GROWABLE_HEAP_I32()[(((attributes) + (20)) >> 2)] = 1;
+    GROWABLE_HEAP_I32()[(((attributes) + (52)) >>> 2) >>> 0] = 1;
+    GROWABLE_HEAP_I32()[(((attributes) + (20)) >>> 2) >>> 0] = 1;
    }
    return _emscripten_webgl_create_context_proxied(target, attributes);
   }
@@ -7802,10 +7947,12 @@ var _emscripten_webgl_do_create_context = (target, attributes) => {
  }
  var contextHandle = GL.createContext(canvas, contextAttributes);
  return contextHandle;
-};
+}
 
 function _emscripten_webgl_enable_extension(contextHandle, extension) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(39, 0, 1, contextHandle, extension);
+ contextHandle >>>= 0;
+ extension >>>= 0;
  var context = GL.getContext(contextHandle);
  var extString = UTF8ToString(extension);
  if (extString.startsWith("GL_")) extString = extString.substr(3);
@@ -7824,11 +7971,12 @@ function _emscripten_webgl_get_supported_extensions() {
  return stringToNewUTF8(GLctx.getSupportedExtensions().join(" "));
 }
 
-var _emscripten_webgl_make_context_current_calling_thread = contextHandle => {
+function _emscripten_webgl_make_context_current_calling_thread(contextHandle) {
+ contextHandle >>>= 0;
  var success = GL.makeContextCurrent(contextHandle);
  if (success) GL.currentContextIsProxied = false;
  return success ? 0 : -5;
-};
+}
 
 var stringToUTF8OnStack = str => {
  var size = lengthBytesUTF8(str) + 1;
@@ -7973,23 +8121,23 @@ var WebGPU = {
   stackRestore(sp);
  },
  iterateExtensions: (root, handlers) => {
-  for (var ptr = GROWABLE_HEAP_U32()[((root) >> 2)]; ptr; ptr = GROWABLE_HEAP_U32()[((ptr) >> 2)]) {
-   var sType = GROWABLE_HEAP_I32()[(((ptr) + (4)) >> 2)];
+  for (var ptr = GROWABLE_HEAP_U32()[((root) >>> 2) >>> 0]; ptr; ptr = GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0]) {
+   var sType = GROWABLE_HEAP_I32()[(((ptr) + (4)) >>> 2) >>> 0];
    var handler = handlers[sType](ptr);
   }
  },
  setStringView: (ptr, data, length) => {
-  GROWABLE_HEAP_U32()[((ptr) >> 2)] = data;
-  GROWABLE_HEAP_U32()[(((ptr) + (4)) >> 2)] = length;
+  GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0] = data;
+  GROWABLE_HEAP_U32()[(((ptr) + (4)) >>> 2) >>> 0] = length;
  },
  makeStringFromStringView: stringViewPtr => {
-  var ptr = GROWABLE_HEAP_U32()[((stringViewPtr) >> 2)];
-  var length = GROWABLE_HEAP_U32()[(((stringViewPtr) + (4)) >> 2)];
+  var ptr = GROWABLE_HEAP_U32()[((stringViewPtr) >>> 2) >>> 0];
+  var length = GROWABLE_HEAP_U32()[(((stringViewPtr) + (4)) >>> 2) >>> 0];
   return UTF8ToString(ptr, length);
  },
  makeStringFromOptionalStringView: stringViewPtr => {
-  var ptr = GROWABLE_HEAP_U32()[((stringViewPtr) >> 2)];
-  var length = GROWABLE_HEAP_U32()[(((stringViewPtr) + (4)) >> 2)];
+  var ptr = GROWABLE_HEAP_U32()[((stringViewPtr) >>> 2) >>> 0];
+  var length = GROWABLE_HEAP_U32()[(((stringViewPtr) + (4)) >>> 2) >>> 0];
   if (!ptr) {
    if (length === 0) {
     return "";
@@ -7999,30 +8147,30 @@ var WebGPU = {
   return UTF8ToString(ptr, length);
  },
  makeColor: ptr => ({
-  "r": GROWABLE_HEAP_F64()[((ptr) >> 3)],
-  "g": GROWABLE_HEAP_F64()[(((ptr) + (8)) >> 3)],
-  "b": GROWABLE_HEAP_F64()[(((ptr) + (16)) >> 3)],
-  "a": GROWABLE_HEAP_F64()[(((ptr) + (24)) >> 3)]
+  "r": GROWABLE_HEAP_F64()[((ptr) >>> 3) >>> 0],
+  "g": GROWABLE_HEAP_F64()[(((ptr) + (8)) >>> 3) >>> 0],
+  "b": GROWABLE_HEAP_F64()[(((ptr) + (16)) >>> 3) >>> 0],
+  "a": GROWABLE_HEAP_F64()[(((ptr) + (24)) >>> 3) >>> 0]
  }),
  makeExtent3D: ptr => ({
-  "width": GROWABLE_HEAP_U32()[((ptr) >> 2)],
-  "height": GROWABLE_HEAP_U32()[(((ptr) + (4)) >> 2)],
-  "depthOrArrayLayers": GROWABLE_HEAP_U32()[(((ptr) + (8)) >> 2)]
+  "width": GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0],
+  "height": GROWABLE_HEAP_U32()[(((ptr) + (4)) >>> 2) >>> 0],
+  "depthOrArrayLayers": GROWABLE_HEAP_U32()[(((ptr) + (8)) >>> 2) >>> 0]
  }),
  makeOrigin3D: ptr => ({
-  "x": GROWABLE_HEAP_U32()[((ptr) >> 2)],
-  "y": GROWABLE_HEAP_U32()[(((ptr) + (4)) >> 2)],
-  "z": GROWABLE_HEAP_U32()[(((ptr) + (8)) >> 2)]
+  "x": GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0],
+  "y": GROWABLE_HEAP_U32()[(((ptr) + (4)) >>> 2) >>> 0],
+  "z": GROWABLE_HEAP_U32()[(((ptr) + (8)) >>> 2) >>> 0]
  }),
  makeTexelCopyTextureInfo: ptr => ({
-  "texture": WebGPU.getJsObject(GROWABLE_HEAP_U32()[((ptr) >> 2)]),
-  "mipLevel": GROWABLE_HEAP_U32()[(((ptr) + (4)) >> 2)],
+  "texture": WebGPU.getJsObject(GROWABLE_HEAP_U32()[((ptr) >>> 2) >>> 0]),
+  "mipLevel": GROWABLE_HEAP_U32()[(((ptr) + (4)) >>> 2) >>> 0],
   "origin": WebGPU.makeOrigin3D(ptr + 8),
-  "aspect": WebGPU.TextureAspect[GROWABLE_HEAP_I32()[(((ptr) + (20)) >> 2)]]
+  "aspect": WebGPU.TextureAspect[GROWABLE_HEAP_I32()[(((ptr) + (20)) >>> 2) >>> 0]]
  }),
  makeTexelCopyBufferLayout: ptr => {
-  var bytesPerRow = GROWABLE_HEAP_U32()[(((ptr) + (8)) >> 2)];
-  var rowsPerImage = GROWABLE_HEAP_U32()[(((ptr) + (12)) >> 2)];
+  var bytesPerRow = GROWABLE_HEAP_U32()[(((ptr) + (8)) >>> 2) >>> 0];
+  var rowsPerImage = GROWABLE_HEAP_U32()[(((ptr) + (12)) >>> 2) >>> 0];
   return {
    "offset": readI53FromI64(ptr),
    "bytesPerRow": bytesPerRow === 4294967295 ? undefined : bytesPerRow,
@@ -8032,15 +8180,15 @@ var WebGPU = {
  makeTexelCopyBufferInfo: ptr => {
   var layoutPtr = ptr + 0;
   var bufferCopyView = WebGPU.makeTexelCopyBufferLayout(layoutPtr);
-  bufferCopyView["buffer"] = WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((ptr) + (16)) >> 2)]);
+  bufferCopyView["buffer"] = WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((ptr) + (16)) >>> 2) >>> 0]);
   return bufferCopyView;
  },
  makePassTimestampWrites: ptr => {
   if (ptr === 0) return undefined;
   return {
-   "querySet": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((ptr) + (4)) >> 2)]),
-   "beginningOfPassWriteIndex": GROWABLE_HEAP_U32()[(((ptr) + (8)) >> 2)],
-   "endOfPassWriteIndex": GROWABLE_HEAP_U32()[(((ptr) + (12)) >> 2)]
+   "querySet": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((ptr) + (4)) >>> 2) >>> 0]),
+   "beginningOfPassWriteIndex": GROWABLE_HEAP_U32()[(((ptr) + (8)) >>> 2) >>> 0],
+   "endOfPassWriteIndex": GROWABLE_HEAP_U32()[(((ptr) + (12)) >>> 2) >>> 0]
   };
  },
  makePipelineConstants: (constantCount, constantsPtr) => {
@@ -8049,7 +8197,7 @@ var WebGPU = {
   for (var i = 0; i < constantCount; ++i) {
    var entryPtr = constantsPtr + 24 * i;
    var key = WebGPU.makeStringFromStringView(entryPtr + 4);
-   constants[key] = GROWABLE_HEAP_F64()[(((entryPtr) + (16)) >> 3)];
+   constants[key] = GROWABLE_HEAP_F64()[(((entryPtr) + (16)) >>> 3) >>> 0];
   }
   return constants;
  },
@@ -8060,8 +8208,8 @@ var WebGPU = {
  makeComputeState: ptr => {
   if (!ptr) return undefined;
   var desc = {
-   "module": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((ptr) + (4)) >> 2)]),
-   "constants": WebGPU.makePipelineConstants(GROWABLE_HEAP_U32()[(((ptr) + (16)) >> 2)], GROWABLE_HEAP_U32()[(((ptr) + (20)) >> 2)]),
+   "module": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((ptr) + (4)) >>> 2) >>> 0]),
+   "constants": WebGPU.makePipelineConstants(GROWABLE_HEAP_U32()[(((ptr) + (16)) >>> 2) >>> 0], GROWABLE_HEAP_U32()[(((ptr) + (20)) >>> 2) >>> 0]),
    "entryPoint": WebGPU.makeStringFromOptionalStringView(ptr + 8)
   };
   return desc;
@@ -8069,7 +8217,7 @@ var WebGPU = {
  makeComputePipelineDesc: descriptor => {
   var desc = {
    "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
-   "layout": WebGPU.makePipelineLayout(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >> 2)]),
+   "layout": WebGPU.makePipelineLayout(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >>> 2) >>> 0]),
    "compute": WebGPU.makeComputeState(descriptor + 16)
   };
   return desc;
@@ -8078,19 +8226,19 @@ var WebGPU = {
   function makePrimitiveState(psPtr) {
    if (!psPtr) return undefined;
    return {
-    "topology": WebGPU.PrimitiveTopology[GROWABLE_HEAP_I32()[(((psPtr) + (4)) >> 2)]],
-    "stripIndexFormat": WebGPU.IndexFormat[GROWABLE_HEAP_I32()[(((psPtr) + (8)) >> 2)]],
-    "frontFace": WebGPU.FrontFace[GROWABLE_HEAP_I32()[(((psPtr) + (12)) >> 2)]],
-    "cullMode": WebGPU.CullMode[GROWABLE_HEAP_I32()[(((psPtr) + (16)) >> 2)]],
-    "unclippedDepth": !!(GROWABLE_HEAP_U32()[(((psPtr) + (20)) >> 2)])
+    "topology": WebGPU.PrimitiveTopology[GROWABLE_HEAP_I32()[(((psPtr) + (4)) >>> 2) >>> 0]],
+    "stripIndexFormat": WebGPU.IndexFormat[GROWABLE_HEAP_I32()[(((psPtr) + (8)) >>> 2) >>> 0]],
+    "frontFace": WebGPU.FrontFace[GROWABLE_HEAP_I32()[(((psPtr) + (12)) >>> 2) >>> 0]],
+    "cullMode": WebGPU.CullMode[GROWABLE_HEAP_I32()[(((psPtr) + (16)) >>> 2) >>> 0]],
+    "unclippedDepth": !!(GROWABLE_HEAP_U32()[(((psPtr) + (20)) >>> 2) >>> 0])
    };
   }
   function makeBlendComponent(bdPtr) {
    if (!bdPtr) return undefined;
    return {
-    "operation": WebGPU.BlendOperation[GROWABLE_HEAP_I32()[((bdPtr) >> 2)]],
-    "srcFactor": WebGPU.BlendFactor[GROWABLE_HEAP_I32()[(((bdPtr) + (4)) >> 2)]],
-    "dstFactor": WebGPU.BlendFactor[GROWABLE_HEAP_I32()[(((bdPtr) + (8)) >> 2)]]
+    "operation": WebGPU.BlendOperation[GROWABLE_HEAP_I32()[((bdPtr) >>> 2) >>> 0]],
+    "srcFactor": WebGPU.BlendFactor[GROWABLE_HEAP_I32()[(((bdPtr) + (4)) >>> 2) >>> 0]],
+    "dstFactor": WebGPU.BlendFactor[GROWABLE_HEAP_I32()[(((bdPtr) + (8)) >>> 2) >>> 0]]
    };
   }
   function makeBlendState(bsPtr) {
@@ -8101,11 +8249,11 @@ var WebGPU = {
    };
   }
   function makeColorState(csPtr) {
-   var format = WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((csPtr) + (4)) >> 2)]];
+   var format = WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((csPtr) + (4)) >>> 2) >>> 0]];
    return format ? {
     "format": format,
-    "blend": makeBlendState(GROWABLE_HEAP_U32()[(((csPtr) + (8)) >> 2)]),
-    "writeMask": GROWABLE_HEAP_U32()[(((csPtr) + (16)) >> 2)]
+    "blend": makeBlendState(GROWABLE_HEAP_U32()[(((csPtr) + (8)) >>> 2) >>> 0]),
+    "writeMask": GROWABLE_HEAP_U32()[(((csPtr) + (16)) >>> 2) >>> 0]
    } : undefined;
   }
   function makeColorStates(count, csArrayPtr) {
@@ -8117,32 +8265,32 @@ var WebGPU = {
   }
   function makeStencilStateFace(ssfPtr) {
    return {
-    "compare": WebGPU.CompareFunction[GROWABLE_HEAP_I32()[((ssfPtr) >> 2)]],
-    "failOp": WebGPU.StencilOperation[GROWABLE_HEAP_I32()[(((ssfPtr) + (4)) >> 2)]],
-    "depthFailOp": WebGPU.StencilOperation[GROWABLE_HEAP_I32()[(((ssfPtr) + (8)) >> 2)]],
-    "passOp": WebGPU.StencilOperation[GROWABLE_HEAP_I32()[(((ssfPtr) + (12)) >> 2)]]
+    "compare": WebGPU.CompareFunction[GROWABLE_HEAP_I32()[((ssfPtr) >>> 2) >>> 0]],
+    "failOp": WebGPU.StencilOperation[GROWABLE_HEAP_I32()[(((ssfPtr) + (4)) >>> 2) >>> 0]],
+    "depthFailOp": WebGPU.StencilOperation[GROWABLE_HEAP_I32()[(((ssfPtr) + (8)) >>> 2) >>> 0]],
+    "passOp": WebGPU.StencilOperation[GROWABLE_HEAP_I32()[(((ssfPtr) + (12)) >>> 2) >>> 0]]
    };
   }
   function makeDepthStencilState(dssPtr) {
    if (!dssPtr) return undefined;
    return {
-    "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((dssPtr) + (4)) >> 2)]],
-    "depthWriteEnabled": !!(GROWABLE_HEAP_U32()[(((dssPtr) + (8)) >> 2)]),
-    "depthCompare": WebGPU.CompareFunction[GROWABLE_HEAP_I32()[(((dssPtr) + (12)) >> 2)]],
+    "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((dssPtr) + (4)) >>> 2) >>> 0]],
+    "depthWriteEnabled": !!(GROWABLE_HEAP_U32()[(((dssPtr) + (8)) >>> 2) >>> 0]),
+    "depthCompare": WebGPU.CompareFunction[GROWABLE_HEAP_I32()[(((dssPtr) + (12)) >>> 2) >>> 0]],
     "stencilFront": makeStencilStateFace(dssPtr + 16),
     "stencilBack": makeStencilStateFace(dssPtr + 32),
-    "stencilReadMask": GROWABLE_HEAP_U32()[(((dssPtr) + (48)) >> 2)],
-    "stencilWriteMask": GROWABLE_HEAP_U32()[(((dssPtr) + (52)) >> 2)],
-    "depthBias": GROWABLE_HEAP_I32()[(((dssPtr) + (56)) >> 2)],
-    "depthBiasSlopeScale": GROWABLE_HEAP_F32()[(((dssPtr) + (60)) >> 2)],
-    "depthBiasClamp": GROWABLE_HEAP_F32()[(((dssPtr) + (64)) >> 2)]
+    "stencilReadMask": GROWABLE_HEAP_U32()[(((dssPtr) + (48)) >>> 2) >>> 0],
+    "stencilWriteMask": GROWABLE_HEAP_U32()[(((dssPtr) + (52)) >>> 2) >>> 0],
+    "depthBias": GROWABLE_HEAP_I32()[(((dssPtr) + (56)) >>> 2) >>> 0],
+    "depthBiasSlopeScale": GROWABLE_HEAP_F32()[(((dssPtr) + (60)) >>> 2) >>> 0],
+    "depthBiasClamp": GROWABLE_HEAP_F32()[(((dssPtr) + (64)) >>> 2) >>> 0]
    };
   }
   function makeVertexAttribute(vaPtr) {
    return {
-    "format": WebGPU.VertexFormat[GROWABLE_HEAP_I32()[(((vaPtr) + (4)) >> 2)]],
+    "format": WebGPU.VertexFormat[GROWABLE_HEAP_I32()[(((vaPtr) + (4)) >>> 2) >>> 0]],
     "offset": readI53FromI64((vaPtr) + (8)),
-    "shaderLocation": GROWABLE_HEAP_U32()[(((vaPtr) + (16)) >> 2)]
+    "shaderLocation": GROWABLE_HEAP_U32()[(((vaPtr) + (16)) >>> 2) >>> 0]
    };
   }
   function makeVertexAttributes(count, vaArrayPtr) {
@@ -8154,15 +8302,15 @@ var WebGPU = {
   }
   function makeVertexBuffer(vbPtr) {
    if (!vbPtr) return undefined;
-   var stepMode = WebGPU.VertexStepMode[GROWABLE_HEAP_I32()[(((vbPtr) + (4)) >> 2)]];
-   var attributeCount = GROWABLE_HEAP_U32()[(((vbPtr) + (16)) >> 2)];
+   var stepMode = WebGPU.VertexStepMode[GROWABLE_HEAP_I32()[(((vbPtr) + (4)) >>> 2) >>> 0]];
+   var attributeCount = GROWABLE_HEAP_U32()[(((vbPtr) + (16)) >>> 2) >>> 0];
    if (!stepMode && !attributeCount) {
     return null;
    }
    return {
     "arrayStride": readI53FromI64((vbPtr) + (8)),
     "stepMode": stepMode,
-    "attributes": makeVertexAttributes(attributeCount, GROWABLE_HEAP_U32()[(((vbPtr) + (20)) >> 2)])
+    "attributes": makeVertexAttributes(attributeCount, GROWABLE_HEAP_U32()[(((vbPtr) + (20)) >>> 2) >>> 0])
    };
   }
   function makeVertexBuffers(count, vbArrayPtr) {
@@ -8176,9 +8324,9 @@ var WebGPU = {
   function makeVertexState(viPtr) {
    if (!viPtr) return undefined;
    var desc = {
-    "module": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((viPtr) + (4)) >> 2)]),
-    "constants": WebGPU.makePipelineConstants(GROWABLE_HEAP_U32()[(((viPtr) + (16)) >> 2)], GROWABLE_HEAP_U32()[(((viPtr) + (20)) >> 2)]),
-    "buffers": makeVertexBuffers(GROWABLE_HEAP_U32()[(((viPtr) + (24)) >> 2)], GROWABLE_HEAP_U32()[(((viPtr) + (28)) >> 2)]),
+    "module": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((viPtr) + (4)) >>> 2) >>> 0]),
+    "constants": WebGPU.makePipelineConstants(GROWABLE_HEAP_U32()[(((viPtr) + (16)) >>> 2) >>> 0], GROWABLE_HEAP_U32()[(((viPtr) + (20)) >>> 2) >>> 0]),
+    "buffers": makeVertexBuffers(GROWABLE_HEAP_U32()[(((viPtr) + (24)) >>> 2) >>> 0], GROWABLE_HEAP_U32()[(((viPtr) + (28)) >>> 2) >>> 0]),
     "entryPoint": WebGPU.makeStringFromOptionalStringView(viPtr + 8)
    };
    return desc;
@@ -8186,37 +8334,37 @@ var WebGPU = {
   function makeMultisampleState(msPtr) {
    if (!msPtr) return undefined;
    return {
-    "count": GROWABLE_HEAP_U32()[(((msPtr) + (4)) >> 2)],
-    "mask": GROWABLE_HEAP_U32()[(((msPtr) + (8)) >> 2)],
-    "alphaToCoverageEnabled": !!(GROWABLE_HEAP_U32()[(((msPtr) + (12)) >> 2)])
+    "count": GROWABLE_HEAP_U32()[(((msPtr) + (4)) >>> 2) >>> 0],
+    "mask": GROWABLE_HEAP_U32()[(((msPtr) + (8)) >>> 2) >>> 0],
+    "alphaToCoverageEnabled": !!(GROWABLE_HEAP_U32()[(((msPtr) + (12)) >>> 2) >>> 0])
    };
   }
   function makeFragmentState(fsPtr) {
    if (!fsPtr) return undefined;
    var desc = {
-    "module": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((fsPtr) + (4)) >> 2)]),
-    "constants": WebGPU.makePipelineConstants(GROWABLE_HEAP_U32()[(((fsPtr) + (16)) >> 2)], GROWABLE_HEAP_U32()[(((fsPtr) + (20)) >> 2)]),
-    "targets": makeColorStates(GROWABLE_HEAP_U32()[(((fsPtr) + (24)) >> 2)], GROWABLE_HEAP_U32()[(((fsPtr) + (28)) >> 2)]),
+    "module": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((fsPtr) + (4)) >>> 2) >>> 0]),
+    "constants": WebGPU.makePipelineConstants(GROWABLE_HEAP_U32()[(((fsPtr) + (16)) >>> 2) >>> 0], GROWABLE_HEAP_U32()[(((fsPtr) + (20)) >>> 2) >>> 0]),
+    "targets": makeColorStates(GROWABLE_HEAP_U32()[(((fsPtr) + (24)) >>> 2) >>> 0], GROWABLE_HEAP_U32()[(((fsPtr) + (28)) >>> 2) >>> 0]),
     "entryPoint": WebGPU.makeStringFromOptionalStringView(fsPtr + 8)
    };
    return desc;
   }
   var desc = {
    "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
-   "layout": WebGPU.makePipelineLayout(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >> 2)]),
+   "layout": WebGPU.makePipelineLayout(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >>> 2) >>> 0]),
    "vertex": makeVertexState(descriptor + 16),
    "primitive": makePrimitiveState(descriptor + 48),
-   "depthStencil": makeDepthStencilState(GROWABLE_HEAP_U32()[(((descriptor) + (72)) >> 2)]),
+   "depthStencil": makeDepthStencilState(GROWABLE_HEAP_U32()[(((descriptor) + (72)) >>> 2) >>> 0]),
    "multisample": makeMultisampleState(descriptor + 76),
-   "fragment": makeFragmentState(GROWABLE_HEAP_U32()[(((descriptor) + (92)) >> 2)])
+   "fragment": makeFragmentState(GROWABLE_HEAP_U32()[(((descriptor) + (92)) >>> 2) >>> 0])
   };
   return desc;
  },
  fillLimitStruct: (limits, limitsOutPtr) => {
-  var nextInChainPtr = GROWABLE_HEAP_U32()[((limitsOutPtr) >> 2)];
+  var nextInChainPtr = GROWABLE_HEAP_U32()[((limitsOutPtr) >>> 2) >>> 0];
   function setLimitValueU32(name, basePtr, limitOffset, fallbackValue = 0) {
    var limitValue = limits[name] ?? fallbackValue;
-   GROWABLE_HEAP_U32()[(((basePtr) + (limitOffset)) >> 2)] = limitValue;
+   GROWABLE_HEAP_U32()[(((basePtr) + (limitOffset)) >>> 2) >>> 0] = limitValue;
   }
   function setLimitValueU64(name, basePtr, limitOffset, fallbackValue = 0) {
    var limitValue = limits[name] ?? fallbackValue;
@@ -8255,7 +8403,7 @@ var WebGPU = {
   setLimitValueU32("maxComputeWorkgroupsPerDimension", limitsOutPtr, 144);
   setLimitValueU32("maxImmediateSize", limitsOutPtr, 148);
   if (nextInChainPtr !== 0) {
-   var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >> 2)];
+   var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >>> 2) >>> 0];
    var compatibilityModeLimitsPtr = nextInChainPtr;
    setLimitValueU32("maxStorageBuffersInVertexStage", compatibilityModeLimitsPtr, 8, limits.maxStorageBuffersPerShaderStage);
    setLimitValueU32("maxStorageBuffersInFragmentStage", compatibilityModeLimitsPtr, 16, limits.maxStorageBuffersPerShaderStage);
@@ -8264,8 +8412,8 @@ var WebGPU = {
   }
  },
  fillAdapterInfoStruct: (info, infoStruct) => {
-  GROWABLE_HEAP_U32()[(((infoStruct) + (52)) >> 2)] = info.subgroupMinSize;
-  GROWABLE_HEAP_U32()[(((infoStruct) + (56)) >> 2)] = info.subgroupMaxSize;
+  GROWABLE_HEAP_U32()[(((infoStruct) + (52)) >>> 2) >>> 0] = info.subgroupMinSize;
+  GROWABLE_HEAP_U32()[(((infoStruct) + (56)) >>> 2) >>> 0] = info.subgroupMaxSize;
   var strs = info.vendor + info.architecture + info.device + info.description;
   var strPtr = stringToNewUTF8(strs);
   var vendorLen = lengthBytesUTF8(info.vendor);
@@ -8280,11 +8428,11 @@ var WebGPU = {
   var descriptionLen = lengthBytesUTF8(info.description);
   WebGPU.setStringView(infoStruct + 28, strPtr, descriptionLen);
   strPtr += descriptionLen;
-  GROWABLE_HEAP_I32()[(((infoStruct) + (36)) >> 2)] = 2;
+  GROWABLE_HEAP_I32()[(((infoStruct) + (36)) >>> 2) >>> 0] = 2;
   var adapterType = info.isFallbackAdapter ? 3 : 4;
-  GROWABLE_HEAP_I32()[(((infoStruct) + (40)) >> 2)] = adapterType;
-  GROWABLE_HEAP_U32()[(((infoStruct) + (44)) >> 2)] = 0;
-  GROWABLE_HEAP_U32()[(((infoStruct) + (48)) >> 2)] = 0;
+  GROWABLE_HEAP_I32()[(((infoStruct) + (40)) >>> 2) >>> 0] = adapterType;
+  GROWABLE_HEAP_U32()[(((infoStruct) + (44)) >>> 2) >>> 0] = 0;
+  GROWABLE_HEAP_U32()[(((infoStruct) + (48)) >>> 2) >>> 0] = 0;
  },
  AddressMode: [ , "clamp-to-edge", "repeat", "mirror-repeat" ],
  BlendFactor: [ , "zero", "one", "src", "one-minus-src", "src-alpha", "one-minus-src-alpha", "dst", "one-minus-dst", "dst-alpha", "one-minus-dst-alpha", "src-alpha-saturated", "constant", "one-minus-constant", "src1", "one-minus-src1", "src1-alpha", "one-minus-src1-alpha" ],
@@ -8355,7 +8503,7 @@ var WebGPU = {
   var saved = stackSave();
   try {
    var values = stackAlloc(args.length * 8);
-   GROWABLE_HEAP_F64().set(args, values / 8);
+   GROWABLE_HEAP_F64().set(args, values / 8 >>> 0);
    return _emwgpuProxyToDevice(id, args.length, values);
   } finally {
    stackRestore(saved);
@@ -8365,7 +8513,7 @@ var WebGPU = {
 
 var deviceThread_emwgpuBufferGetConstMappedRange = (bufferPtr, offset, size) => {
  var buffer = WebGPU.getJsObject(bufferPtr);
- if (size == -1) size = undefined;
+ if (size == 4294967295) size = undefined;
  var mapped;
  try {
   mapped = buffer.getMappedRange(offset, size);
@@ -8373,19 +8521,22 @@ var deviceThread_emwgpuBufferGetConstMappedRange = (bufferPtr, offset, size) => 
   return 0;
  }
  var data = _memalign(16, mapped.byteLength);
- GROWABLE_HEAP_U8().set(new Uint8Array(mapped), data);
+ GROWABLE_HEAP_U8().set(new Uint8Array(mapped), data >>> 0);
  WebGPU.Internals.bufferOnUnmaps[bufferPtr].push(() => _free(data));
  return data;
 };
 
 function _emwgpuBufferGetConstMappedRange(a0, a1, a2) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuBufferGetConstMappedRange(a0, a1, a2);
  return WebGPU.proxyCall(11, [ a0, a1, a2 ]);
 }
 
 var deviceThread_emwgpuBufferGetMappedRange = (bufferPtr, offset, size) => {
  var buffer = WebGPU.getJsObject(bufferPtr);
- if (size == -1) size = undefined;
+ if (size == 4294967295) size = undefined;
  var mapped;
  try {
   mapped = buffer.getMappedRange(offset, size);
@@ -8395,13 +8546,16 @@ var deviceThread_emwgpuBufferGetMappedRange = (bufferPtr, offset, size) => {
  var data = _memalign(16, mapped.byteLength);
  GROWABLE_HEAP_U8().fill(0, data, mapped.byteLength);
  WebGPU.Internals.bufferOnUnmaps[bufferPtr].push(() => {
-  new Uint8Array(mapped).set(GROWABLE_HEAP_U8().subarray(data, data + mapped.byteLength));
+  new Uint8Array(mapped).set(GROWABLE_HEAP_U8().subarray(data >>> 0, data + mapped.byteLength >>> 0));
   _free(data);
  });
  return data;
 };
 
 function _emwgpuBufferGetMappedRange(a0, a1, a2) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuBufferGetMappedRange(a0, a1, a2);
  return WebGPU.proxyCall(12, [ a0, a1, a2 ]);
 }
@@ -8409,7 +8563,7 @@ function _emwgpuBufferGetMappedRange(a0, a1, a2) {
 var deviceThread_emwgpuBufferMapAsync = (bufferPtr, futureId, mode, offset, size) => {
  var buffer = WebGPU.getJsObject(bufferPtr);
  WebGPU.Internals.bufferOnUnmaps[bufferPtr] = [];
- if (size == -1) size = undefined;
+ if (size == 4294967295) size = undefined;
  runtimeKeepalivePush();
  WebGPU.Internals.futureInsert(futureId, buffer.mapAsync(mode, offset, size).then(() => {
   runtimeKeepalivePop();
@@ -8429,8 +8583,11 @@ var deviceThread_emwgpuBufferMapAsync = (bufferPtr, futureId, mode, offset, size
 };
 
 function _emwgpuBufferMapAsync(a0, a1, a2, a3, a4) {
+ a0 >>>= 0;
  a1 = bigintToI53Checked(a1);
  a2 = bigintToI53Checked(a2);
+ a3 >>>= 0;
+ a4 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuBufferMapAsync(a0, a1, a2, a3, a4);
  return WebGPU.proxyCall(17, [ a0, a1, a2, a3, a4 ]);
 }
@@ -8449,6 +8606,7 @@ var deviceThread_emwgpuBufferUnmap = bufferPtr => {
 };
 
 function _emwgpuBufferUnmap(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuBufferUnmap(a0);
  return WebGPU.proxyCall(18, [ a0 ]);
 }
@@ -8458,15 +8616,16 @@ var deviceThread_emwgpuDelete = ptr => {
 };
 
 function _emwgpuDelete(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuDelete(a0);
  return WebGPU.proxyCall(1, [ a0 ]);
 }
 
 var deviceThread_emwgpuDeviceCreateBuffer = (devicePtr, descriptor, bufferPtr) => {
- var mappedAtCreation = !!(GROWABLE_HEAP_U32()[(((descriptor) + (32)) >> 2)]);
+ var mappedAtCreation = !!(GROWABLE_HEAP_U32()[(((descriptor) + (32)) >>> 2) >>> 0]);
  var desc = {
   "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
-  "usage": GROWABLE_HEAP_U32()[(((descriptor) + (16)) >> 2)],
+  "usage": GROWABLE_HEAP_U32()[(((descriptor) + (16)) >>> 2) >>> 0],
   "size": readI53FromI64((descriptor) + (24)),
   "mappedAtCreation": mappedAtCreation
  };
@@ -8485,6 +8644,9 @@ var deviceThread_emwgpuDeviceCreateBuffer = (devicePtr, descriptor, bufferPtr) =
 };
 
 function _emwgpuDeviceCreateBuffer(a0, a1, a2) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuDeviceCreateBuffer(a0, a1, a2);
  return WebGPU.proxyCall(44, [ a0, a1, a2 ]);
 }
@@ -8512,14 +8674,17 @@ var deviceThread_emwgpuDeviceCreateRenderPipelineAsync = (devicePtr, futureId, d
 };
 
 function _emwgpuDeviceCreateRenderPipelineAsync(a0, a1, a2, a3) {
+ a0 >>>= 0;
  a1 = bigintToI53Checked(a1);
+ a2 >>>= 0;
+ a3 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuDeviceCreateRenderPipelineAsync(a0, a1, a2, a3);
  return WebGPU.proxyCall(52, [ a0, a1, a2, a3 ]);
 }
 
 var deviceThread_emwgpuDeviceCreateShaderModule = (devicePtr, descriptor, shaderModulePtr) => {
- var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >> 2)];
- var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >> 2)];
+ var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >>> 2) >>> 0];
+ var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >>> 2) >>> 0];
  var desc = {
   "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
   "code": ""
@@ -8536,6 +8701,9 @@ var deviceThread_emwgpuDeviceCreateShaderModule = (devicePtr, descriptor, shader
 };
 
 function _emwgpuDeviceCreateShaderModule(a0, a1, a2) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuDeviceCreateShaderModule(a0, a1, a2);
  return WebGPU.proxyCall(54, [ a0, a1, a2 ]);
 }
@@ -8563,6 +8731,7 @@ var deviceThread_emwgpuQueueOnSubmittedWorkDone = (queuePtr, futureId) => {
 };
 
 function _emwgpuQueueOnSubmittedWorkDone(a0, a1) {
+ a0 >>>= 0;
  a1 = bigintToI53Checked(a1);
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuQueueOnSubmittedWorkDone(a0, a1);
  return WebGPU.proxyCall(70, [ a0, a1 ]);
@@ -8574,6 +8743,9 @@ var deviceThread_emwgpuSetLabel = (ptr, data, length) => {
 };
 
 function _emwgpuSetLabel(a0, a1, a2) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_emwgpuSetLabel(a0, a1, a2);
  return WebGPU.proxyCall(2, [ a0, a1, a2 ]);
 }
@@ -8608,17 +8780,19 @@ var getEnvStrings = () => {
 
 var stringToAscii = (str, buffer) => {
  for (var i = 0; i < str.length; ++i) {
-  GROWABLE_HEAP_I8()[buffer++] = str.charCodeAt(i);
+  GROWABLE_HEAP_I8()[buffer++ >>> 0] = str.charCodeAt(i);
  }
- GROWABLE_HEAP_I8()[buffer] = 0;
+ GROWABLE_HEAP_I8()[buffer >>> 0] = 0;
 };
 
 var _environ_get = function(__environ, environ_buf) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(41, 0, 1, __environ, environ_buf);
+ __environ >>>= 0;
+ environ_buf >>>= 0;
  var bufSize = 0;
  getEnvStrings().forEach((string, i) => {
   var ptr = environ_buf + bufSize;
-  GROWABLE_HEAP_U32()[(((__environ) + (i * 4)) >> 2)] = ptr;
+  GROWABLE_HEAP_U32()[(((__environ) + (i * 4)) >>> 2) >>> 0] = ptr;
   stringToAscii(string, ptr);
   bufSize += string.length + 1;
  });
@@ -8627,11 +8801,13 @@ var _environ_get = function(__environ, environ_buf) {
 
 var _environ_sizes_get = function(penviron_count, penviron_buf_size) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(42, 0, 1, penviron_count, penviron_buf_size);
+ penviron_count >>>= 0;
+ penviron_buf_size >>>= 0;
  var strings = getEnvStrings();
- GROWABLE_HEAP_U32()[((penviron_count) >> 2)] = strings.length;
+ GROWABLE_HEAP_U32()[((penviron_count) >>> 2) >>> 0] = strings.length;
  var bufSize = 0;
  strings.forEach(string => bufSize += string.length + 1);
- GROWABLE_HEAP_U32()[((penviron_buf_size) >> 2)] = bufSize;
+ GROWABLE_HEAP_U32()[((penviron_buf_size) >>> 2) >>> 0] = bufSize;
  return 0;
 };
 
@@ -8649,6 +8825,7 @@ function _fd_close(fd) {
 
 function _fd_fdstat_get(fd, pbuf) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(44, 0, 1, fd, pbuf);
+ pbuf >>>= 0;
  try {
   var rightsBase = 0;
   var rightsInheriting = 0;
@@ -8657,10 +8834,10 @@ function _fd_fdstat_get(fd, pbuf) {
    var stream = SYSCALLS.getStreamFromFD(fd);
    var type = stream.tty ? 2 : FS.isDir(stream.mode) ? 3 : FS.isLink(stream.mode) ? 7 : 4;
   }
-  GROWABLE_HEAP_I8()[pbuf] = type;
-  GROWABLE_HEAP_I16()[(((pbuf) + (2)) >> 1)] = flags;
-  HEAP64[(((pbuf) + (8)) >> 3)] = BigInt(rightsBase);
-  HEAP64[(((pbuf) + (16)) >> 3)] = BigInt(rightsInheriting);
+  GROWABLE_HEAP_I8()[pbuf >>> 0] = type;
+  GROWABLE_HEAP_I16()[(((pbuf) + (2)) >>> 1) >>> 0] = flags;
+  HEAP64[(((pbuf) + (8)) >>> 3)] = BigInt(rightsBase);
+  HEAP64[(((pbuf) + (16)) >>> 3)] = BigInt(rightsInheriting);
   return 0;
  } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
@@ -8671,8 +8848,8 @@ function _fd_fdstat_get(fd, pbuf) {
 /** @param {number=} offset */ var doReadv = (stream, iov, iovcnt, offset) => {
  var ret = 0;
  for (var i = 0; i < iovcnt; i++) {
-  var ptr = GROWABLE_HEAP_U32()[((iov) >> 2)];
-  var len = GROWABLE_HEAP_U32()[(((iov) + (4)) >> 2)];
+  var ptr = GROWABLE_HEAP_U32()[((iov) >>> 2) >>> 0];
+  var len = GROWABLE_HEAP_U32()[(((iov) + (4)) >>> 2) >>> 0];
   iov += 8;
   var curr = FS.read(stream, GROWABLE_HEAP_I8(), ptr, len, offset);
   if (curr < 0) return -1;
@@ -8687,12 +8864,15 @@ function _fd_fdstat_get(fd, pbuf) {
 
 function _fd_pread(fd, iov, iovcnt, offset, pnum) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(45, 0, 1, fd, iov, iovcnt, offset, pnum);
+ iov >>>= 0;
+ iovcnt >>>= 0;
  offset = bigintToI53Checked(offset);
+ pnum >>>= 0;
  try {
   if (isNaN(offset)) return 61;
   var stream = SYSCALLS.getStreamFromFD(fd);
   var num = doReadv(stream, iov, iovcnt, offset);
-  GROWABLE_HEAP_U32()[((pnum) >> 2)] = num;
+  GROWABLE_HEAP_U32()[((pnum) >>> 2) >>> 0] = num;
   return 0;
  } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
@@ -8703,8 +8883,8 @@ function _fd_pread(fd, iov, iovcnt, offset, pnum) {
 /** @param {number=} offset */ var doWritev = (stream, iov, iovcnt, offset) => {
  var ret = 0;
  for (var i = 0; i < iovcnt; i++) {
-  var ptr = GROWABLE_HEAP_U32()[((iov) >> 2)];
-  var len = GROWABLE_HEAP_U32()[(((iov) + (4)) >> 2)];
+  var ptr = GROWABLE_HEAP_U32()[((iov) >>> 2) >>> 0];
+  var len = GROWABLE_HEAP_U32()[(((iov) + (4)) >>> 2) >>> 0];
   iov += 8;
   var curr = FS.write(stream, GROWABLE_HEAP_I8(), ptr, len, offset);
   if (curr < 0) return -1;
@@ -8718,12 +8898,15 @@ function _fd_pread(fd, iov, iovcnt, offset, pnum) {
 
 function _fd_pwrite(fd, iov, iovcnt, offset, pnum) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(46, 0, 1, fd, iov, iovcnt, offset, pnum);
+ iov >>>= 0;
+ iovcnt >>>= 0;
  offset = bigintToI53Checked(offset);
+ pnum >>>= 0;
  try {
   if (isNaN(offset)) return 61;
   var stream = SYSCALLS.getStreamFromFD(fd);
   var num = doWritev(stream, iov, iovcnt, offset);
-  GROWABLE_HEAP_U32()[((pnum) >> 2)] = num;
+  GROWABLE_HEAP_U32()[((pnum) >>> 2) >>> 0] = num;
   return 0;
  } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
@@ -8733,10 +8916,13 @@ function _fd_pwrite(fd, iov, iovcnt, offset, pnum) {
 
 function _fd_read(fd, iov, iovcnt, pnum) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(47, 0, 1, fd, iov, iovcnt, pnum);
+ iov >>>= 0;
+ iovcnt >>>= 0;
+ pnum >>>= 0;
  try {
   var stream = SYSCALLS.getStreamFromFD(fd);
   var num = doReadv(stream, iov, iovcnt);
-  GROWABLE_HEAP_U32()[((pnum) >> 2)] = num;
+  GROWABLE_HEAP_U32()[((pnum) >>> 2) >>> 0] = num;
   return 0;
  } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
@@ -8747,11 +8933,12 @@ function _fd_read(fd, iov, iovcnt, pnum) {
 function _fd_seek(fd, offset, whence, newOffset) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(48, 0, 1, fd, offset, whence, newOffset);
  offset = bigintToI53Checked(offset);
+ newOffset >>>= 0;
  try {
   if (isNaN(offset)) return 61;
   var stream = SYSCALLS.getStreamFromFD(fd);
   FS.llseek(stream, offset, whence);
-  HEAP64[((newOffset) >> 3)] = BigInt(stream.position);
+  HEAP64[((newOffset) >>> 3)] = BigInt(stream.position);
   if (stream.getdents && offset === 0 && whence === 0) stream.getdents = null;
   return 0;
  } catch (e) {
@@ -8768,7 +8955,7 @@ function _fd_sync(fd) {
    return stream.stream_ops.fsync(stream);
   }
   return 0;
- }  catch (e) {
+ } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
   return e.errno;
  }
@@ -8776,10 +8963,13 @@ function _fd_sync(fd) {
 
 function _fd_write(fd, iov, iovcnt, pnum) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(50, 0, 1, fd, iov, iovcnt, pnum);
+ iov >>>= 0;
+ iovcnt >>>= 0;
+ pnum >>>= 0;
  try {
   var stream = SYSCALLS.getStreamFromFD(fd);
   var num = doWritev(stream, iov, iovcnt);
-  GROWABLE_HEAP_U32()[((pnum) >> 2)] = num;
+  GROWABLE_HEAP_U32()[((pnum) >>> 2) >>> 0] = num;
   return 0;
  } catch (e) {
   if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
@@ -8787,10 +8977,12 @@ function _fd_write(fd, iov, iovcnt, pnum) {
  }
 }
 
-var _getentropy = (buffer, size) => {
- randomFill(GROWABLE_HEAP_U8().subarray(buffer, buffer + size));
+function _getentropy(buffer, size) {
+ buffer >>>= 0;
+ size >>>= 0;
+ randomFill(GROWABLE_HEAP_U8().subarray(buffer >>> 0, buffer + size >>> 0));
  return 0;
-};
+}
 
 var GodotRuntime = {
  get_func: function(ptr) {
@@ -8850,13 +9042,13 @@ var GodotRuntime = {
   const size = p_strings.length;
   const c_ptr = GodotRuntime.malloc(size * 4);
   for (let i = 0; i < size; i++) {
-   GROWABLE_HEAP_I32()[(c_ptr >> 2) + i] = GodotRuntime.allocString(p_strings[i]);
+   GROWABLE_HEAP_I32()[(c_ptr >> 2) + i >>> 0] = GodotRuntime.allocString(p_strings[i]);
   }
   return c_ptr;
  },
  freeStringArray: function(p_ptr, p_len) {
   for (let i = 0; i < p_len; i++) {
-   GodotRuntime.free(GROWABLE_HEAP_I32()[(p_ptr >> 2) + i]);
+   GodotRuntime.free(GROWABLE_HEAP_I32()[(p_ptr >> 2) + i >>> 0]);
   }
   GodotRuntime.free(p_ptr);
  },
@@ -9027,7 +9219,7 @@ var GodotOS = {
    return Promise.all(promises);
   }).then(function() {
    return GodotFS.sync();
-  }).then( function(err) {
+  }).then(function(err) {
    setTimeout(function() {
     callback();
    }, 0);
@@ -10254,7 +10446,7 @@ var GodotDebugger = {
    }
    const len = buffer.length * buffer.BYTES_PER_ELEMENT;
    const out = GodotRuntime.malloc(len);
-   GROWABLE_HEAP_U8().set(buffer, out);
+   GROWABLE_HEAP_U8().set(buffer, out >>> 0);
    cb(ref, out, len);
    GodotRuntime.free(out);
   };
@@ -10289,6 +10481,8 @@ function _godot_js_debugger_active(p_id) {
 
 function _godot_js_debugger_bind(p_id, p_cb, p_ref) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(85, 0, 1, p_id, p_cb, p_ref);
+ p_cb >>>= 0;
+ p_ref >>>= 0;
  let id = p_id;
  if (id == -1) {
   if (!GodotConfig.debug_port) {
@@ -10310,6 +10504,7 @@ function _godot_js_debugger_bind(p_id, p_cb, p_ref) {
 
 function _godot_js_debugger_post(p_id, p_ptr, p_size) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(86, 0, 1, p_id, p_ptr, p_size);
+ p_ptr >>>= 0;
  if (!p_size) {
   return;
  }
@@ -11066,7 +11261,7 @@ function _godot_js_display_clipboard_get(callback) {
    func(ptr);
    GodotRuntime.free(ptr);
   }).catch(function(e) {});
- }  catch (e) {}
+ } catch (e) {}
 }
 
 function _godot_js_display_clipboard_set(p_text) {
@@ -11404,10 +11599,10 @@ var convertJsFunctionToWasm = (func, sig) => {
  }
  var typeSectionBody = [ 1 ];
  generateFuncType(sig, typeSectionBody);
- var bytes = [ 0, 97, 115, 109,  1, 0, 0, 0,  1 ];
+ var bytes = [ 0, 97, 115, 109, 1, 0, 0, 0, 1 ];
  uleb128Encode(typeSectionBody.length, bytes);
  bytes.push(...typeSectionBody);
- bytes.push(2, 7,  1, 1, 101, 1, 102, 0, 0, 7, 5,  1, 1, 102, 0, 0);
+ bytes.push(2, 7, 1, 1, 101, 1, 102, 0, 0, 7, 5, 1, 1, 102, 0, 0);
  var module = new WebAssembly.Module(new Uint8Array(bytes));
  var instance = new WebAssembly.Instance(module, {
   "e": {
@@ -11868,6 +12063,7 @@ function _godot_js_dylink_error() {
 }
 
 function _godot_js_dylink_symbol(p_handle, p_symbol) {
+ p_symbol >>>= 0;
  try {
   return GodotDylink.symbol(p_handle, UTF8ToString(p_symbol));
  } catch (e) {
@@ -11877,10 +12073,13 @@ function _godot_js_dylink_symbol(p_handle, p_symbol) {
 }
 
 function _godot_js_dylink_thread_load(p_index, p_name, p_bytes, p_size, p_layout) {
+ p_name >>>= 0;
+ p_bytes >>>= 0;
+ p_layout >>>= 0;
  const name = UTF8ToString(p_name);
  try {
   const layout = p_layout ? JSON.parse(UTF8ToString(p_layout)) : null;
-  const handle = GodotDylink.load(name, GROWABLE_HEAP_U8().subarray(p_bytes, p_bytes + p_size), {
+  const handle = GodotDylink.load(name, GROWABLE_HEAP_U8().subarray(p_bytes >>> 0, p_bytes + p_size >>> 0), {
    index: p_index,
    layout: layout
   });
@@ -11913,7 +12112,7 @@ function _godot_js_eval(p_js, p_use_global_ctx, p_union_ptr, p_byte_arr, p_byte_
   } else {
    eval_ret = eval(js_code);
   }
- }  catch (e) {
+ } catch (e) {
   GodotRuntime.error(e);
  }
  switch (typeof eval_ret) {
@@ -11941,7 +12140,7 @@ function _godot_js_eval(p_js, p_use_global_ctx, p_union_ptr, p_byte_arr, p_byte_
   if (eval_ret instanceof Uint8Array) {
    const func = GodotRuntime.get_func(p_callback);
    const bytes_ptr = func(p_byte_arr, p_byte_arr_write, eval_ret.length);
-   GROWABLE_HEAP_U8().set(eval_ret, bytes_ptr);
+   GROWABLE_HEAP_U8().set(eval_ret, bytes_ptr >>> 0);
    return 29;
   }
   break;
@@ -12342,6 +12541,8 @@ function _godot_js_os_download_buffer(p_ptr, p_size, p_name, p_mime) {
 
 function _godot_js_os_execute(p_path, p_args) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(145, 0, 1, p_path, p_args);
+ p_path >>>= 0;
+ p_args >>>= 0;
  const path = GodotRuntime.parseString(p_path);
  const json_args = GodotRuntime.parseString(p_args);
  const args = JSON.parse(json_args);
@@ -12530,7 +12731,7 @@ var GodotRTCDataChannel = {
    }
    const len = buffer.length * buffer.BYTES_PER_ELEMENT;
    const out = GodotRuntime.malloc(len);
-   GROWABLE_HEAP_U8().set(buffer, out);
+   GROWABLE_HEAP_U8().set(buffer, out >>> 0);
    p_on_message(out, len, is_string);
    GodotRuntime.free(out);
   };
@@ -13041,7 +13242,7 @@ function _godot_js_webmidi_open_midi_inputs(pSetInputNamesCb, pOnMidiMessageCb, 
     if (size > dataBufferLen) {
      throw new Error(`data too big ${size} > ${dataBufferLen}`);
     }
-    GROWABLE_HEAP_U8().set(data, pDataBuffer);
+    GROWABLE_HEAP_U8().set(data, pDataBuffer >>> 0);
     onMidiMessageCb(i, status, pDataBuffer, data.length);
    }, {
     signal: abortController.signal
@@ -13082,7 +13283,7 @@ var GodotWebSocket = {
   }
   const len = buffer.length * buffer.BYTES_PER_ELEMENT;
   const out = GodotRuntime.malloc(len);
-  GROWABLE_HEAP_U8().set(buffer, out);
+  GROWABLE_HEAP_U8().set(buffer, out >>> 0);
   callback(out, len, is_string);
   GodotRuntime.free(out);
  },
@@ -13270,17 +13471,17 @@ var GodotJSWrapper = {
   if (type === "boolean") {
    GodotRuntime.setHeapValue(p_exchange, p_val, "i64");
    return 1;
-  } else  if (type === "number") {
+  } else if (type === "number") {
    if (Number.isInteger(p_val)) {
     GodotRuntime.setHeapValue(p_exchange, p_val, "i64");
     return 2;
    }
    GodotRuntime.setHeapValue(p_exchange, p_val, "double");
    return 3;
-  } else  if (type === "bigint") {
+  } else if (type === "bigint") {
    GodotRuntime.setHeapValue(p_exchange, p_val, "i64");
    return 2;
-  } else  if (type === "string") {
+  } else if (type === "string") {
    const c_str = GodotRuntime.allocString(p_val);
    GodotRuntime.setHeapValue(p_exchange, c_str, "*");
    return 4;
@@ -13467,7 +13668,7 @@ function _godot_js_wrapper_object_transfer_buffer(p_id, p_byte_arr, p_byte_arr_w
  }
  const resizePackedByteArrayAndOpenWrite = GodotRuntime.get_func(p_callback);
  const bytesPtr = resizePackedByteArrayAndOpenWrite(p_byte_arr, p_byte_arr_write, obj.length);
- GROWABLE_HEAP_U8().set(obj, bytesPtr);
+ GROWABLE_HEAP_U8().set(obj, bytesPtr >>> 0);
 }
 
 function _godot_js_wrapper_object_unref(p_id) {
@@ -13512,6 +13713,9 @@ function _godot_webgl2_glFramebufferTextureMultiviewOVR(target, attachment, text
 
 function _godot_webgl2_glGetBufferSubData(target, offset, size, data) {
  if (ENVIRONMENT_IS_PTHREAD) return proxyToMainThread(209, 0, 1, target, offset, size, data);
+ offset >>>= 0;
+ size >>>= 0;
+ data >>>= 0;
  const gl_context_handle = _emscripten_webgl_get_current_context();
  const gl = gl_context_handle ? GL.getContext(gl_context_handle) : GL.currentContext;
  if (gl) {
@@ -13730,22 +13934,26 @@ var addDays = (date, days) => {
 };
 
 var writeArrayToMemory = (array, buffer) => {
- GROWABLE_HEAP_I8().set(array, buffer);
+ GROWABLE_HEAP_I8().set(array, buffer >>> 0);
 };
 
-var _strftime = (s, maxsize, format, tm) => {
- var tm_zone = GROWABLE_HEAP_U32()[(((tm) + (40)) >> 2)];
+function _strftime(s, maxsize, format, tm) {
+ s >>>= 0;
+ maxsize >>>= 0;
+ format >>>= 0;
+ tm >>>= 0;
+ var tm_zone = GROWABLE_HEAP_U32()[(((tm) + (40)) >>> 2) >>> 0];
  var date = {
-  tm_sec: GROWABLE_HEAP_I32()[((tm) >> 2)],
-  tm_min: GROWABLE_HEAP_I32()[(((tm) + (4)) >> 2)],
-  tm_hour: GROWABLE_HEAP_I32()[(((tm) + (8)) >> 2)],
-  tm_mday: GROWABLE_HEAP_I32()[(((tm) + (12)) >> 2)],
-  tm_mon: GROWABLE_HEAP_I32()[(((tm) + (16)) >> 2)],
-  tm_year: GROWABLE_HEAP_I32()[(((tm) + (20)) >> 2)],
-  tm_wday: GROWABLE_HEAP_I32()[(((tm) + (24)) >> 2)],
-  tm_yday: GROWABLE_HEAP_I32()[(((tm) + (28)) >> 2)],
-  tm_isdst: GROWABLE_HEAP_I32()[(((tm) + (32)) >> 2)],
-  tm_gmtoff: GROWABLE_HEAP_I32()[(((tm) + (36)) >> 2)],
+  tm_sec: GROWABLE_HEAP_I32()[((tm) >>> 2) >>> 0],
+  tm_min: GROWABLE_HEAP_I32()[(((tm) + (4)) >>> 2) >>> 0],
+  tm_hour: GROWABLE_HEAP_I32()[(((tm) + (8)) >>> 2) >>> 0],
+  tm_mday: GROWABLE_HEAP_I32()[(((tm) + (12)) >>> 2) >>> 0],
+  tm_mon: GROWABLE_HEAP_I32()[(((tm) + (16)) >>> 2) >>> 0],
+  tm_year: GROWABLE_HEAP_I32()[(((tm) + (20)) >>> 2) >>> 0],
+  tm_wday: GROWABLE_HEAP_I32()[(((tm) + (24)) >>> 2) >>> 0],
+  tm_yday: GROWABLE_HEAP_I32()[(((tm) + (28)) >>> 2) >>> 0],
+  tm_isdst: GROWABLE_HEAP_I32()[(((tm) + (32)) >>> 2) >>> 0],
+  tm_gmtoff: GROWABLE_HEAP_I32()[(((tm) + (36)) >>> 2) >>> 0],
   tm_zone: tm_zone ? UTF8ToString(tm_zone) : ""
  };
  var pattern = UTF8ToString(format);
@@ -13927,16 +14135,23 @@ var _strftime = (s, maxsize, format, tm) => {
  }
  writeArrayToMemory(bytes, s);
  return bytes.length - 1;
-};
+}
 
-var _strftime_l = (s, maxsize, format, tm, loc) => _strftime(s, maxsize, format, tm);
+function _strftime_l(s, maxsize, format, tm, loc) {
+ s >>>= 0;
+ maxsize >>>= 0;
+ format >>>= 0;
+ tm >>>= 0;
+ loc >>>= 0;
+ return _strftime(s, maxsize, format, tm);
+}
 
 var deviceThread_wgpuCommandEncoderBeginComputePass = (encoderPtr, descriptor) => {
  var desc;
  if (descriptor) {
   desc = {
    "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
-   "timestampWrites": WebGPU.makePassTimestampWrites(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >> 2)])
+   "timestampWrites": WebGPU.makePassTimestampWrites(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >>> 2) >>> 0])
   };
  }
  var commandEncoder = WebGPU.getJsObject(encoderPtr);
@@ -13946,25 +14161,27 @@ var deviceThread_wgpuCommandEncoderBeginComputePass = (encoderPtr, descriptor) =
 };
 
 function _wgpuCommandEncoderBeginComputePass(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuCommandEncoderBeginComputePass(a0, a1);
  return WebGPU.proxyCall(19, [ a0, a1 ]);
 }
 
 var deviceThread_wgpuCommandEncoderBeginRenderPass = (encoderPtr, descriptor) => {
  function makeColorAttachment(caPtr) {
-  var viewPtr = GROWABLE_HEAP_U32()[(((caPtr) + (4)) >> 2)];
+  var viewPtr = GROWABLE_HEAP_U32()[(((caPtr) + (4)) >>> 2) >>> 0];
   if (viewPtr === 0) {
    return undefined;
   }
-  var depthSlice = GROWABLE_HEAP_U32()[(((caPtr) + (8)) >> 2)];
+  var depthSlice = GROWABLE_HEAP_U32()[(((caPtr) + (8)) >>> 2) >>> 0];
   if (depthSlice == 4294967295) depthSlice = undefined;
   return {
    "view": WebGPU.getJsObject(viewPtr),
    "depthSlice": depthSlice,
-   "resolveTarget": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((caPtr) + (12)) >> 2)]),
+   "resolveTarget": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((caPtr) + (12)) >>> 2) >>> 0]),
    "clearValue": WebGPU.makeColor(caPtr + 24),
-   "loadOp": WebGPU.LoadOp[GROWABLE_HEAP_I32()[(((caPtr) + (16)) >> 2)]],
-   "storeOp": WebGPU.StoreOp[GROWABLE_HEAP_I32()[(((caPtr) + (20)) >> 2)]]
+   "loadOp": WebGPU.LoadOp[GROWABLE_HEAP_I32()[(((caPtr) + (16)) >>> 2) >>> 0]],
+   "storeOp": WebGPU.StoreOp[GROWABLE_HEAP_I32()[(((caPtr) + (20)) >>> 2) >>> 0]]
   };
  }
  function makeColorAttachments(count, caPtr) {
@@ -13977,31 +14194,31 @@ var deviceThread_wgpuCommandEncoderBeginRenderPass = (encoderPtr, descriptor) =>
  function makeDepthStencilAttachment(dsaPtr) {
   if (dsaPtr === 0) return undefined;
   return {
-   "view": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((dsaPtr) + (4)) >> 2)]),
-   "depthClearValue": GROWABLE_HEAP_F32()[(((dsaPtr) + (16)) >> 2)],
-   "depthLoadOp": WebGPU.LoadOp[GROWABLE_HEAP_I32()[(((dsaPtr) + (8)) >> 2)]],
-   "depthStoreOp": WebGPU.StoreOp[GROWABLE_HEAP_I32()[(((dsaPtr) + (12)) >> 2)]],
-   "depthReadOnly": !!(GROWABLE_HEAP_U32()[(((dsaPtr) + (20)) >> 2)]),
-   "stencilClearValue": GROWABLE_HEAP_U32()[(((dsaPtr) + (32)) >> 2)],
-   "stencilLoadOp": WebGPU.LoadOp[GROWABLE_HEAP_I32()[(((dsaPtr) + (24)) >> 2)]],
-   "stencilStoreOp": WebGPU.StoreOp[GROWABLE_HEAP_I32()[(((dsaPtr) + (28)) >> 2)]],
-   "stencilReadOnly": !!(GROWABLE_HEAP_U32()[(((dsaPtr) + (36)) >> 2)])
+   "view": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((dsaPtr) + (4)) >>> 2) >>> 0]),
+   "depthClearValue": GROWABLE_HEAP_F32()[(((dsaPtr) + (16)) >>> 2) >>> 0],
+   "depthLoadOp": WebGPU.LoadOp[GROWABLE_HEAP_I32()[(((dsaPtr) + (8)) >>> 2) >>> 0]],
+   "depthStoreOp": WebGPU.StoreOp[GROWABLE_HEAP_I32()[(((dsaPtr) + (12)) >>> 2) >>> 0]],
+   "depthReadOnly": !!(GROWABLE_HEAP_U32()[(((dsaPtr) + (20)) >>> 2) >>> 0]),
+   "stencilClearValue": GROWABLE_HEAP_U32()[(((dsaPtr) + (32)) >>> 2) >>> 0],
+   "stencilLoadOp": WebGPU.LoadOp[GROWABLE_HEAP_I32()[(((dsaPtr) + (24)) >>> 2) >>> 0]],
+   "stencilStoreOp": WebGPU.StoreOp[GROWABLE_HEAP_I32()[(((dsaPtr) + (28)) >>> 2) >>> 0]],
+   "stencilReadOnly": !!(GROWABLE_HEAP_U32()[(((dsaPtr) + (36)) >>> 2) >>> 0])
   };
  }
  function makeRenderPassDescriptor(descriptor) {
-  var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >> 2)];
+  var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >>> 2) >>> 0];
   var maxDrawCount = undefined;
   if (nextInChainPtr !== 0) {
-   var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >> 2)];
+   var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >>> 2) >>> 0];
    var renderPassMaxDrawCount = nextInChainPtr;
    maxDrawCount = readI53FromI64((renderPassMaxDrawCount) + (8));
   }
   var desc = {
    "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
-   "colorAttachments": makeColorAttachments(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >> 2)], GROWABLE_HEAP_U32()[(((descriptor) + (16)) >> 2)]),
-   "depthStencilAttachment": makeDepthStencilAttachment(GROWABLE_HEAP_U32()[(((descriptor) + (20)) >> 2)]),
-   "occlusionQuerySet": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((descriptor) + (24)) >> 2)]),
-   "timestampWrites": WebGPU.makePassTimestampWrites(GROWABLE_HEAP_U32()[(((descriptor) + (28)) >> 2)]),
+   "colorAttachments": makeColorAttachments(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >>> 2) >>> 0], GROWABLE_HEAP_U32()[(((descriptor) + (16)) >>> 2) >>> 0]),
+   "depthStencilAttachment": makeDepthStencilAttachment(GROWABLE_HEAP_U32()[(((descriptor) + (20)) >>> 2) >>> 0]),
+   "occlusionQuerySet": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((descriptor) + (24)) >>> 2) >>> 0]),
+   "timestampWrites": WebGPU.makePassTimestampWrites(GROWABLE_HEAP_U32()[(((descriptor) + (28)) >>> 2) >>> 0]),
    "maxDrawCount": maxDrawCount
   };
   return desc;
@@ -14014,6 +14231,8 @@ var deviceThread_wgpuCommandEncoderBeginRenderPass = (encoderPtr, descriptor) =>
 };
 
 function _wgpuCommandEncoderBeginRenderPass(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuCommandEncoderBeginRenderPass(a0, a1);
  return WebGPU.proxyCall(20, [ a0, a1 ]);
 }
@@ -14026,6 +14245,8 @@ var deviceThread_wgpuCommandEncoderClearBuffer = (encoderPtr, bufferPtr, offset,
 };
 
 function _wgpuCommandEncoderClearBuffer(a0, a1, a2, a3) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  a2 = bigintToI53Checked(a2);
  a3 = bigintToI53Checked(a3);
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuCommandEncoderClearBuffer(a0, a1, a2, a3);
@@ -14040,7 +14261,10 @@ var deviceThread_wgpuCommandEncoderCopyBufferToBuffer = (encoderPtr, srcPtr, src
 };
 
 function _wgpuCommandEncoderCopyBufferToBuffer(a0, a1, a2, a3, a4, a5) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  a2 = bigintToI53Checked(a2);
+ a3 >>>= 0;
  a4 = bigintToI53Checked(a4);
  a5 = bigintToI53Checked(a5);
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuCommandEncoderCopyBufferToBuffer(a0, a1, a2, a3, a4, a5);
@@ -14054,6 +14278,10 @@ var deviceThread_wgpuCommandEncoderCopyBufferToTexture = (encoderPtr, srcPtr, ds
 };
 
 function _wgpuCommandEncoderCopyBufferToTexture(a0, a1, a2, a3) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
+ a3 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuCommandEncoderCopyBufferToTexture(a0, a1, a2, a3);
  return WebGPU.proxyCall(23, [ a0, a1, a2, a3 ]);
 }
@@ -14065,6 +14293,10 @@ var deviceThread_wgpuCommandEncoderCopyTextureToBuffer = (encoderPtr, srcPtr, ds
 };
 
 function _wgpuCommandEncoderCopyTextureToBuffer(a0, a1, a2, a3) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
+ a3 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuCommandEncoderCopyTextureToBuffer(a0, a1, a2, a3);
  return WebGPU.proxyCall(24, [ a0, a1, a2, a3 ]);
 }
@@ -14076,6 +14308,10 @@ var deviceThread_wgpuCommandEncoderCopyTextureToTexture = (encoderPtr, srcPtr, d
 };
 
 function _wgpuCommandEncoderCopyTextureToTexture(a0, a1, a2, a3) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
+ a3 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuCommandEncoderCopyTextureToTexture(a0, a1, a2, a3);
  return WebGPU.proxyCall(25, [ a0, a1, a2, a3 ]);
 }
@@ -14088,6 +14324,8 @@ var deviceThread_wgpuCommandEncoderFinish = (encoderPtr, descriptor) => {
 };
 
 function _wgpuCommandEncoderFinish(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuCommandEncoderFinish(a0, a1);
  return WebGPU.proxyCall(26, [ a0, a1 ]);
 }
@@ -14108,6 +14346,7 @@ var deviceThread_wgpuCommandEncoderPopDebugGroup = encoderPtr => {
 };
 
 function _wgpuCommandEncoderPopDebugGroup(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuCommandEncoderPopDebugGroup(a0);
  return WebGPU.proxyCall(28, [ a0 ]);
 }
@@ -14128,6 +14367,7 @@ var deviceThread_wgpuComputePassEncoderDispatchWorkgroups = (passPtr, x, y, z) =
 };
 
 function _wgpuComputePassEncoderDispatchWorkgroups(a0, a1, a2, a3) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuComputePassEncoderDispatchWorkgroups(a0, a1, a2, a3);
  return WebGPU.proxyCall(32, [ a0, a1, a2, a3 ]);
 }
@@ -14139,6 +14379,8 @@ var deviceThread_wgpuComputePassEncoderDispatchWorkgroupsIndirect = (passPtr, in
 };
 
 function _wgpuComputePassEncoderDispatchWorkgroupsIndirect(a0, a1, a2) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  a2 = bigintToI53Checked(a2);
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuComputePassEncoderDispatchWorkgroupsIndirect(a0, a1, a2);
  return WebGPU.proxyCall(33, [ a0, a1, a2 ]);
@@ -14150,6 +14392,7 @@ var deviceThread_wgpuComputePassEncoderEnd = passPtr => {
 };
 
 function _wgpuComputePassEncoderEnd(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuComputePassEncoderEnd(a0);
  return WebGPU.proxyCall(34, [ a0 ]);
 }
@@ -14170,6 +14413,7 @@ var deviceThread_wgpuComputePassEncoderPopDebugGroup = encoderPtr => {
 };
 
 function _wgpuComputePassEncoderPopDebugGroup(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuComputePassEncoderPopDebugGroup(a0);
  return WebGPU.proxyCall(36, [ a0 ]);
 }
@@ -14190,11 +14434,15 @@ var deviceThread_wgpuComputePassEncoderSetBindGroup = (passPtr, groupIndex, grou
  if (dynamicOffsetCount == 0) {
   pass.setBindGroup(groupIndex, group);
  } else {
-  pass.setBindGroup(groupIndex, group, GROWABLE_HEAP_U32(), ((dynamicOffsetsPtr) >> 2), dynamicOffsetCount);
+  pass.setBindGroup(groupIndex, group, GROWABLE_HEAP_U32(), ((dynamicOffsetsPtr) >>> 2), dynamicOffsetCount);
  }
 };
 
 function _wgpuComputePassEncoderSetBindGroup(a0, a1, a2, a3, a4) {
+ a0 >>>= 0;
+ a2 >>>= 0;
+ a3 >>>= 0;
+ a4 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuComputePassEncoderSetBindGroup(a0, a1, a2, a3, a4);
  return WebGPU.proxyCall(38, [ a0, a1, a2, a3, a4 ]);
 }
@@ -14206,19 +14454,21 @@ var deviceThread_wgpuComputePassEncoderSetPipeline = (passPtr, pipelinePtr) => {
 };
 
 function _wgpuComputePassEncoderSetPipeline(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuComputePassEncoderSetPipeline(a0, a1);
  return WebGPU.proxyCall(39, [ a0, a1 ]);
 }
 
 var deviceThread_wgpuDeviceCreateBindGroup = (devicePtr, descriptor) => {
  function makeEntry(entryPtr) {
-  var bufferPtr = GROWABLE_HEAP_U32()[(((entryPtr) + (8)) >> 2)];
-  var samplerPtr = GROWABLE_HEAP_U32()[(((entryPtr) + (32)) >> 2)];
-  var textureViewPtr = GROWABLE_HEAP_U32()[(((entryPtr) + (36)) >> 2)];
+  var bufferPtr = GROWABLE_HEAP_U32()[(((entryPtr) + (8)) >>> 2) >>> 0];
+  var samplerPtr = GROWABLE_HEAP_U32()[(((entryPtr) + (32)) >>> 2) >>> 0];
+  var textureViewPtr = GROWABLE_HEAP_U32()[(((entryPtr) + (36)) >>> 2) >>> 0];
   var externalTexturePtr = 0;
   WebGPU.iterateExtensions(entryPtr, {
    14: ptr => {
-    externalTexturePtr = GROWABLE_HEAP_U32()[(((ptr) + (8)) >> 2)];
+    externalTexturePtr = GROWABLE_HEAP_U32()[(((ptr) + (8)) >>> 2) >>> 0];
    }
   });
   var resource;
@@ -14234,7 +14484,7 @@ var deviceThread_wgpuDeviceCreateBindGroup = (devicePtr, descriptor) => {
    resource = WebGPU.getJsObject(samplerPtr || textureViewPtr || externalTexturePtr);
   }
   return {
-   "binding": GROWABLE_HEAP_U32()[(((entryPtr) + (4)) >> 2)],
+   "binding": GROWABLE_HEAP_U32()[(((entryPtr) + (4)) >>> 2) >>> 0],
    "resource": resource
   };
  }
@@ -14247,8 +14497,8 @@ var deviceThread_wgpuDeviceCreateBindGroup = (devicePtr, descriptor) => {
  }
  var desc = {
   "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
-  "layout": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >> 2)]),
-  "entries": makeEntries(GROWABLE_HEAP_U32()[(((descriptor) + (16)) >> 2)], GROWABLE_HEAP_U32()[(((descriptor) + (20)) >> 2)])
+  "layout": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >>> 2) >>> 0]),
+  "entries": makeEntries(GROWABLE_HEAP_U32()[(((descriptor) + (16)) >>> 2) >>> 0], GROWABLE_HEAP_U32()[(((descriptor) + (20)) >>> 2) >>> 0])
  };
  var device = WebGPU.getJsObject(devicePtr);
  var ptr = _emwgpuCreateBindGroup(0);
@@ -14257,49 +14507,51 @@ var deviceThread_wgpuDeviceCreateBindGroup = (devicePtr, descriptor) => {
 };
 
 function _wgpuDeviceCreateBindGroup(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceCreateBindGroup(a0, a1);
  return WebGPU.proxyCall(42, [ a0, a1 ]);
 }
 
 var deviceThread_wgpuDeviceCreateBindGroupLayout = (devicePtr, descriptor) => {
  function makeBufferEntry(substructPtr) {
-  var typeInt = GROWABLE_HEAP_U32()[(((substructPtr) + (4)) >> 2)];
+  var typeInt = GROWABLE_HEAP_U32()[(((substructPtr) + (4)) >>> 2) >>> 0];
   if (!typeInt) return undefined;
   return {
    "type": WebGPU.BufferBindingType[typeInt],
-   "hasDynamicOffset": !!(GROWABLE_HEAP_U32()[(((substructPtr) + (8)) >> 2)]),
+   "hasDynamicOffset": !!(GROWABLE_HEAP_U32()[(((substructPtr) + (8)) >>> 2) >>> 0]),
    "minBindingSize": readI53FromI64((substructPtr) + (16))
   };
  }
  function makeSamplerEntry(substructPtr) {
-  var typeInt = GROWABLE_HEAP_U32()[(((substructPtr) + (4)) >> 2)];
+  var typeInt = GROWABLE_HEAP_U32()[(((substructPtr) + (4)) >>> 2) >>> 0];
   if (!typeInt) return undefined;
   return {
    "type": WebGPU.SamplerBindingType[typeInt]
   };
  }
  function makeTextureEntry(substructPtr) {
-  var sampleTypeInt = GROWABLE_HEAP_U32()[(((substructPtr) + (4)) >> 2)];
+  var sampleTypeInt = GROWABLE_HEAP_U32()[(((substructPtr) + (4)) >>> 2) >>> 0];
   if (!sampleTypeInt) return undefined;
   return {
    "sampleType": WebGPU.TextureSampleType[sampleTypeInt],
-   "viewDimension": WebGPU.TextureViewDimension[GROWABLE_HEAP_I32()[(((substructPtr) + (8)) >> 2)]],
-   "multisampled": !!(GROWABLE_HEAP_U32()[(((substructPtr) + (12)) >> 2)])
+   "viewDimension": WebGPU.TextureViewDimension[GROWABLE_HEAP_I32()[(((substructPtr) + (8)) >>> 2) >>> 0]],
+   "multisampled": !!(GROWABLE_HEAP_U32()[(((substructPtr) + (12)) >>> 2) >>> 0])
   };
  }
  function makeStorageTextureEntry(substructPtr) {
-  var accessInt = GROWABLE_HEAP_U32()[(((substructPtr) + (4)) >> 2)];
+  var accessInt = GROWABLE_HEAP_U32()[(((substructPtr) + (4)) >>> 2) >>> 0];
   if (!accessInt) return undefined;
   return {
    "access": WebGPU.StorageTextureAccess[accessInt],
-   "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((substructPtr) + (8)) >> 2)]],
-   "viewDimension": WebGPU.TextureViewDimension[GROWABLE_HEAP_I32()[(((substructPtr) + (12)) >> 2)]]
+   "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((substructPtr) + (8)) >>> 2) >>> 0]],
+   "viewDimension": WebGPU.TextureViewDimension[GROWABLE_HEAP_I32()[(((substructPtr) + (12)) >>> 2) >>> 0]]
   };
  }
  function makeEntry(entryPtr) {
   var entry = {
-   "binding": GROWABLE_HEAP_U32()[(((entryPtr) + (4)) >> 2)],
-   "visibility": GROWABLE_HEAP_U32()[(((entryPtr) + (8)) >> 2)],
+   "binding": GROWABLE_HEAP_U32()[(((entryPtr) + (4)) >>> 2) >>> 0],
+   "visibility": GROWABLE_HEAP_U32()[(((entryPtr) + (8)) >>> 2) >>> 0],
    "buffer": makeBufferEntry(entryPtr + 24),
    "sampler": makeSamplerEntry(entryPtr + 48),
    "texture": makeTextureEntry(entryPtr + 56),
@@ -14321,7 +14573,7 @@ var deviceThread_wgpuDeviceCreateBindGroupLayout = (devicePtr, descriptor) => {
  }
  var desc = {
   "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
-  "entries": makeEntries(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >> 2)], GROWABLE_HEAP_U32()[(((descriptor) + (16)) >> 2)])
+  "entries": makeEntries(GROWABLE_HEAP_U32()[(((descriptor) + (12)) >>> 2) >>> 0], GROWABLE_HEAP_U32()[(((descriptor) + (16)) >>> 2) >>> 0])
  };
  var device = WebGPU.getJsObject(devicePtr);
  var ptr = _emwgpuCreateBindGroupLayout(0);
@@ -14330,6 +14582,8 @@ var deviceThread_wgpuDeviceCreateBindGroupLayout = (devicePtr, descriptor) => {
 };
 
 function _wgpuDeviceCreateBindGroupLayout(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceCreateBindGroupLayout(a0, a1);
  return WebGPU.proxyCall(43, [ a0, a1 ]);
 }
@@ -14348,6 +14602,8 @@ var deviceThread_wgpuDeviceCreateCommandEncoder = (devicePtr, descriptor) => {
 };
 
 function _wgpuDeviceCreateCommandEncoder(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceCreateCommandEncoder(a0, a1);
  return WebGPU.proxyCall(45, [ a0, a1 ]);
 }
@@ -14361,16 +14617,18 @@ var deviceThread_wgpuDeviceCreateComputePipeline = (devicePtr, descriptor) => {
 };
 
 function _wgpuDeviceCreateComputePipeline(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceCreateComputePipeline(a0, a1);
  return WebGPU.proxyCall(46, [ a0, a1 ]);
 }
 
 var deviceThread_wgpuDeviceCreatePipelineLayout = (devicePtr, descriptor) => {
- var bglCount = GROWABLE_HEAP_U32()[(((descriptor) + (12)) >> 2)];
- var bglPtr = GROWABLE_HEAP_U32()[(((descriptor) + (16)) >> 2)];
+ var bglCount = GROWABLE_HEAP_U32()[(((descriptor) + (12)) >>> 2) >>> 0];
+ var bglPtr = GROWABLE_HEAP_U32()[(((descriptor) + (16)) >>> 2) >>> 0];
  var bgls = [];
  for (var i = 0; i < bglCount; ++i) {
-  bgls.push(WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((bglPtr) + (4 * i)) >> 2)]));
+  bgls.push(WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((bglPtr) + (4 * i)) >>> 2) >>> 0]));
  }
  var desc = {
   "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
@@ -14383,6 +14641,8 @@ var deviceThread_wgpuDeviceCreatePipelineLayout = (devicePtr, descriptor) => {
 };
 
 function _wgpuDeviceCreatePipelineLayout(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceCreatePipelineLayout(a0, a1);
  return WebGPU.proxyCall(48, [ a0, a1 ]);
 }
@@ -14396,6 +14656,8 @@ var deviceThread_wgpuDeviceCreateRenderPipeline = (devicePtr, descriptor) => {
 };
 
 function _wgpuDeviceCreateRenderPipeline(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceCreateRenderPipeline(a0, a1);
  return WebGPU.proxyCall(51, [ a0, a1 ]);
 }
@@ -14405,16 +14667,16 @@ var deviceThread_wgpuDeviceCreateSampler = (devicePtr, descriptor) => {
  if (descriptor) {
   desc = {
    "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
-   "addressModeU": WebGPU.AddressMode[GROWABLE_HEAP_I32()[(((descriptor) + (12)) >> 2)]],
-   "addressModeV": WebGPU.AddressMode[GROWABLE_HEAP_I32()[(((descriptor) + (16)) >> 2)]],
-   "addressModeW": WebGPU.AddressMode[GROWABLE_HEAP_I32()[(((descriptor) + (20)) >> 2)]],
-   "magFilter": WebGPU.FilterMode[GROWABLE_HEAP_I32()[(((descriptor) + (24)) >> 2)]],
-   "minFilter": WebGPU.FilterMode[GROWABLE_HEAP_I32()[(((descriptor) + (28)) >> 2)]],
-   "mipmapFilter": WebGPU.MipmapFilterMode[GROWABLE_HEAP_I32()[(((descriptor) + (32)) >> 2)]],
-   "lodMinClamp": GROWABLE_HEAP_F32()[(((descriptor) + (36)) >> 2)],
-   "lodMaxClamp": GROWABLE_HEAP_F32()[(((descriptor) + (40)) >> 2)],
-   "compare": WebGPU.CompareFunction[GROWABLE_HEAP_I32()[(((descriptor) + (44)) >> 2)]],
-   "maxAnisotropy": GROWABLE_HEAP_U16()[(((descriptor) + (48)) >> 1)]
+   "addressModeU": WebGPU.AddressMode[GROWABLE_HEAP_I32()[(((descriptor) + (12)) >>> 2) >>> 0]],
+   "addressModeV": WebGPU.AddressMode[GROWABLE_HEAP_I32()[(((descriptor) + (16)) >>> 2) >>> 0]],
+   "addressModeW": WebGPU.AddressMode[GROWABLE_HEAP_I32()[(((descriptor) + (20)) >>> 2) >>> 0]],
+   "magFilter": WebGPU.FilterMode[GROWABLE_HEAP_I32()[(((descriptor) + (24)) >>> 2) >>> 0]],
+   "minFilter": WebGPU.FilterMode[GROWABLE_HEAP_I32()[(((descriptor) + (28)) >>> 2) >>> 0]],
+   "mipmapFilter": WebGPU.MipmapFilterMode[GROWABLE_HEAP_I32()[(((descriptor) + (32)) >>> 2) >>> 0]],
+   "lodMinClamp": GROWABLE_HEAP_F32()[(((descriptor) + (36)) >>> 2) >>> 0],
+   "lodMaxClamp": GROWABLE_HEAP_F32()[(((descriptor) + (40)) >>> 2) >>> 0],
+   "compare": WebGPU.CompareFunction[GROWABLE_HEAP_I32()[(((descriptor) + (44)) >>> 2) >>> 0]],
+   "maxAnisotropy": GROWABLE_HEAP_U16()[(((descriptor) + (48)) >>> 1) >>> 0]
   };
  }
  var device = WebGPU.getJsObject(devicePtr);
@@ -14424,32 +14686,34 @@ var deviceThread_wgpuDeviceCreateSampler = (devicePtr, descriptor) => {
 };
 
 function _wgpuDeviceCreateSampler(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceCreateSampler(a0, a1);
  return WebGPU.proxyCall(53, [ a0, a1 ]);
 }
 
 var deviceThread_wgpuDeviceCreateTexture = (devicePtr, descriptor) => {
- var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >> 2)];
+ var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >>> 2) >>> 0];
  var textureBindingViewDimension;
  if (nextInChainPtr !== 0) {
-  var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >> 2)];
+  var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >>> 2) >>> 0];
   var textureBindingViewDimensionDescriptor = nextInChainPtr;
-  textureBindingViewDimension = WebGPU.TextureViewDimension[GROWABLE_HEAP_I32()[(((textureBindingViewDimensionDescriptor) + (8)) >> 2)]];
+  textureBindingViewDimension = WebGPU.TextureViewDimension[GROWABLE_HEAP_I32()[(((textureBindingViewDimensionDescriptor) + (8)) >>> 2) >>> 0]];
  }
  var desc = {
   "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
   "size": WebGPU.makeExtent3D(descriptor + 28),
-  "mipLevelCount": GROWABLE_HEAP_U32()[(((descriptor) + (44)) >> 2)],
-  "sampleCount": GROWABLE_HEAP_U32()[(((descriptor) + (48)) >> 2)],
-  "dimension": WebGPU.TextureDimension[GROWABLE_HEAP_I32()[(((descriptor) + (24)) >> 2)]],
-  "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((descriptor) + (40)) >> 2)]],
-  "usage": GROWABLE_HEAP_U32()[(((descriptor) + (16)) >> 2)],
+  "mipLevelCount": GROWABLE_HEAP_U32()[(((descriptor) + (44)) >>> 2) >>> 0],
+  "sampleCount": GROWABLE_HEAP_U32()[(((descriptor) + (48)) >>> 2) >>> 0],
+  "dimension": WebGPU.TextureDimension[GROWABLE_HEAP_I32()[(((descriptor) + (24)) >>> 2) >>> 0]],
+  "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((descriptor) + (40)) >>> 2) >>> 0]],
+  "usage": GROWABLE_HEAP_U32()[(((descriptor) + (16)) >>> 2) >>> 0],
   "textureBindingViewDimension": textureBindingViewDimension
  };
- var viewFormatCount = GROWABLE_HEAP_U32()[(((descriptor) + (52)) >> 2)];
+ var viewFormatCount = GROWABLE_HEAP_U32()[(((descriptor) + (52)) >>> 2) >>> 0];
  if (viewFormatCount) {
-  var viewFormatsPtr = GROWABLE_HEAP_U32()[(((descriptor) + (56)) >> 2)];
-  desc["viewFormats"] = Array.from(GROWABLE_HEAP_I32().subarray((((viewFormatsPtr) >> 2)), ((viewFormatsPtr + viewFormatCount * 4) >> 2)), format => WebGPU.TextureFormat[format]);
+  var viewFormatsPtr = GROWABLE_HEAP_U32()[(((descriptor) + (56)) >>> 2) >>> 0];
+  desc["viewFormats"] = Array.from(GROWABLE_HEAP_I32().subarray((((viewFormatsPtr) >>> 2)) >>> 0, ((viewFormatsPtr + viewFormatCount * 4) >>> 2) >>> 0), format => WebGPU.TextureFormat[format]);
  }
  var device = WebGPU.getJsObject(devicePtr);
  var ptr = _emwgpuCreateTexture(0);
@@ -14458,6 +14722,8 @@ var deviceThread_wgpuDeviceCreateTexture = (devicePtr, descriptor) => {
 };
 
 function _wgpuDeviceCreateTexture(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceCreateTexture(a0, a1);
  return WebGPU.proxyCall(55, [ a0, a1 ]);
 }
@@ -14469,6 +14735,8 @@ var deviceThread_wgpuDeviceGetLimits = (devicePtr, limitsOutPtr) => {
 };
 
 function _wgpuDeviceGetLimits(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceGetLimits(a0, a1);
  return WebGPU.proxyCall(58, [ a0, a1 ]);
 }
@@ -14479,14 +14747,15 @@ var deviceThread_wgpuDeviceHasFeature = (devicePtr, featureEnumValue) => {
 };
 
 function _wgpuDeviceHasFeature(a0, a1) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuDeviceHasFeature(a0, a1);
  return WebGPU.proxyCall(59, [ a0, a1 ]);
 }
 
 var deviceThread_wgpuInstanceCreateSurface = (instancePtr, descriptor) => {
- var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >> 2)];
+ var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >>> 2) >>> 0];
  var sourceCanvasHTMLSelector = nextInChainPtr;
- var selectorPtr = GROWABLE_HEAP_U32()[(((sourceCanvasHTMLSelector) + (8)) >> 2)];
+ var selectorPtr = GROWABLE_HEAP_U32()[(((sourceCanvasHTMLSelector) + (8)) >>> 2) >>> 0];
  var canvas = Module["godotWebGPUCanvas"];
  if (!canvas || UTF8ToString(selectorPtr) !== Module["godotWebGPUCanvasSelector"]) {
   canvas = findCanvasEventTarget(selectorPtr);
@@ -14500,17 +14769,22 @@ var deviceThread_wgpuInstanceCreateSurface = (instancePtr, descriptor) => {
 };
 
 function _wgpuInstanceCreateSurface(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuInstanceCreateSurface(a0, a1);
  return WebGPU.proxyCall(63, [ a0, a1 ]);
 }
 
 var deviceThread_wgpuQueueSubmit = (queuePtr, commandCount, commands) => {
  var queue = WebGPU.getJsObject(queuePtr);
- var cmds = Array.from(GROWABLE_HEAP_I32().subarray((((commands) >> 2)), ((commands + commandCount * 4) >> 2)), id => WebGPU.getJsObject(id));
+ var cmds = Array.from(GROWABLE_HEAP_I32().subarray((((commands) >>> 2)) >>> 0, ((commands + commandCount * 4) >>> 2) >>> 0), id => WebGPU.getJsObject(id));
  queue.submit(cmds);
 };
 
 function _wgpuQueueSubmit(a0, a1, a2) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuQueueSubmit(a0, a1, a2);
  return WebGPU.proxyCall(71, [ a0, a1, a2 ]);
 }
@@ -14518,12 +14792,16 @@ function _wgpuQueueSubmit(a0, a1, a2) {
 var deviceThread_wgpuQueueWriteBuffer = (queuePtr, bufferPtr, bufferOffset, data, size) => {
  var queue = WebGPU.getJsObject(queuePtr);
  var buffer = WebGPU.getJsObject(bufferPtr);
- var subarray = GROWABLE_HEAP_U8().subarray(data, data + size);
+ var subarray = GROWABLE_HEAP_U8().subarray(data >>> 0, data + size >>> 0);
  queue.writeBuffer(buffer, bufferOffset, subarray, 0, size);
 };
 
 function _wgpuQueueWriteBuffer(a0, a1, a2, a3, a4) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  a2 = bigintToI53Checked(a2);
+ a3 >>>= 0;
+ a4 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuQueueWriteBuffer(a0, a1, a2, a3, a4);
  return WebGPU.proxyCall(72, [ a0, a1, a2, a3, a4 ]);
 }
@@ -14533,11 +14811,17 @@ var deviceThread_wgpuQueueWriteTexture = (queuePtr, destinationPtr, data, dataSi
  var destination = WebGPU.makeTexelCopyTextureInfo(destinationPtr);
  var dataLayout = WebGPU.makeTexelCopyBufferLayout(dataLayoutPtr);
  var writeSize = WebGPU.makeExtent3D(writeSizePtr);
- var subarray = GROWABLE_HEAP_U8().subarray(data, data + dataSize);
+ var subarray = GROWABLE_HEAP_U8().subarray(data >>> 0, data + dataSize >>> 0);
  queue.writeTexture(destination, subarray, dataLayout, writeSize);
 };
 
 function _wgpuQueueWriteTexture(a0, a1, a2, a3, a4, a5) {
+ a0 >>>= 0;
+ a1 >>>= 0;
+ a2 >>>= 0;
+ a3 >>>= 0;
+ a4 >>>= 0;
+ a5 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuQueueWriteTexture(a0, a1, a2, a3, a4, a5);
  return WebGPU.proxyCall(73, [ a0, a1, a2, a3, a4, a5 ]);
 }
@@ -14550,6 +14834,7 @@ var deviceThread_wgpuRenderPassEncoderDraw = (passPtr, vertexCount, instanceCoun
 };
 
 function _wgpuRenderPassEncoderDraw(a0, a1, a2, a3, a4) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderDraw(a0, a1, a2, a3, a4);
  return WebGPU.proxyCall(87, [ a0, a1, a2, a3, a4 ]);
 }
@@ -14562,6 +14847,7 @@ var deviceThread_wgpuRenderPassEncoderDrawIndexed = (passPtr, indexCount, instan
 };
 
 function _wgpuRenderPassEncoderDrawIndexed(a0, a1, a2, a3, a4, a5) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderDrawIndexed(a0, a1, a2, a3, a4, a5);
  return WebGPU.proxyCall(88, [ a0, a1, a2, a3, a4, a5 ]);
 }
@@ -14573,6 +14859,8 @@ var deviceThread_wgpuRenderPassEncoderDrawIndexedIndirect = (passPtr, indirectBu
 };
 
 function _wgpuRenderPassEncoderDrawIndexedIndirect(a0, a1, a2) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  a2 = bigintToI53Checked(a2);
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderDrawIndexedIndirect(a0, a1, a2);
  return WebGPU.proxyCall(90, [ a0, a1, a2 ]);
@@ -14585,6 +14873,8 @@ var deviceThread_wgpuRenderPassEncoderDrawIndirect = (passPtr, indirectBufferPtr
 };
 
 function _wgpuRenderPassEncoderDrawIndirect(a0, a1, a2) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  a2 = bigintToI53Checked(a2);
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderDrawIndirect(a0, a1, a2);
  return WebGPU.proxyCall(89, [ a0, a1, a2 ]);
@@ -14596,6 +14886,7 @@ var deviceThread_wgpuRenderPassEncoderEnd = encoderPtr => {
 };
 
 function _wgpuRenderPassEncoderEnd(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderEnd(a0);
  return WebGPU.proxyCall(93, [ a0 ]);
 }
@@ -14616,6 +14907,7 @@ var deviceThread_wgpuRenderPassEncoderPopDebugGroup = encoderPtr => {
 };
 
 function _wgpuRenderPassEncoderPopDebugGroup(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderPopDebugGroup(a0);
  return WebGPU.proxyCall(97, [ a0 ]);
 }
@@ -14636,11 +14928,15 @@ var deviceThread_wgpuRenderPassEncoderSetBindGroup = (passPtr, groupIndex, group
  if (dynamicOffsetCount == 0) {
   pass.setBindGroup(groupIndex, group);
  } else {
-  pass.setBindGroup(groupIndex, group, GROWABLE_HEAP_U32(), ((dynamicOffsetsPtr) >> 2), dynamicOffsetCount);
+  pass.setBindGroup(groupIndex, group, GROWABLE_HEAP_U32(), ((dynamicOffsetsPtr) >>> 2), dynamicOffsetCount);
  }
 };
 
 function _wgpuRenderPassEncoderSetBindGroup(a0, a1, a2, a3, a4) {
+ a0 >>>= 0;
+ a2 >>>= 0;
+ a3 >>>= 0;
+ a4 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderSetBindGroup(a0, a1, a2, a3, a4);
  return WebGPU.proxyCall(99, [ a0, a1, a2, a3, a4 ]);
 }
@@ -14652,6 +14948,8 @@ var deviceThread_wgpuRenderPassEncoderSetBlendConstant = (passPtr, colorPtr) => 
 };
 
 function _wgpuRenderPassEncoderSetBlendConstant(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderSetBlendConstant(a0, a1);
  return WebGPU.proxyCall(100, [ a0, a1 ]);
 }
@@ -14664,6 +14962,8 @@ var deviceThread_wgpuRenderPassEncoderSetIndexBuffer = (passPtr, bufferPtr, form
 };
 
 function _wgpuRenderPassEncoderSetIndexBuffer(a0, a1, a2, a3, a4) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  a3 = bigintToI53Checked(a3);
  a4 = bigintToI53Checked(a4);
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderSetIndexBuffer(a0, a1, a2, a3, a4);
@@ -14677,6 +14977,8 @@ var deviceThread_wgpuRenderPassEncoderSetPipeline = (passPtr, pipelinePtr) => {
 };
 
 function _wgpuRenderPassEncoderSetPipeline(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderSetPipeline(a0, a1);
  return WebGPU.proxyCall(102, [ a0, a1 ]);
 }
@@ -14687,6 +14989,7 @@ var deviceThread_wgpuRenderPassEncoderSetScissorRect = (passPtr, x, y, w, h) => 
 };
 
 function _wgpuRenderPassEncoderSetScissorRect(a0, a1, a2, a3, a4) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderSetScissorRect(a0, a1, a2, a3, a4);
  return WebGPU.proxyCall(103, [ a0, a1, a2, a3, a4 ]);
 }
@@ -14698,6 +15001,7 @@ var deviceThread_wgpuRenderPassEncoderSetStencilReference = (passPtr, reference)
 };
 
 function _wgpuRenderPassEncoderSetStencilReference(a0, a1) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderSetStencilReference(a0, a1);
  return WebGPU.proxyCall(104, [ a0, a1 ]);
 }
@@ -14710,6 +15014,8 @@ var deviceThread_wgpuRenderPassEncoderSetVertexBuffer = (passPtr, slot, bufferPt
 };
 
 function _wgpuRenderPassEncoderSetVertexBuffer(a0, a1, a2, a3, a4) {
+ a0 >>>= 0;
+ a2 >>>= 0;
  a3 = bigintToI53Checked(a3);
  a4 = bigintToI53Checked(a4);
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderSetVertexBuffer(a0, a1, a2, a3, a4);
@@ -14722,13 +15028,14 @@ var deviceThread_wgpuRenderPassEncoderSetViewport = (passPtr, x, y, w, h, minDep
 };
 
 function _wgpuRenderPassEncoderSetViewport(a0, a1, a2, a3, a4, a5, a6) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuRenderPassEncoderSetViewport(a0, a1, a2, a3, a4, a5, a6);
  return WebGPU.proxyCall(106, [ a0, a1, a2, a3, a4, a5, a6 ]);
 }
 
 var deviceThread_wgpuSurfaceConfigure = (surfacePtr, config) => {
  var context = WebGPU.getJsObject(surfacePtr);
- var canvasSize = [ GROWABLE_HEAP_U32()[(((config) + (24)) >> 2)], GROWABLE_HEAP_U32()[(((config) + (28)) >> 2)] ];
+ var canvasSize = [ GROWABLE_HEAP_U32()[(((config) + (24)) >>> 2) >>> 0], GROWABLE_HEAP_U32()[(((config) + (28)) >>> 2) >>> 0] ];
  if (canvasSize[0] !== 0) {
   context["canvas"]["width"] = canvasSize[0];
  }
@@ -14736,24 +15043,24 @@ var deviceThread_wgpuSurfaceConfigure = (surfacePtr, config) => {
   context["canvas"]["height"] = canvasSize[1];
  }
  var configuration = {
-  "device": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((config) + (4)) >> 2)]),
-  "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((config) + (8)) >> 2)]],
-  "usage": GROWABLE_HEAP_U32()[(((config) + (16)) >> 2)],
-  "alphaMode": WebGPU.CompositeAlphaMode[GROWABLE_HEAP_I32()[(((config) + (40)) >> 2)]]
+  "device": WebGPU.getJsObject(GROWABLE_HEAP_U32()[(((config) + (4)) >>> 2) >>> 0]),
+  "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((config) + (8)) >>> 2) >>> 0]],
+  "usage": GROWABLE_HEAP_U32()[(((config) + (16)) >>> 2) >>> 0],
+  "alphaMode": WebGPU.CompositeAlphaMode[GROWABLE_HEAP_I32()[(((config) + (40)) >>> 2) >>> 0]]
  };
- var viewFormatCount = GROWABLE_HEAP_U32()[(((config) + (32)) >> 2)];
+ var viewFormatCount = GROWABLE_HEAP_U32()[(((config) + (32)) >>> 2) >>> 0];
  if (viewFormatCount) {
-  var viewFormatsPtr = GROWABLE_HEAP_U32()[(((config) + (36)) >> 2)];
-  configuration["viewFormats"] = Array.from(GROWABLE_HEAP_I32().subarray((((viewFormatsPtr) >> 2)), ((viewFormatsPtr + viewFormatCount * 4) >> 2)), format => WebGPU.TextureFormat[format]);
+  var viewFormatsPtr = GROWABLE_HEAP_U32()[(((config) + (36)) >>> 2) >>> 0];
+  configuration["viewFormats"] = Array.from(GROWABLE_HEAP_I32().subarray((((viewFormatsPtr) >>> 2)) >>> 0, ((viewFormatsPtr + viewFormatCount * 4) >>> 2) >>> 0), format => WebGPU.TextureFormat[format]);
  }
  {
-  var nextInChainPtr = GROWABLE_HEAP_U32()[((config) >> 2)];
+  var nextInChainPtr = GROWABLE_HEAP_U32()[((config) >>> 2) >>> 0];
   if (nextInChainPtr !== 0) {
-   var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >> 2)];
+   var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >>> 2) >>> 0];
    var surfaceColorManagement = nextInChainPtr;
-   configuration.colorSpace = WebGPU.PredefinedColorSpace[GROWABLE_HEAP_I32()[(((surfaceColorManagement) + (8)) >> 2)]];
+   configuration.colorSpace = WebGPU.PredefinedColorSpace[GROWABLE_HEAP_I32()[(((surfaceColorManagement) + (8)) >>> 2) >>> 0]];
    configuration.toneMapping = {
-    mode: WebGPU.ToneMappingMode[GROWABLE_HEAP_I32()[(((surfaceColorManagement) + (12)) >> 2)]]
+    mode: WebGPU.ToneMappingMode[GROWABLE_HEAP_I32()[(((surfaceColorManagement) + (12)) >>> 2) >>> 0]]
    };
   }
  }
@@ -14761,6 +15068,8 @@ var deviceThread_wgpuSurfaceConfigure = (surfacePtr, config) => {
 };
 
 function _wgpuSurfaceConfigure(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuSurfaceConfigure(a0, a1);
  return WebGPU.proxyCall(110, [ a0, a1 ]);
 }
@@ -14770,15 +15079,17 @@ var deviceThread_wgpuSurfaceGetCurrentTexture = (surfacePtr, surfaceTexturePtr) 
  try {
   var texturePtr = _emwgpuCreateTexture(0);
   WebGPU.Internals.jsObjectInsert(texturePtr, context.getCurrentTexture());
-  GROWABLE_HEAP_U32()[(((surfaceTexturePtr) + (4)) >> 2)] = texturePtr;
-  GROWABLE_HEAP_I32()[(((surfaceTexturePtr) + (8)) >> 2)] = 1;
+  GROWABLE_HEAP_U32()[(((surfaceTexturePtr) + (4)) >>> 2) >>> 0] = texturePtr;
+  GROWABLE_HEAP_I32()[(((surfaceTexturePtr) + (8)) >>> 2) >>> 0] = 1;
  } catch (ex) {
-  GROWABLE_HEAP_U32()[(((surfaceTexturePtr) + (4)) >> 2)] = 0;
-  GROWABLE_HEAP_I32()[(((surfaceTexturePtr) + (8)) >> 2)] = 6;
+  GROWABLE_HEAP_U32()[(((surfaceTexturePtr) + (4)) >>> 2) >>> 0] = 0;
+  GROWABLE_HEAP_I32()[(((surfaceTexturePtr) + (8)) >>> 2) >>> 0] = 6;
  }
 };
 
 function _wgpuSurfaceGetCurrentTexture(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuSurfaceGetCurrentTexture(a0, a1);
  return WebGPU.proxyCall(111, [ a0, a1 ]);
 }
@@ -14789,6 +15100,7 @@ var deviceThread_wgpuSurfaceUnconfigure = surfacePtr => {
 };
 
 function _wgpuSurfaceUnconfigure(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuSurfaceUnconfigure(a0);
  return WebGPU.proxyCall(113, [ a0 ]);
 }
@@ -14797,29 +15109,29 @@ var deviceThread_wgpuTextureCreateView = (texturePtr, descriptor) => {
  var desc;
  if (descriptor) {
   var swizzle;
-  var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >> 2)];
+  var nextInChainPtr = GROWABLE_HEAP_U32()[((descriptor) >>> 2) >>> 0];
   if (nextInChainPtr !== 0) {
-   var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >> 2)];
+   var sType = GROWABLE_HEAP_I32()[(((nextInChainPtr) + (4)) >>> 2) >>> 0];
    var swizzleDescriptor = nextInChainPtr;
    var swizzlePtr = swizzleDescriptor + 8;
-   var r = WebGPU.ComponentSwizzle[GROWABLE_HEAP_I32()[((swizzlePtr) >> 2)]] || "r";
-   var g = WebGPU.ComponentSwizzle[GROWABLE_HEAP_I32()[(((swizzlePtr) + (4)) >> 2)]] || "g";
-   var b = WebGPU.ComponentSwizzle[GROWABLE_HEAP_I32()[(((swizzlePtr) + (8)) >> 2)]] || "b";
-   var a = WebGPU.ComponentSwizzle[GROWABLE_HEAP_I32()[(((swizzlePtr) + (12)) >> 2)]] || "a";
+   var r = WebGPU.ComponentSwizzle[GROWABLE_HEAP_I32()[((swizzlePtr) >>> 2) >>> 0]] || "r";
+   var g = WebGPU.ComponentSwizzle[GROWABLE_HEAP_I32()[(((swizzlePtr) + (4)) >>> 2) >>> 0]] || "g";
+   var b = WebGPU.ComponentSwizzle[GROWABLE_HEAP_I32()[(((swizzlePtr) + (8)) >>> 2) >>> 0]] || "b";
+   var a = WebGPU.ComponentSwizzle[GROWABLE_HEAP_I32()[(((swizzlePtr) + (12)) >>> 2) >>> 0]] || "a";
    swizzle = `${r}${g}${b}${a}`;
   }
-  var mipLevelCount = GROWABLE_HEAP_U32()[(((descriptor) + (24)) >> 2)];
-  var arrayLayerCount = GROWABLE_HEAP_U32()[(((descriptor) + (32)) >> 2)];
+  var mipLevelCount = GROWABLE_HEAP_U32()[(((descriptor) + (24)) >>> 2) >>> 0];
+  var arrayLayerCount = GROWABLE_HEAP_U32()[(((descriptor) + (32)) >>> 2) >>> 0];
   desc = {
    "label": WebGPU.makeStringFromOptionalStringView(descriptor + 4),
-   "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((descriptor) + (12)) >> 2)]],
-   "dimension": WebGPU.TextureViewDimension[GROWABLE_HEAP_I32()[(((descriptor) + (16)) >> 2)]],
-   "baseMipLevel": GROWABLE_HEAP_U32()[(((descriptor) + (20)) >> 2)],
+   "format": WebGPU.TextureFormat[GROWABLE_HEAP_I32()[(((descriptor) + (12)) >>> 2) >>> 0]],
+   "dimension": WebGPU.TextureViewDimension[GROWABLE_HEAP_I32()[(((descriptor) + (16)) >>> 2) >>> 0]],
+   "baseMipLevel": GROWABLE_HEAP_U32()[(((descriptor) + (20)) >>> 2) >>> 0],
    "mipLevelCount": mipLevelCount === 4294967295 ? undefined : mipLevelCount,
-   "baseArrayLayer": GROWABLE_HEAP_U32()[(((descriptor) + (28)) >> 2)],
+   "baseArrayLayer": GROWABLE_HEAP_U32()[(((descriptor) + (28)) >>> 2) >>> 0],
    "arrayLayerCount": arrayLayerCount === 4294967295 ? undefined : arrayLayerCount,
-   "aspect": WebGPU.TextureAspect[GROWABLE_HEAP_I32()[(((descriptor) + (36)) >> 2)]],
-   "usage": GROWABLE_HEAP_U32()[(((descriptor) + (40)) >> 2)],
+   "aspect": WebGPU.TextureAspect[GROWABLE_HEAP_I32()[(((descriptor) + (36)) >>> 2) >>> 0]],
+   "usage": GROWABLE_HEAP_U32()[(((descriptor) + (40)) >>> 2) >>> 0],
    "swizzle": swizzle
   };
  }
@@ -14830,6 +15142,8 @@ var deviceThread_wgpuTextureCreateView = (texturePtr, descriptor) => {
 };
 
 function _wgpuTextureCreateView(a0, a1) {
+ a0 >>>= 0;
+ a1 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuTextureCreateView(a0, a1);
  return WebGPU.proxyCall(114, [ a0, a1 ]);
 }
@@ -14840,6 +15154,7 @@ var deviceThread_wgpuTextureGetHeight = texturePtr => {
 };
 
 function _wgpuTextureGetHeight(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuTextureGetHeight(a0);
  return WebGPU.proxyCall(119, [ a0 ]);
 }
@@ -14850,6 +15165,7 @@ var deviceThread_wgpuTextureGetWidth = texturePtr => {
 };
 
 function _wgpuTextureGetWidth(a0) {
+ a0 >>>= 0;
  if (Module["preinitializedWebGPUDevice"]) return deviceThread_wgpuTextureGetWidth(a0);
  return WebGPU.proxyCall(124, [ a0 ]);
 }
@@ -16132,6 +16448,23 @@ var stackRestore = Module["stackRestore"] = a0 => (stackRestore = Module["stackR
 
 var stackAlloc = Module["stackAlloc"] = a0 => (stackAlloc = Module["stackAlloc"] = wasmExports["stackAlloc"])(a0);
 
+function applySignatureConversions(wasmExports) {
+ wasmExports = Object.assign({}, wasmExports);
+ var makeWrapper_p = f => () => f() >>> 0;
+ var makeWrapper_pp = f => a0 => f(a0) >>> 0;
+ var makeWrapper_ppp = f => (a0, a1) => f(a0, a1) >>> 0;
+ var makeWrapper_pP = f => a0 => f(a0) >>> 0;
+ wasmExports["pthread_self"] = makeWrapper_p(wasmExports["pthread_self"]);
+ wasmExports["malloc"] = makeWrapper_pp(wasmExports["malloc"]);
+ wasmExports["emscripten_main_runtime_thread_id"] = makeWrapper_p(wasmExports["emscripten_main_runtime_thread_id"]);
+ wasmExports["emscripten_builtin_memalign"] = makeWrapper_ppp(wasmExports["emscripten_builtin_memalign"]);
+ wasmExports["sbrk"] = makeWrapper_pP(wasmExports["sbrk"]);
+ wasmExports["memalign"] = makeWrapper_ppp(wasmExports["memalign"]);
+ wasmExports["stackSave"] = makeWrapper_p(wasmExports["stackSave"]);
+ wasmExports["stackAlloc"] = makeWrapper_pp(wasmExports["stackAlloc"]);
+ return wasmExports;
+}
+
 Module["addRunDependency"] = addRunDependency;
 
 Module["removeRunDependency"] = removeRunDependency;
@@ -16251,11 +16584,11 @@ run();
  GL.getSource = (shader, count, string, length) => {
   let source = "";
   for (let i = 0; i < count; ++i) {
-   const ptr = GROWABLE_HEAP_U32()[(string + i * 4) >> 2];
-   const len = length ? GROWABLE_HEAP_U32()[(length + i * 4) >> 2] : undefined;
+   const ptr = GROWABLE_HEAP_U32()[(string + i * 4) >>> 2];
+   const len = length ? GROWABLE_HEAP_U32()[(length + i * 4) >>> 2] : undefined;
    if (len) {
     const endPtr = ptr + len;
-    const slice = GROWABLE_HEAP_U8().buffer instanceof ArrayBuffer ? GROWABLE_HEAP_U8().subarray(ptr, endPtr) : GROWABLE_HEAP_U8().slice(ptr, endPtr);
+    const slice = GROWABLE_HEAP_U8().buffer instanceof ArrayBuffer ? GROWABLE_HEAP_U8().subarray(ptr >>> 0, endPtr >>> 0) : GROWABLE_HEAP_U8().slice(ptr, endPtr);
     source += UTF8Decoder.decode(slice);
    } else {
     source += UTF8ToString(ptr, len);
