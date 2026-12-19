@@ -1,1 +1,157 @@
-<!doctype html><html lang="cs"><meta charset="utf-8"><title>BX Praha 12 · Metro</title><meta http-equiv="refresh" content="0;url=./metro/"><a href="./metro/">Spustit metro</a></html>
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BX Praha 12 World Simulator · Hrát v prohlížeči</title>
+<meta name="description" content="Oficiální stránka hry BX Praha 12 World Simulator. Spusť samostatné metro nebo celou Prahu 12 v prohlížeči, prolistuj obrázkový návod nebo si stáhni verzi pro Windows.">
+<meta name="theme-color" content="#09131e">
+<link rel="canonical" href="https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2370f5c7'/%3E%3Ctext x='32' y='45' text-anchor='middle' fill='%23091b23' font-family='Arial' font-weight='900' font-size='36'%3EBX%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#09131e;--text:#f6fafc;--soft:#beccd9;--line:#30404e;--mint:#70f5c7;--gold:#ffda87}
+body{margin:0;background:var(--base);color:var(--text);font:clamp(16px,1.22vw,29px)/1.52 "Segoe UI",system-ui,sans-serif}
+main,header,footer{width:min(91%,74em);margin:auto}
+h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+a:hover,.address a:hover{color:var(--mint)}
+header,nav,.brand,.intro,.links,.address,footer{display:flex;align-items:center}
+header,footer,.intro{justify-content:space-between}
+header{padding:1.15em 0;border-bottom:1px solid var(--line);gap:1em}
+nav,footer{gap:1.6em;font-size:.94em;font-weight:600}
+.brand{font-size:1.12em;font-weight:720;letter-spacing:-.03em;gap:.65em;line-height:1.1}
+.brand b{display:inline-grid;place-items:center;width:2em;height:1.65em;font-weight:900;letter-spacing:-.075em;font-size:1.36em;border-radius:.28em;color:#081d27;background:var(--mint)}
+.brand small{display:block;color:var(--soft);font-size:.68em;font-weight:600;letter-spacing:.025em;margin-top:.18em}
+.donate,.donate:hover{background:linear-gradient(115deg,#abf787,#68eadf 50%,#b4a1fe);color:#07141e;padding:.54em 1.06em;border-radius:.43em;font-weight:800;letter-spacing:.04em}
+.donate:hover{filter:brightness(1.13)}
+.intro{padding:2.1em 0 1.65em;gap:1em}
+.eyebrow,.address strong{font-size:.75em;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:var(--mint)}
+.eyebrow{display:flex;gap:.7em;align-items:center}
+.eyebrow::before{content:"";width:.63em;height:.63em;border-radius:50%;background:var(--mint)}
+h1{font-size:clamp(2.2em,4vw,3.55em);letter-spacing:-.05em;line-height:1.14;margin-top:.16em;font-weight:750}
+.route{width:37%;max-height:6.4em}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.45em}
+.choice{--accent:var(--gold);display:flex;flex-direction:column;border:1px solid #394d5e;border-radius:.9em;overflow:hidden;background:#122231;transition:border-color .15s}
+.choice.world{--accent:var(--mint)}
+.choice:hover{color:inherit;border-color:var(--accent)}
+.view{position:relative;overflow:hidden;aspect-ratio:3/1;background:#192d3e}
+.view img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.world img{object-position:center 55%}
+.info{padding:1.2em 1.42em 1.45em;display:flex;flex-direction:column;flex:1}
+.info h2{display:flex;justify-content:space-between;align-items:center;gap:.45em;letter-spacing:-.03em;font-size:1.65em;line-height:1.22}
+.info small{font-size:.49em;letter-spacing:.04em;text-align:right;font-weight:700;color:var(--accent)}
+.info p{font-size:1em;margin:.55em 0 1.22em;color:var(--soft);max-width:39em}
+.play{display:flex;align-items:center;justify-content:center;gap:.66em;padding:.81em 1em;color:var(--base);background:var(--accent);border-radius:.46em;font-size:1.04em;font-weight:740;margin-top:auto}
+.play::before{content:"";border-block:.43em solid transparent;border-left:.65em solid currentColor}
+.choice:hover .play{filter:brightness(1.09)}
+.address{gap:1em;padding:1.3em 0;flex-wrap:wrap}
+.address strong{color:var(--soft);white-space:nowrap}
+.address a{color:var(--mint);overflow-wrap:anywhere;font-size:.94em}
+.address button{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;background:transparent;color:var(--text);font:inherit;font-size:.86em;font-weight:600;border:1px solid #455b6e;border-radius:.42em;padding:.42em .86em}
+.address button:hover{border-color:var(--mint)}
+.address svg,.links svg{width:1.2em;height:1.2em;flex:none}
+[hidden]{display:none!important}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:3em;border-block:1px solid var(--line);padding:1.65em 0;align-items:center}
+.about h2{font-size:1.33em;letter-spacing:-.02em}
+.about p{margin-top:.45em;color:var(--soft);font-size:.95em}
+.links{display:grid;grid-template-columns:1fr 1fr;column-gap:1.45em;row-gap:.36em}
+.links a{display:flex;align-items:center;gap:.6em;padding:.38em 0;font-weight:620;font-size:.92em}
+.links svg{color:var(--mint)}
+footer{color:var(--soft);font-size:.83em;width:min(91%,89.1566em);flex-wrap:wrap;padding:1.4em 0 2em;font-weight:400}
+footer a{text-decoration:underline;text-underline-offset:.2em}
+@media(min-width:2200px){main,header,footer{width:min(88%,79em)}footer{width:min(88%,95.18em)}}
+@media(max-width:980px){.about{grid-template-columns:1fr;gap:.75em}.links{display:flex;justify-content:space-between;flex-wrap:wrap}.intro{padding:1.55em 0}.choices{gap:1em}.info{padding:1.2em}.info h2{font-size:1.44em}.address{gap:.65em}.address a{font-size:.84em}}
+@media(max-width:740px){.choices{grid-template-columns:1fr}.route{display:none}.address{align-items:start;gap:.56em .85em}.address a{width:100%;order:2}.address strong{align-self:center}.address button{margin-left:auto}.links{display:grid}.brand{font-size:1em}nav{gap:1em;font-size:.87em}header{padding:.94em 0}.intro{padding:1.25em 0}.info p{margin:.44em 0 1em;font-size:.96em}.view{aspect-ratio:3.3/1}.info{padding:1em}.play{padding:.72em}.about{padding:1.25em 0}footer{gap:.6em}}
+@media(max-width:540px){nav a:nth-child(2){display:none}.links{grid-template-columns:1fr;row-gap:.2em}h1{font-size:1.96em}nav{gap:.8em}.donate{padding:.56em .74em}.brand small{font-size:.66em}}
+@media(max-width:365px){nav a:first-child{display:none}.info h2{font-size:1.3em}h1{font-size:1.76em}.address strong{letter-spacing:.07em}}
+@media(min-width:1000px) and (max-height:780px){.intro{padding:1.25em 0}.route{max-height:5.1em}header{padding:.86em 0}h1{font-size:2.7em}.info{padding:1em 1.25em 1.2em}.info p{margin:.45em 0 .85em}.view{aspect-ratio:3.45/1}.address{padding:1em 0}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><b>BX</b><span>Praha 12<small>World Simulator</small></span></div>
+<nav aria-label="O projektu">
+<a href="./metro/pruvodce/">Průvodce</a>
+<a href="https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads">GitHub</a>
+<a class="donate" href="https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/blob/main/PODPORA.md">DONATE</a>
+</nav>
+</header>
+<main>
+<div class="intro">
+<div>
+<p class="eyebrow">Webová beta · zdarma bez registrace</p>
+<h1>Kde dnes začneš?</h1>
+</div>
+<svg class="route" viewBox="0 0 430 96" fill="none" aria-hidden="true">
+<g stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#ffda87" d="M6 48h114l30-30h72l60 60h142"/>
+<path stroke="#70f5c7" d="M54 78h96l30-30h135l30-30h79"/>
+<path stroke="#ff795c" d="M102 18h18l60 60h42l60-60h33l60 60"/>
+</g>
+<g fill="#09131e" stroke="#f6fafc" stroke-width="3">
+<circle cx="6" cy="48" r="5"/><circle cx="54" cy="48" r="5"/><circle cx="102" cy="18" r="5"/>
+<circle cx="54" cy="78" r="5"/><circle cx="102" cy="78" r="5"/><circle cx="135" cy="33" r="6"/>
+<circle cx="165" cy="63" r="6"/><circle cx="201" cy="18" r="5"/><circle cx="201" cy="48" r="5"/>
+<circle cx="201" cy="78" r="5"/><circle cx="252" cy="48" r="9"/><circle cx="300" cy="78" r="5"/>
+<circle cx="330" cy="33" r="6"/><circle cx="375" cy="18" r="5"/><circle cx="375" cy="78" r="6"/>
+<circle cx="424" cy="18" r="5"/><circle cx="424" cy="78" r="5"/>
+</g></svg>
+</div>
+<div class="choices">
+<a id="metro" class="choice" href="./metro/" aria-labelledby="metro-title metro-play" aria-describedby="metro-text">
+<div class="view"><img src="./metro/pruvodce/rajska-nastupiste-horni.jpg" alt="Souprava u horního nástupiště na Rajské zahradě" width="984" height="554"></div>
+<div class="info">
+<h2 id="metro-title">Jen metro <small>Rychlý start</small></h2>
+<p id="metro-text">Vyjeď z Opatova na Háje nebo si vyber jinou linku, stanici a soupravu. Načtou se jen data pro metro.</p>
+<span class="play" id="metro-play">Spustit metro</span>
+</div></a>
+<a id="world" class="choice world" href="./metro/?world" aria-labelledby="world-title world-play" aria-describedby="world-text">
+<div class="view"><img src="./metro/pruvodce/jet-obzor.jpg" alt="Let s jetpackem nad Prahou 12" width="1920" height="1080"></div>
+<div class="info">
+<h2 id="world-title">Celé město <small>Plná verze</small></h2>
+<p id="world-text">Vyzkoušej všech 106 činností včetně metra. První spuštění stáhne asi 970 MB a zabere pár minut.</p>
+<span class="play" id="world-play">Spustit celé město</span>
+</div></a>
+</div>
+<div class="address">
+<strong>Oficiální adresa hry</strong>
+<a id="official" href="https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/">https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/</a>
+<button id="copy" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span aria-live="polite">Kopírovat odkaz</span></button>
+</div>
+<section class="about" aria-labelledby="about-title">
+<div><h2 id="about-title">O projektu BX Praha 12</h2>
+<p>Začni na kole v Modřanech, převezmi tramvaj nebo vzlétni z Točné. V simulátoru prozkoumáš město po svém. Na počítači můžeš hrát v Brave nebo si stáhnout hru pro Windows.</p></div>
+<div class="links">
+<a href="https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Stáhnout pro Windows</a>
+<a href="./metro/pruvodce/#pruvodce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>Všech 106 bodů SCORE</a>
+<a href="https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 5H3v16h16v-7m-6-11h8v8M21 3 9 15"/></svg>Projekt na GitHubu</a>
+<a href="https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 4h18v13H10l-6 4v-4H3zM12 7v5m0 1v2"/></svg>Nahlásit chybu</a>
+</div>
+</section>
+</main>
+<footer><span>BX Praha 12 World Simulator</span><a href="https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/blob/main/navody/instalace.md">Instalace na Windows</a><a href="https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/blob/main/navody/web.md">První spuštění</a><a href="./metro/credits/">Podklady a licence</a></footer>
+<script>
+const copy=document.getElementById('copy'),source=document.getElementById('official');
+if(navigator.clipboard){
+    copy.hidden=false;
+    const label=copy.querySelector('span'),prompt=label.textContent;
+    let timer;
+    copy.addEventListener('click',async()=>{
+        clearTimeout(timer);
+        try{
+            await navigator.clipboard.writeText(source.href);
+            label.textContent='Zkopírováno';
+        }catch{
+            const range=document.createRange(),selection=getSelection();
+            range.selectNodeContents(source);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            label.textContent='Stiskni Ctrl + C';
+        }
+        timer=setTimeout(()=>{label.textContent=prompt},3000);
+    });
+}
+</script>
+</body></html>
