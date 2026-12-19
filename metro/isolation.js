@@ -11,6 +11,13 @@ self.addEventListener('fetch', event => {
         headers.set('Cross-Origin-Opener-Policy', 'same-origin');
         headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
         const path = new URL(response.url).pathname;
+        // Fetch already decoded the HTTP envelope. Pages may gzip a file
+        // containing a second gzip stream. Cached loaders use this header
+        // to decide whether to skip decoding the application's stream.
+        if(path.endsWith('.gz.bin') && headers.has('Content-Encoding')){
+            headers.delete('Content-Encoding');
+            headers.delete('Content-Length');
+        }
         if (path.endsWith('.mjs')) headers.set('Content-Type', 'text/javascript');
         if (path.endsWith('.wasm')) headers.set('Content-Type', 'application/wasm');
         return new Response(response.body, {status:response.status, statusText:response.statusText, headers});

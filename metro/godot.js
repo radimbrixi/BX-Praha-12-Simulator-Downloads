@@ -334,7 +334,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 					return plain();
 				}
 				// 2dog: a host that sends Content-Encoding has the browser inflate the body already.
-				if (response.headers.get('Content-Encoding')) {
+				if (compressedSuffix !== '.gz.bin' && response.headers.get('Content-Encoding')) {
 					return consume(response);
 				}
 				const inflated = consume(new Response(response.body.pipeThrough(new DecompressionStream('gzip'))));
