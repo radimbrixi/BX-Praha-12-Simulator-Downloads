@@ -12,7 +12,7 @@ Při běžném nástupu hra vylosuje jednu z pěti stanic. Při svozu odpadu vž
 | Rádio Kvintesence | 6,25 % | Něco mi schází, Sen poznání, Bonboniéra a Anička |
 | Rádio Nash PopRock | 6,25 % | To se stává, Vánoční, Strach a Štíři |
 
-Ve verzi 0.26.12.18.1 znějí skladby EX’STYLE, Brixí a Kvintesence hlasitěji. Hra upravuje hlasitost pro každou skladbu zvlášť a tlumí nejhlasitější špičky. Rádio Dvanáct si zachovalo původní hlasitost. V [sanitce](sluzby.md#sanitka-na-čas) místo hudby uslyšíš vysílačku a krátké lekce první pomoci.
+Od verze 0.26.12.18.1 znějí skladby EX’STYLE, Brixí a Kvintesence hlasitěji. Hra upravuje hlasitost pro každou skladbu zvlášť a tlumí nejhlasitější špičky. Rádio Dvanáct si zachovalo původní hlasitost. V [sanitce](sluzby.md#sanitka-na-čas) místo hudby uslyšíš vysílačku a krátké lekce první pomoci.
 
 ## Ovládání
 
@@ -24,7 +24,7 @@ Ve verzi 0.26.12.18.1 znějí skladby EX’STYLE, Brixí a Kvintesence hlasitěj
 | **Alt** | Při držení můžeš klikat na tlačítka autorádia myší. |
 | **N** | Ztiší celou hru včetně rádia. |
 
-Přeladění i **PgDn** zapnou vypnuté rádio. Každá stanice si během hry pamatuje, kde jsi přestal poslouchat. Při chůzi, otevření mapy a nabídek, během výslechu, při zásahu, nakládce, nástupu cestujícího a zapnuté siréně rádio počká. Při návratu k řízení se přehrávání obnoví, pokud jsi rádio nevypnul.
+Přeladění i **PgDn** zapnou vypnuté rádio. Každá stanice si během hry pamatuje, kde jsi přestal poslouchat. Při chůzi, otevření mapy a nabídek, během výslechu, při zásahu, nakládce a zapnuté siréně rádio počká. Ve Windows se pauza týká také nástupu a výstupu v taxi. Ve [webové betě](web.md) při výměně cestujících stejná skladba hraje dál. Při návratu k řízení se přehrávání obnoví, pokud jsi rádio nevypnul.
 
 Na začátku [svozu objemného odpadu](sluzby.md#svoz-a-rozvoz) má před naladěnou stanicí přednost krátký speciál Rádia Dvanáct. Všech pět stanic fungují bez internetu. Nahrávky jsou součástí hry a při přehrávání se načítají přímo do paměti. Připojení potřebuješ jen k otevření videa nebo zdrojů zpráv.
 

@@ -1,7 +1,9 @@
 [← Domů](../README.md) · [Stažení a instalace](instalace.md) · [Metro a železnice](koleje.md) · [Služby](sluzby.md)
 
 # BX Praha 12 World Simulator
-## Průvodce verzí 0.26.12.18.1 pro Windows
+## Průvodce verzí 0.26.12.19.1 pro Windows
+
+[Hraní v prohlížeči](web.md) · [Doporučená cesta všemi 106 činnostmi se snímky](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/#pruvodce)
 
 [106 činností podle čísla](skore.md) · [192 úkolů a další trofeje](ukoly.md) · [Tankování](#tankování-a-zvuk-motoru) · [21 her v bytě 32](hry.md) · [Uložení postupu](#postup)
 

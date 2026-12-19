@@ -2,7 +2,7 @@
 
 # Zásahy, náklad a volný čas
 
-Vývojová alfa **0.26.12.18.1**. Zkratky pro výběr činnosti platí na úvodní obrazovce. Za jízdy otevři **F1** a vyber skupinu.
+Vývojová alfa **0.26.12.19.1**. Zkratky pro výběr činnosti platí na úvodní obrazovce. Za jízdy otevři **F1** a vyber skupinu.
 
 ## Sanitka na čas
 

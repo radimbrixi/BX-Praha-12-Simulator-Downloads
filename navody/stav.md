@@ -1,8 +1,14 @@
 [← Domů](../README.md) · [Stažení](instalace.md)
 
-# Co je ve vývojové alfě 0.26.12.18.1
+# Co je ve vývojové alfě 0.26.12.19.1
 
 Herní svět soustředí podrobné ulice a provozovny do Prahy 12. Do okolí pokračují vybrané silnice a železniční tratě. Metro pokrývá linky A, B, C a herní podobu plánované linky D. U části stanic je hranice světa u výstupních dveří. Stavba a provoz D ve hře jsou fikce podle návrhů.
+
+## Novinky 19. prosince
+
+- Při delším čekání na reakci uvidíš ukazatel načítání. U železničního posunu se nápověda pro plnou brzdu vejde do panelu.
+- Při průjezdu výhybkami a změnami průřezu tunelu v metru lépe uvidíš směr trati.
+- V [prohlížeči](web.md) si můžeš vedle samostatného metra vyzkoušet město. Načítání doprovází [průvodce se snímky a postupem pro každý bod SCORE](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/).
 
 ## Kontrolní jízdy
 
@@ -71,4 +77,4 @@ Při výstupu v patře bys měl vidět dvě okna a vlevo dveře ke schodům. Vra
 
 Do [nové připomínky](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new) napiš číslo verze, místo, směr jízdy, typ vozu, poslední stisknutou klávesu a výsledek, který jsi čekal. Pomůže snímek s viditelným názvem zastávky. U zvuku přidej, při jakém pohybu měl zaznít.
 
-**Číslování vydání** používá formát `0.RR.MM.DD.pořadí`. Úvodní 0 označuje vývojovou alfu. Číslo 0.26.12.18.1 patří prvnímu sestavení z 18. prosince 2026.
+**Číslování vydání** používá formát `0.RR.MM.DD.pořadí`. Úvodní 0 označuje vývojovou alfu. Číslo 0.26.12.19.1 patří prvnímu sestavení z 19. prosince 2026.

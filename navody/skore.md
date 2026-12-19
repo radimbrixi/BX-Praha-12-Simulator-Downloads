@@ -667,7 +667,7 @@ Devítka na druhé stránce tě posadí do **17. řady na sedadlo 7** u prostře
 
 Stiskni **mezerník**. Na plátně se spustí [vystoupení Radima Brixího v Česko Slovensko má talent 2011](https://www.youtube.com/watch?v=DLiYBNu5BEo). Porota mu vybrala z novin harmonogram přistavování kontejnerů. Uslyšíš, jak z něj vznikla písnička.
 
-Pro sledování potřebuješ internet a Microsoft Edge WebView2. Pokud přehrávač čeká na potvrzení, klikni na přehrávání na plátně. **Mezerník** zastaví a znovu pustí video. **Esc** ukončí projekci, **E** tě zvedne ze sedadla. Z kina odejdeš dveřmi za poslední řadou nebo přes **X**.
+Pro sledování potřebuješ internet. Ve Windows se video přehrává přes Microsoft Edge WebView2, ve [webové betě](web.md) přímo na plátně ve hře. Pokud přehrávač čeká na potvrzení, klikni na přehrávání na plátně. **Mezerník** zastaví a znovu pustí video. **Esc** ukončí projekci, **E** tě zvedne ze sedadla. Z kina odejdeš dveřmi za poslední řadou nebo přes **X**.
 
 ![Novinový song ze 17. řady v Kině Modřany](../snimky/kino.png)
 

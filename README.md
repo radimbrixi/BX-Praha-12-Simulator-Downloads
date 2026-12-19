@@ -1,16 +1,22 @@
 # BX Praha 12 World Simulator
 
-**Vývojová alfa · 0.26.12.18.1 · Windows x64 · Čeština**
+**Vývojová alfa · 0.26.12.19.1 · Windows x64 · Čeština**
 
-**[▶ Hrát metro v prohlížeči](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/)** &nbsp; · &nbsp; **[DONATE](PODPORA.md)**
+**[▶ Hrát celé město · webová beta](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world)** &nbsp; · &nbsp; **[▶ Hrát pouze metro](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/)** &nbsp; · &nbsp; **[DONATE](PODPORA.md)**
 
-Na počítači otevři odkaz a počkej na načtení hry. Při prvním spuštění se stránka jednou sama obnoví. V kabině na Opatově klikni do hry pro zvuk, klávesou **E** zavři dveře a podrž **W** pro rozjezd na Háje. Přes **F1 → L** vybereš linku, stanici a soupravu. Klávesou **I** otevřeš podporu vývoje.
+[**Obrázkový průvodce všemi 106 body SCORE**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/) · [První spuštění webu, ovládání a uložení](navody/web.md) · [Novinky ve vydání](navody/stav.md)
+
+**Celé město** si můžeš vyzkoušet na počítači v Brave. Při prvním spuštění se stránka jednou sama obnoví, stáhne přibližně **970 MB** a několik minut připravuje scénu. Při načítání si můžeš číst průvodce pod ukazatelem. Po dočtení stiskni nahoře **Hrát**. Když necháš průvodce být, hra se spustí sama. Kliknutím do hry povolíš zvuk. Pro kolo stiskni **1** a podrž **W**, mapu otevřeš přes **M** a další činnosti přes **F1**. Skóre se ukládá v prohlížeči.
+
+**Samostatné metro** načte jen data potřebná pro metro. V kabině na Opatově klikni do hry pro zvuk, klávesou **E** zavři dveře a podrž **W** pro rozjezd na Háje. Přes **F1 → L** vybereš linku, stanici a soupravu. Klávesou **I** otevřeš podporu vývoje.
+
+[Nahlásit chybu v betě](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new) · Připiš prosím prohlížeč, místo ve hře a kroky, po kterých se chyba objevila. Pomůže i snímek obrazovky bez osobních údajů.
 
 **Upozornění pro Windows 11.** Smart App Control může při startu zablokovat knihovnu hry. Pokud k tomu dojde, nech ochranu zapnutou. [Testovací MSI a známá omezení](navody/instalace.md#testovací-instalátor-msi) najdeš v návodu.
 
 Vyjeď ze Sofijského náměstí na kole, převezmi tramvaj a v Libuši dojdi na nástupiště metra D. Na Pankráci můžeš přestoupit na C nebo v Krči pokračovat jako strojvedoucí. Hra spojuje průzkum Prahy 12 s řízením vozidel, přepravou cestujících, prací městských služeb a létáním z Točné.
 
-**[Stáhnout hru pro Windows · ZIP 1,82 GB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.18.1/BX-Praha-12-Simulator-0.26.12.18.1-Windows-x64.zip)** &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases) &nbsp; · &nbsp; [Instalace na Windows](navody/instalace.md)
+**[Stáhnout hru pro Windows · ZIP 1,82 GB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.19.1/BX-Praha-12-Simulator-0.26.12.19.1-Windows-x64.zip)** &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases) &nbsp; · &nbsp; [Instalace na Windows](navody/instalace.md)
 
 **[DONATE · Podpoř autora našeho Matrixu](PODPORA.md)** &nbsp; · &nbsp; [Podmínky hraní](LICENSE.md) &nbsp; · &nbsp; [Autoři a zdroje](CREDITS.md)
 
@@ -48,7 +54,7 @@ Pro první bod stačí zkusit jednu činnost. Například v Plovdivské se zapo�
 
 ## První spuštění
 
-1. Balíček si stáhni bez přihlášení. V [Assets u vydání 0.26.12.18.1](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.18.1) vyber **BX-Praha-12-Simulator-0.26.12.18.1-Windows-x64.zip**. Automatický archiv „Source code“ obsahuje zdejší návody a obrázky.
+1. Balíček si stáhni bez přihlášení. V [Assets u vydání 0.26.12.19.1](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.19.1) vyber **BX-Praha-12-Simulator-0.26.12.19.1-Windows-x64.zip**. Automatický archiv „Source code“ obsahuje zdejší návody a obrázky.
 2. V Průzkumníku zvol **Extrahovat vše** do nové zapisovatelné složky. Nech pohromadě všechny rozbalené složky včetně `Game`, `Runtime` a skryté složky `.data`. Po rozbalení zabírá hra asi 1,93 GB. Godot i .NET jsou uvnitř balíčku. Při prvním spuštění může Windows potřebovat internet pro ověření podpisu.
 3. Dvojklikem spusť **BX Praha 12 Simulator.cmd**. Při prvním načtení dej hře čas na sestavení ulic. V titulku vývojové verze se může objevit „DEBUG“.
 4. **Enter** začne na Sofijském náměstí. **F1** otevře rozcestník. **← →** mění skupinu, **↑ ↓** vybírá činnost a **Enter** ji spustí. Aktuální ovládání zobrazíš přes **Esc**.
