@@ -47,6 +47,38 @@ output { display:block }
 p { color:#b6c8d6; line-height:1.75; margin-top:14px }
 kbd { color:white; border:1px solid #66798d; border-radius:4px; font:bold 15px monospace; padding:2px 7px }
 footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5e0e9 }
+#boot.city { grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr); place-items:stretch }
+.city iframe { width:100%; height:100%; border:0; color-scheme:dark }
+.city section { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto;
+    grid-template-areas:'brand status number play' 'brand bar bar play' 'credits bar bar play';
+    gap:2px 22px; align-items:center; width:100%; padding:14px clamp(18px,4vw,112px) 18px; border-bottom:1px solid #334351 }
+.city header { grid-area:brand; font-size:12px; letter-spacing:.09em }
+.city header strong { font-size:21px }
+.city #donate { font-size:12px; padding:7px 12px }
+.city h1, .city .loading > span { display:none }
+.city .loading { grid-area:number; margin:0 }
+.city .track { grid-area:bar }
+.city p { grid-area:status; margin:0; font-size:15px; line-height:1.35; overflow-wrap:anywhere }
+.city footer { grid-area:credits; margin:1px 0 0; font-size:12px }
+.city footer a { color:#b6c8d6 }
+#enter { grid-area:play; color:#0b1520; font:700 17px 'Segoe UI',sans-serif; border:0;
+    padding:12px 24px; background:#67f9c2; cursor:pointer; border-radius:6px }
+#enter:hover,#enter:focus-visible { background:white }
+.city.ready .track::after { display:none }
+@media (max-width:970px) {
+    .city section { grid-template-columns:minmax(0,1fr) auto auto;
+        grid-template-areas:'brand brand play' 'status number play' 'bar bar play'; gap:5px 12px; padding:10px 16px 13px }
+    .city footer { grid-area:brand; justify-self:end; margin-right:100px }
+    .city p { font-size:14px }
+}
+@media (max-width:650px) {
+    .city section { grid-template-columns:minmax(0,1fr) auto;
+        grid-template-areas:'brand brand' 'status number' 'bar bar' 'credits play'; padding:9px 13px; gap:4px 8px }
+    .city header { font-size:11px; gap:6px; letter-spacing:.04em }
+    .city footer { grid-area:credits; margin:0; justify-self:start }
+    #enter { padding:7px 14px; font-size:15px }
+    .city p { font-size:13px }
+}
 </style>
 <canvas id="canvas" tabindex="0" aria-label="Simulátor metra Praha"></canvas>
 <div id="busy" hidden role="status">Načítám…</div>
@@ -170,6 +202,18 @@ async function play() {
     const args = ['--audio-output-latency','60'];
     const options = new URLSearchParams(location.search);
     const world = options.has('world') && document.querySelector('meta[name=world-assets]')?.content;
+    let reading=false;
+    const enter=document.createElement('button');
+    function startPlaying(){
+        boot.remove();
+        canvas.inert=false;
+        canvas.focus();
+        window.removeEventListener('message',onReading);
+    }
+    function onReading(event){
+        if(event.origin===location.origin && event.source===boot.querySelector('#guide')?.contentWindow &&
+           event.data==='bx-guide-reading')reading=true;
+    }
     const precompressedSuffix = document.querySelector('meta[name=packed]')?.content || '';
     if (world || options.has('telemetry')) args.push('--');
     if (world) {
@@ -180,6 +224,19 @@ async function play() {
         boot.querySelector('header').childNodes[1].textContent=' BX PRAHA 12  /  MĚSTO ';
         boot.querySelector('h1').textContent='Modřany';
         boot.querySelectorAll('footer span').forEach(span=>span.remove());
+        boot.classList.add('city');
+        canvas.inert=true;
+        enter.id='enter';
+        enter.textContent='Hrát ▶';
+        enter.hidden=true;
+        enter.onclick=startPlaying;
+        boot.querySelector('section').append(enter);
+        const guide=document.createElement('iframe');
+        guide.id='guide';
+        guide.title='Co se dá hrát a jak získat všech 106 bodů SCORE';
+        guide.src='./pruvodce/';
+        window.addEventListener('message',onReading);
+        boot.append(guide);
         statusText.textContent='Načítám herní prostředí…';
     }
     if (options.has('telemetry')) {
@@ -198,7 +255,13 @@ async function play() {
         clearInterval(refresh);
         clearInterval(pulse);
         if(success){paintProgress(true);statusText.textContent='Připraveno';}
-        setTimeout(()=>{boot.remove();canvas.focus();},success?160:0);
+        setTimeout(()=>{
+            if(success && world && reading){
+                boot.classList.add('ready');
+                enter.hidden=false;
+                statusText.textContent='Hra je připravená. Můžeš číst dál.';
+            }else startPlaying();
+        },success?160:0);
     };
     const stages={
         SKY:[.21,.34,22000,'Načítám terén a ulice'],
@@ -210,7 +273,7 @@ async function play() {
         VIEW:[.97,1,18000,'Vykresluji úvodní pohled']
     };
     let phase='Připravuji město';
-    const engine = new Engine({executable:'godot',canvasResizePolicy:2,focusCanvas:true,args,fileSizes,precompressedSuffix,
+    const engine = new Engine({executable:'godot',canvasResizePolicy:2,focusCanvas:!world,args,fileSizes,precompressedSuffix,
         persistentPaths:world?['/userfs','/Saves']:['/userfs'],
         onPrint(...line) {
             const message=line.join(' ').trim();
