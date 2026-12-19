@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="cs">
 <meta charset="utf-8">
+<meta name="packed" content=".gz.bin">
+<meta name="world-assets" content="./world/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BX Praha 12 · Metro</title>
 <link rel="icon" href="data:,">
@@ -18,25 +20,115 @@ h1 { display:flex; align-items:center; margin:28px 0 16px; font-size:clamp(34px,
 h1 span { flex:1; height:5px; background:#e33242; margin:10px 26px 0; position:relative }
 h1 span:before, h1 span:after { content:''; position:absolute; border:4px solid #e33242; width:10px; height:10px; border-radius:50%; top:-7px; background:#fff }
 h1 span:before { left:-6px } h1 span:after { right:-6px }
-progress { display:block; width:100%; height:5px; accent-color:#ed4b54 }
+.track { position:relative; border-radius:6px; overflow:hidden; background:#344755 }
+progress { display:block; width:100%; height:10px; appearance:none; border:none; background:transparent; accent-color:#ed4b54 }
+progress::-webkit-progress-bar { background:transparent }
+progress::-webkit-progress-value { background:#ed4b54 }
+progress::-moz-progress-bar { background:#ed4b54 }
+/* The compositor keeps this highlight moving during shader compilation.
+   The solid fill and accessible value still follow the same estimate. */
+.track::after { content:''; position:absolute; inset:0 auto 0 0; width:30%;
+    background:linear-gradient(100deg,transparent,#ffffff73,transparent);
+    animation:pulse 1.65s linear infinite; will-change:transform }
+@keyframes pulse { from { transform:translateX(-100%) } to { transform:translateX(334%) } }
+@media (prefers-reduced-motion:reduce) { .track::after { display:none; animation:none } }
+#busy { position:fixed; z-index:1; top:12%; left:50%; transform:translateX(-50%); pointer-events:none;
+    background:#101a25; color:white; padding:11px 20px; border-radius:9px; font-weight:600 }
+#busy::before { content:''; display:inline-block; vertical-align:middle; width:15px; height:15px;
+    border:3px solid #405461; border-top-color:#67f9c2; border-radius:50%; margin-right:12px; animation:turn .8s linear infinite }
+@keyframes turn { to { transform:rotate(360deg) } }
+@media (prefers-reduced-motion:reduce) { #busy::before { animation:none } }
+.loading { display:flex; align-items:baseline; gap:16px; justify-content:space-between; margin-bottom:9px }
+.loading > span { color:#b6c8d6; font-size:14px }
+.readout { position:relative; overflow:hidden; width:6em; text-align:right; color:#67f9c2;
+    font-size:21px; line-height:28px; font-weight:650; font-variant-numeric:tabular-nums }
+output { display:block }
+.readout > span { position:absolute; inset:0 0 auto; white-space:pre; pointer-events:none }
 p { color:#b6c8d6; line-height:1.75; margin-top:14px }
 kbd { color:white; border:1px solid #66798d; border-radius:4px; font:bold 15px monospace; padding:2px 7px }
 footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5e0e9 }
 </style>
 <canvas id="canvas" tabindex="0" aria-label="Simulátor metra Praha"></canvas>
+<div id="busy" hidden role="status">Načítám…</div>
 <main id="boot">
   <section>
     <header><strong>C</strong> BX PRAHA 12 &nbsp; / &nbsp; METRO <a id="donate" href="https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/blob/main/PODPORA.md" target="_blank" rel="noopener noreferrer">DONATE</a></header>
     <h1>Opatov <span aria-hidden="true"></span> Háje</h1>
-    <progress aria-label="Načítání"></progress>
+    <div class="loading"><span>Odhad průběhu</span><div class="readout"><output aria-live="off">0,00 %</output><span aria-hidden="true"></span></div></div>
+    <div class="track"><progress aria-label="Načítání" max="100" value="0"></progress></div>
     <p role="status">Načítám soupravu M1 a trať…</p>
     <footer><span><kbd>E</kbd> Dveře</span><span><kbd>W</kbd> Rozjezd</span><span><kbd>S</kbd> Brzda</span><span><kbd>M</kbd> Plán jízdy</span><a href="./credits/" target="_blank" rel="noopener" style="color:inherit">Podklady a licence</a></footer>
     <noscript>Ke spuštění hry je potřeba JavaScript.</noscript>
   </section>
 </main>
-<script src="godot.js"></script>
+<script defer src="godot.js"></script>
 <script>
 const boot = document.querySelector('#boot'), bar = boot.querySelector('progress'), statusText = boot.querySelector('p');
+const percent=boot.querySelector('output');
+function displayProgress(work) {
+    const p=Math.max(0,Math.min(1,work));
+    return p<=.2 ? p*400 : 80+(p-.2)*25;
+}
+// Anchor each phase to a real loader event. Between milestones the estimate
+// approaches the next boundary without crossing it, even on a very slow GPU.
+let work=0,base=0,anchor=0,ceiling=.015,phaseStart=performance.now(),duration=4000;
+const digits=percent.nextElementSibling;
+let animation,renewAt=0;
+function estimate(now){
+    const elapsed=Math.max(0,now-phaseStart);
+    return Math.max(work,base+(ceiling-base)*elapsed/(duration+elapsed));
+}
+const shown=p=>Math.min(99.99,displayProgress(p));
+const format=value=>value.toFixed(2).replace('.',',')+' %';
+function stopDigits(){
+    if(!animation)return;
+    animation.cancel();
+    animation=null;
+    digits.textContent='';
+    percent.style.opacity='';
+    renewAt=0;
+}
+// When WebGL owns the main thread, setInterval may miss several seconds.
+// Schedule the very same estimates on the compositor, one row per tick.
+// Only a real loader event can advance to the next stage or show 100%.
+function animateDigits(now){
+    if(!digits.animate || now-phaseStart<240 || now<renewAt)return;
+    const count=120,tick=150;
+    const rows=Array.from({length:count+1},(_,i)=>format(shown(estimate(now+i*tick))));
+    stopDigits();
+    digits.textContent=rows.join('\n');
+    animation=digits.animate([{transform:'translateY(0)'},{transform:'translateY(-'+count*28+'px)'}],
+        {duration:count*tick,easing:'steps('+count+',end)',fill:'forwards'});
+    percent.style.opacity=0;
+    renewAt=now+count*tick/2;
+}
+function advance(minimum,limit,ms){
+    if(minimum<anchor || (minimum===anchor && limit===ceiling))return;
+    const now=performance.now();
+    work=estimate(now);
+    stopDigits();
+    anchor=minimum;
+    base=Math.max(minimum,work);
+    ceiling=limit;
+    duration=ms;
+    phaseStart=now;
+    paintProgress();
+}
+function paintProgress(complete=false){
+    const now=performance.now();
+    work=complete?1:estimate(now);
+    const value=complete?100:shown(work);
+    bar.value=value;
+    percent.textContent=format(value);
+    if(complete)stopDigits();else animateDigits(now);
+}
+const refresh=setInterval(paintProgress,80);
+function progressError(){
+    clearInterval(refresh);
+    stopDigits();
+    document.querySelector('.loading')?.remove();
+    bar.parentElement.remove();
+}
 // A key released in another tab will never send keyup to the game canvas.
 const canvas = document.querySelector('#canvas'), held = new Map();
 canvas.addEventListener('keydown', e => held.set(e.code, e), true);
@@ -77,34 +169,117 @@ async function play() {
     }
     const args = ['--audio-output-latency','60'];
     const options = new URLSearchParams(location.search);
+    const world = options.has('world') && document.querySelector('meta[name=world-assets]')?.content;
+    const precompressedSuffix = document.querySelector('meta[name=packed]')?.content || '';
+    if (world || options.has('telemetry')) args.push('--');
+    if (world) {
+        args.push('--world');
+        document.title='BX Praha 12 · Modřany';
+        canvas.setAttribute('aria-label','Simulátor Prahy 12');
+        boot.querySelector('header').firstChild.textContent='12';
+        boot.querySelector('header').childNodes[1].textContent=' BX PRAHA 12  /  MĚSTO ';
+        boot.querySelector('h1').textContent='Modřany';
+        boot.querySelectorAll('footer span').forEach(span=>span.remove());
+        statusText.textContent='Načítám herní prostředí…';
+    }
     if (options.has('telemetry')) {
-        args.push('--','--metro-telemetry');
+        args.push('--metro-telemetry');
         if (options.has('audio-stall')) args.push('--metro-audio-stall');
     }
     if (!window.Engine) throw Error('Nelze načíst herní modul. Otevři stránku přes HTTP.');
     const missing = Engine.getMissingFeatures({threads:true});
     if (missing.length) throw Error(missing.join(', '));
     const fileSizes = await fetch('twodog.sizes.json').then(r=>r.ok ? r.json() : {});
-    const engine = new Engine({executable:'godot',canvasResizePolicy:2,focusCanvas:true,args,fileSizes,
+    let loadingWorld=false,startedAt=0,pulse,finished=false,actionTimer;
+    const busy=document.querySelector('#busy');
+    const show = (success=true) => {
+        if(finished)return;
+        finished=true;
+        clearInterval(refresh);
+        clearInterval(pulse);
+        if(success){paintProgress(true);statusText.textContent='Připraveno';}
+        setTimeout(()=>{boot.remove();canvas.focus();},success?160:0);
+    };
+    const stages={
+        SKY:[.21,.34,22000,'Načítám terén a ulice'],
+        BUILDINGS:[.34,.46,16000,'Připravuji budovy'],
+        SURFACES:[.46,.60,22000,'Připravuji povrchy a značení'],
+        TRAFFIC:[.60,.76,34000,'Připravuji dopravu'],
+        DISTRICT:[.76,.86,14000,'Sestavuji okolí'],
+        BUILT:[.86,.97,95000,'Vykresluji ulice a vozidla'],
+        VIEW:[.97,1,18000,'Vykresluji úvodní pohled']
+    };
+    let phase='Připravuji město';
+    const engine = new Engine({executable:'godot',canvasResizePolicy:2,focusCanvas:true,args,fileSizes,precompressedSuffix,
+        persistentPaths:world?['/userfs','/Saves']:['/userfs'],
+        onPrint(...line) {
+            const message=line.join(' ').trim();
+            if(world && message==='WORLD ACTION'){
+                clearTimeout(actionTimer);
+                actionTimer=setTimeout(()=>{if(!boot.isConnected)busy.hidden=false;},230);
+                return;
+            }
+            if(world && message==='WORLD DRAWN'){
+                clearTimeout(actionTimer);
+                busy.hidden=true;
+                return;
+            }
+            console.log(...line);
+            if(world && message.startsWith('WORLD ')){
+                const stage=stages[message.slice(6)];
+                if(stage){advance(...stage);phase=stage[3];}
+                if(message==='WORLD READY' || message==='WORLD FAILED')show(message==='WORLD READY');
+            }
+        },
         onProgress(done,total) {
-            if (total>0) { bar.max=total; bar.value=done; }
-            if (done===total && total>0) statusText.textContent='Připravuji kabinu na Opatově…';
+            if(loadingWorld)return;
+            if (total>0) {
+                const part=Math.min(1,done/total);
+                advance(part*(world?.04:.2),world?.05:part===1?1:.2,world?7000:12000);
+            }
+            if (done===total && total>0) statusText.textContent=world?'Připravuji město…':'Připravuji kabinu na Opatově…';
         }});
-    const show = () => { boot.remove(); canvas.focus(); };
-    if (Engine.reportsFrames) {
+    if (!world && Engine.reportsFrames) {
         window.addEventListener('2dog:frame',function frame(event) {
             if (event.detail<3) return;
             window.removeEventListener('2dog:frame', frame);
             show();
         });
     }
-    await engine.startGame({});
-    if (!Engine.reportsFrames) show();
+    if (world) {
+        const {mountWorld}=await import('./World.mjs');
+        const {createCinema}=await import('./Cinema.mjs');
+        window.bxCinema=createCinema(canvas);
+        await engine.init('godot');
+        loadingWorld=true;
+        await mountWorld(engine,world,(done,total)=>{
+            advance(.05+.15*done/total,.20,25000);
+            statusText.textContent='Načítám město · '+Math.round(done/1e6)+' z '+Math.round(total/1e6)+' MB';
+        });
+        advance(.20,.21,5000);
+        startedAt=performance.now();
+        pulse=setInterval(()=>{
+            const seconds=Math.floor((performance.now()-startedAt)/1000);
+            statusText.textContent=phase+' · '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+            if(options.has('telemetry') && seconds%15===0)
+                console.log('WORLD HEAP',seconds,engine.rtenv?.HEAPU8?.buffer.byteLength);
+        },1000);
+        statusText.textContent='Připravuji terén, ulice a dopravu…';
+    }
+    try { await engine.startGame({}); }
+    catch(error) { clearInterval(pulse); throw error; }
+    if (!world && !Engine.reportsFrames) show();
+    if(world){
+        const sync=()=>engine.rtenv?.FS?.syncfs(false,error=>{if(error)console.error(error);});
+        window.addEventListener('pagehide',sync);
+        document.addEventListener('visibilitychange',()=>{if(document.hidden)sync();});
+        setInterval(()=>{if(!document.hidden && !boot.isConnected)sync();},10000);
+    }
 }
-play().catch(error=>{
+window.addEventListener('DOMContentLoaded',()=>play().catch(error=>{
     console.error(error);
-    bar.remove();
-    statusText.textContent='Metro se nepodařilo spustit. '+error.message;
-});
+    progressError();
+    statusText.textContent='Hru se nepodařilo spustit. '+error.message;
+}),{once:true});
 </script>
 </html>
