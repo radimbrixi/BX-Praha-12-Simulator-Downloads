@@ -2,9 +2,9 @@
 
 **Vývojová alfa · 0.26.12.19.1 · Windows x64 · Čeština**
 
-**[▶ Hrát celé město · webová beta](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world)** &nbsp; · &nbsp; **[▶ Hrát pouze metro](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/)** &nbsp; · &nbsp; **[DONATE](PODPORA.md)**
+**[Oficiální stránka hry](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/)** &nbsp; · &nbsp; **[▶ Hrát celé město · webová beta](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world)** &nbsp; · &nbsp; **[▶ Hrát pouze metro](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/)** &nbsp; · &nbsp; **[DONATE](PODPORA.md)**
 
-[**Obrázkový průvodce všemi 106 body SCORE**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/) · [První spuštění webu, ovládání a uložení](navody/web.md) · [Novinky ve vydání](navody/stav.md)
+[**Obrázkový průvodce všemi 106 body SCORE**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/) · [Průvodce SCORE ke stažení · HTML · 28,4 MB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.19.1/BX-Praha-12-Pruvodce-SCORE-0.26.12.19.1.html) · [První spuštění webu, ovládání a uložení](navody/web.md) · [Novinky ve vydání](navody/stav.md)
 
 **Celé město** si můžeš vyzkoušet na počítači v Brave. Při prvním spuštění se stránka jednou sama obnoví, stáhne přibližně **970 MB** a několik minut připravuje scénu. Při načítání si můžeš číst průvodce pod ukazatelem. Po dočtení stiskni nahoře **Hrát**. Když necháš průvodce být, hra se spustí sama. Kliknutím do hry povolíš zvuk. Pro kolo stiskni **1** a podrž **W**, mapu otevřeš přes **M** a další činnosti přes **F1**. Skóre se ukládá v prohlížeči.
 
@@ -32,7 +32,7 @@ Na úvodu zvol **C** pro volnou jízdu autem a potvrď model přes **Enter**. P�
 
 **Zkus Trabant přes F1 → C → 8.** Klávesou **PgUp** vypni rádio a poslechni si hlasitější motor. U stojanu stiskni **G**. [Speciál a olej 2T](navody/pruvodce.md#tankování-a-zvuk-motoru) tečou dvěma hadicemi do jedné pistole. V návodu najdeš také zkratky pro Wartburg, Brouka, Škodu 120 a Formana.
 
-V **F1** začínáš ve skupině **Pěšky a po okolí**. Stiskni **PgDn**. Na druhé stránce tě **1** zavede [ke koním](navody/pruvodce.md#vyjížďka-alejí), **8** k [šipkám v Pomeranči](navody/skore.md#71-šipky--club-bar-pomeranč) a **9** do [Kina Modřany](navody/skore.md#72-kino-modřany--radim-brixí). V 17. řadě spusť vystoupení z ČSMT mezerníkem.
+V **F1** začínáš ve skupině **Pěšky a po okolí**. Stiskni **PgDn**. Na druhé stránce tě **1** zavede [ke koním](navody/pruvodce.md#vyjížďka-alejí), **8** k [šipkám v Pomeranči](navody/skore.md#71-šipky--club-bar-pomeranč) a **9** do [Kina Modřany](navody/skore.md#72-kino-modřany). V 17. řadě spusť projekci **mezerníkem**.
 
 [Jak přistát s vrtulníkem](navody/pruvodce.md#přistání-s-vrtulníkem) · [Kde předat pacienta](navody/pruvodce.md#sanitkou-na-polikliniku) · [Jak se setkat s guruem](navody/pruvodce.md#jak-se-setkat-s-guruem) · [Výhled od kostela](navody/pruvodce.md#lavička-a-modlitba-za-všechny)
 
@@ -113,7 +113,7 @@ Po [radnici](navody/mesto.md#schody-na-radnici) teď můžeš chodit po schodech
 ## Co vyzkoušet v této alfě
 
 - [Autorádio](navody/radio.md) přepínej čárkou a tečkou. Rádio EX’STYLE má 23 skladeb. Rádio Brixí hraje cyklus Fortep a dvě části Mystické mše. Na Rádiu Kvintesence uslyšíš čtyři české písně kapely. Pátá stanice, Rádio Nash PopRock, začíná skladbou *To se stává*.
-- Zkus **Delete → 1**. Při svozu objemného odpadu uslyšíš speciál o soutěži Česko Slovensko má talent. [Pepa a Venca](navody/sluzby.md#svoz-a-rozvoz) za jízdy komentují zatáčky a výmoly.
+- Zkus **Delete → 1**. Při svozu objemného odpadu si poslechni speciální vysílání. [Pepa a Venca](navody/sluzby.md#svoz-a-rozvoz) za jízdy komentují zatáčky a výmoly.
 
 - [Plovdivská 3266](navody/mesto.md#plovdivská-3266) má oba vchody. Přivolej si osobní výtah, poslechni si změny pater a z okna v desátém se podívej do dvora. Nákladním se svez do sklepa.
 - [V metru](navody/koleje.md#pohled-strojvedoucího) porovnej odjezdové hodiny, zrcátko a dva záběry z nástupiště. Projdi obě patra Rajské zahrady a vyzkoušej přestup na Můstku.

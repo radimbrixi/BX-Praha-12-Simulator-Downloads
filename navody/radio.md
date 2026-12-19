@@ -75,10 +75,8 @@ Po každé písničce uslyšíš Báru a Ondru. Po vyčerpání všech čtyř sk
 
 V každém rozhovoru zazní skutečná zajímavost a vymyšlená pointa. Po krátké pauze druhý hlas upřesní **kdy a kde se událost stala a jak ji dohledat**. U průběžných dějů uslyšíš rok zahájení nebo zveřejnění zprávy. Vedle autorádia najdeš místo, datum, zdroj i vyhledávací dotaz v původním pravopisu.
 
-## Novinový song
+## Speciál při svozu
 
-**Delete → 1** vybere svoz objemného odpadu. V roce 2011 porota soutěže *Česko Slovensko má talent* vybrala Radimovi z novin [harmonogram přistavování kontejnerů](https://www.lupa.cz/tiskove-zpravy/sedmy-dil-csmt/). Radim ho zhudebnil přímo na pódiu.
-
-Herní moderátor připomene příběh při začátku okruhu. Podrž **Alt** a klikni na **Talent 2011 / Otevřít YouTube**. Hra se pozastaví a otevře [oficiální video vystoupení](https://www.youtube.com/watch?v=DLiYBNu5BEo) v prohlížeči. Pokud chceš projekci přímo ve hře, zamiř do [Kina Modřany](skore.md#72-kino-modřany--radim-brixí). V obou případech potřebuješ internet.
+Přes **Delete → 1** vyber svoz objemného odpadu. Při výjezdu si nech zapnuté rádio. Moderátor tě provede začátkem okruhu. Pokud se chceš podívat na odkaz z vysílání, podrž **Alt** a klikni na něj. Hra se pozastaví a video se otevře v prohlížeči.
 
 ![Speciál při svozu objemného odpadu](../snimky/radio-svoz.png)

@@ -2,7 +2,9 @@
 
 # Praha 12 v prohlížeči
 
-[**Spustit město**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world) · [**Spustit metro**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/) · [**Prohlédnout snímky a návod bez načítání hry**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/)
+[**Oficiální rozcestník**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/) · [**Spustit město**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world) · [**Spustit metro**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/) · [**Prohlédnout snímky a návod bez načítání hry**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/)
+
+[Stáhnout návod ke všem 106 bodům SCORE · HTML · 28,4 MB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.19.1/BX-Praha-12-Pruvodce-SCORE-0.26.12.19.1.html). Soubor si ulož a otevři v prohlížeči. Všech 122 snímků je uvnitř, takže při čtení nepotřebuješ internet. Kliknutím na obrázek u jednotlivých kroků ho zvětšíš. Klávesou **Esc** se vrátíš k textu.
 
 ## První spuštění
 

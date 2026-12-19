@@ -32,7 +32,7 @@ Na úvodní obrazovce zvol **C** a potvrď auto klávesou **Enter**. K rozjezdu 
 
 ## Kino a výuka jazyků
 
-Pro video v [Kině Modřany](skore.md#72-kino-modřany--radim-brixí) a web Dente di Leone na počítači přes **F2 → 2** potřebuješ internet a **Microsoft Edge WebView2 Runtime**. Pokud obě služby fungují, nic nedoinstalovávej.
+Pro video v [Kině Modřany](skore.md#72-kino-modřany) a web Dente di Leone na počítači přes **F2 → 2** potřebuješ internet a **Microsoft Edge WebView2 Runtime**. Pokud obě služby fungují, nic nedoinstalovávej.
 
 Pokud hra hlásí chybějící WebView2, ukonči ji. Ve složce hry spusť přibalený instalátor **Runtime/MicrosoftEdgeWebView2RuntimeInstallerX64.exe**, dokonči instalaci a znovu spusť hru. U instalace přes MSI najdeš složku `Runtime` v `%LOCALAPPDATA%\Programs\BX Praha 12 Simulator`. Jde o ruční zálohu pro počítače bez WebView2. Ochrany Windows nevypínej. Když je nedostupný samotný jazykový web, můžeš si [procvičit slovíčka bez internetu](hry.md#výuka-jazyků-a-procvičování-bez-internetu).
 

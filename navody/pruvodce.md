@@ -7,7 +7,7 @@
 
 [106 činností podle čísla](skore.md) · [192 úkolů a další trofeje](ukoly.md) · [Tankování](#tankování-a-zvuk-motoru) · [21 her v bytě 32](hry.md) · [Uložení postupu](#postup)
 
-**Chceš si hned vyzkoušet novinky?** Stiskni **F1**, vyber **Pěšky a po okolí** a stiskni **PgDn**. První tři čísla tě vezmou ke koním, další dvě do kostelů. Šestka vede do Nečovy, sedmička ke strojovně výtahů a **8** tě postaví k terči v [Club Baru Pomeranč](skore.md#71-šipky--club-bar-pomeranč). Přes **E** si zahraješ šipky. **9** vede do [Kina Modřany](skore.md#72-kino-modřany--radim-brixí). V 17. řadě stiskni mezerník a uvidíš vystoupení Radima Brixího z ČSMT. Do Plovdivské na návštěvu se dostaneš devítkou z první stránky. Tam začíná i cesta [za guruem](#jak-se-setkat-s-guruem).
+**Chceš si hned vyzkoušet novinky?** Stiskni **F1**, vyber **Pěšky a po okolí** a stiskni **PgDn**. První tři čísla tě vezmou ke koním, další dvě do kostelů. Šestka vede do Nečovy, sedmička ke strojovně výtahů a **8** tě postaví k terči v [Club Baru Pomeranč](skore.md#71-šipky--club-bar-pomeranč). Přes **E** si zahraješ šipky. **9** vede do [Kina Modřany](skore.md#72-kino-modřany). Až se v 17. řadě usadíš, stiskni **mezerník**. Do Plovdivské na návštěvu se dostaneš devítkou z první stránky. Tam začíná i cesta [za guruem](#jak-se-setkat-s-guruem).
 
 ![Úvodní obrazovka hry](../snimky/online-uvod.png)
 
@@ -18,7 +18,7 @@
 3. V **F1** začínáš na **Pěšky a po okolí**. Dál následují **Ulice a rozvoz**, **Auta**, **Náklaďáky a kamiony**, **Vlaky**, **Kolo a motorka**, **Metro** a **Létání**. Na konci seznamu jsou **Úřady**. Tlačítka **← →** mění skupinu, u vícestránkového výpisu **↑ ↓** vedle počtu stránek listují stejně jako **PgUp / PgDn**. Můžeš také přetáhnout jezdec vpravo, kliknout do jeho dráhy nebo zvolit **Další strana** pod posledním řádkem. Na konci se spodní tlačítko změní na **Zpět o stranu**. Na klávesnici vybereš řádek šipkami nahoru a dolů. Čísla **1–9** platí pro viditelnou stránku. Spuštěním nové činnosti opustíš rozehranou.
 4. V autě přepínej stanice čárkou a tečkou. Na **Rádiu Nash PopRock** začni skladbou *To se stává*. Přes **Esc** si prohlédneš ovládání aktuální činnosti.
 
-![Druhá stránka pěších aktivit. Pod číslem 8 jsou šipky, pod 9 kino a dole je tlačítko na třetí stranu.](../snimky/rozcestnik.png)
+![První stránka pěších aktivit v rozcestníku F1. Klávesou PgDn přejdeš na další stránku.](../snimky/rozcestnik.png)
 
 ## Tankování a zvuk motoru
 
@@ -160,4 +160,4 @@ Přes **Ctrl + U** otevři služby. **R** znovu zkontroluje verzi. Když je dost
 
 Na hlavní obrazovce je pod **Ctrl + U** také volba statistik. Výchozí stav je **Zapnuto**. Hra odesílá náhodné ID instalace, verzi, počet spuštění, odehraný čas a odznaky včetně dříve získaných. **S** hlášení vypne nebo znovu zapne. Místní skóre zůstane.
 
-**Dobrovolná podpora.** Přes **I** otevřeš nabídku **450 Kč**. Dvě sekundy po úvodním proslovu se objeví duhové tlačítko. Až po kliknutí nebo přes **Tab** uvidíš druhý QR kód na **999 Kč** za tři příspěvky najednou. Po slově „kalkulačku“ následují tři sekundy ticha, povzbuzení a návod. Pro jinou částku vyber na této obrazovce **B · Vlastní částka**. V mobilním bankovnictví načti nový QR kód, zadej svou částku a zkontroluj údaje. Další **B** vrátí nabídku 999 Kč. **V** řeč zastaví nebo přehraje znovu, **N** ztlumí zvuk, **Esc** nabídku zavře. Samotné zobrazení kódu peníze neodešle.
+**Dobrovolná podpora.** Po stisku **I** nebo kliknutí na **DONATE** uvidíš doporučený příspěvek **450 Kč**. Nech doběhnout odpočet. Okno můžeš kdykoli zavřít přes **Esc**. Klávesou **V** ovládáš vzkaz, **N** přepíná zvuk. Podpora je dobrovolná. Samotné čekání ani zobrazení QR kódu nic neodešle. Před potvrzením v bance zkontroluj částku a příjemce.
